@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(aquasense_ph_control_tests LANGUAGES CXX)
+enable_testing()
+add_executable(ph_publishing_state_test ph_publishing_state_test.cpp)
+target_compile_features(ph_publishing_state_test PRIVATE cxx_std_11)
+add_test(NAME ph_publishing_state COMMAND ph_publishing_state_test)

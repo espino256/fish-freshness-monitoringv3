@@ -1,0 +1,1 @@
+review_id,image_id,reviewer_id,review_timestamp,quality_review_status,roi_crop_required,roi_coordinates_json,lighting_acceptable,focus_acceptable,glare_acceptable,target_part_verified,rejection_reason,notes

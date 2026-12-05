@@ -1,0 +1,136 @@
+{
+  "kind": "synthetic_software_preprocessing_reference",
+  "scientific_validation": false,
+  "tensorflow_version": "2.21.0",
+  "original_notebook_step": "46B",
+  "progressive_fixture_encoder": "Pillow 13.0.0",
+  "model_execution": false,
+  "samples": [
+    {
+      "image": "rgb.jpg",
+      "image_sha256": "5aa81c57b70728c8c08dfe05c6a0142ab38eb678e0f0de4889b7f75e4061a9d0",
+      "tensor_sha256": "97f9da4ad9a7a8ada637752aecad8a632875768aa12cb47576c14feecd526f0a",
+      "source_dimensions": [
+        127,
+        113
+      ],
+      "shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "pixel_range": [
+        0.0,
+        255.0
+      ]
+    },
+    {
+      "image": "progressive.jpg",
+      "image_sha256": "511b1850072fdd573707ce0044d46d30e705c805517874e8bfef1de4ff01a53b",
+      "tensor_sha256": "97f9da4ad9a7a8ada637752aecad8a632875768aa12cb47576c14feecd526f0a",
+      "source_dimensions": [
+        127,
+        113
+      ],
+      "shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "pixel_range": [
+        0.0,
+        255.0
+      ]
+    },
+    {
+      "image": "gray.jpg",
+      "image_sha256": "2deab4ab15afe3957316c77e024afa22fc23abf5e9dde631e2f5f3c504f63048",
+      "tensor_sha256": "6ace9fcf23e547b8721012e62186ca4f1a792ce4da04008bb2598b41cb6239f4",
+      "source_dimensions": [
+        127,
+        113
+      ],
+      "shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "pixel_range": [
+        0.0,
+        254.30194091796875
+      ]
+    },
+    {
+      "image": "rgb.png",
+      "image_sha256": "d27a324e7dc106f794bbda4324ed08e7cd93a72acf414e82ee80186f251fda72",
+      "tensor_sha256": "29a3a256d4baa8d0bf139a09b6f7b712f3f00e5a2d3c0edd441a52700aafb36a",
+      "source_dimensions": [
+        127,
+        113
+      ],
+      "shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "pixel_range": [
+        0.0,
+        254.859375
+      ]
+    },
+    {
+      "image": "rgba.png",
+      "image_sha256": "05183d683f01aeb646963fdf57d62a99bd63f34924253b1820b4dbfb7775b962",
+      "tensor_sha256": "29a3a256d4baa8d0bf139a09b6f7b712f3f00e5a2d3c0edd441a52700aafb36a",
+      "source_dimensions": [
+        127,
+        113
+      ],
+      "shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "pixel_range": [
+        0.0,
+        254.859375
+      ]
+    },
+    {
+      "image": "rgb16.png",
+      "image_sha256": "5f1ed67f3eb51596ca35e25efbafbf218af3fcc6f67238afcee7e7877eb9393e",
+      "tensor_sha256": "29a3a256d4baa8d0bf139a09b6f7b712f3f00e5a2d3c0edd441a52700aafb36a",
+      "source_dimensions": [
+        127,
+        113
+      ],
+      "shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "pixel_range": [
+        0.0,
+        254.859375
+      ]
+    }
+  ],
+  "small_bilinear_samples": {
+    "56": [
+      1.000009536743164,
+      20.0,
+      40.0
+    ],
+    "112": [
+      113.0000228881836,
+      20.0,
+      40.0
+    ]
+  }
+}

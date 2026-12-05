@@ -1,0 +1,143 @@
+{
+  "project": "AquaSense",
+  "step": "52-D.2",
+  "schema_version": "1.2.0",
+  "target_species": "Chanos chanos",
+  "allowed_species": [
+    "Chanos chanos"
+  ],
+  "fish_parts": [
+    "GILLS",
+    "EYES",
+    "SCALES"
+  ],
+  "freshness_categories": [
+    "Fresh",
+    "Moderate",
+    "Spoiled",
+    "Inconclusive"
+  ],
+  "camera_sources": [
+    "SMARTPHONE",
+    "ESP32_CAM"
+  ],
+  "storage_conditions": [
+    "ICED",
+    "REFRIGERATED",
+    "AMBIENT",
+    "FROZEN",
+    "OTHER"
+  ],
+  "ph_sensor_sources": [
+    "ESP32_PH_SENSOR",
+    "BENCHTOP_PH_METER",
+    "PORTABLE_DIGITAL_PH_METER"
+  ],
+  "ph_measurement_methods": [
+    "HOMOGENATE",
+    "OPTIONAL_SURFACE_CONTACT"
+  ],
+  "surface_ph_measurement_status": "OPTIONAL_LONGITUDINAL_PENDING_ADVISER_APPROVAL",
+  "ph_calibration_type": "2_POINT_BUFFER_VERIFICATION",
+  "ph_calibration_buffers": [
+    4.01,
+    7.00
+  ],
+  "ph_verify_tolerance": 0.10,
+  "ph_firmware_calibrated_range": [
+    4.0,
+    7.0
+  ],
+  "ph_extrapolated_range_note": "Firmware marks readings outside 4.0-7.0 as extrapolated=true",
+  "sensory_qim_max_score": 16,
+  "automatic_score_thresholds_enabled": false,
+  "capture_sequence_rule": "Original visual inspection images MUST be captured BEFORE any destructive tissue extraction or scalpel incision",
+  "quality_review_statuses": [
+    "PENDING",
+    "APPROVED",
+    "REJECTED",
+    "NEEDS_CROP"
+  ],
+  "negative_categories": [
+    "NON_FISH_OBJECT",
+    "EMPTY_BACKGROUND",
+    "WRONG_FISH_SPECIES",
+    "WRONG_FISH_PART",
+    "MULTIPLE_FISH",
+    "SEVERE_BLUR",
+    "SEVERE_GLARE",
+    "POOR_LIGHTING",
+    "OBSTRUCTED_TARGET"
+  ],
+  "expected_negative_behaviors": [
+    "Inconclusive",
+    "REJECTED_OUT_OF_DOMAIN",
+    "REJECTED_LOW_QUALITY"
+  ],
+  "dataset_partitions": [
+    "PILOT_VAL",
+    "EXPANDED_VAL",
+    "RESERVED_TEST"
+  ],
+  "sampling_design_options": {
+    "option_a_cross_sectional": "Predefined Destructive Assessment Endpoints (1 session per fish specimen)",
+    "option_b_longitudinal": "Non-Destructive Longitudinal Tracking with Terminal Destructive Sampling (3 sessions per fish specimen)"
+  },
+  "collection_target_estimates": {
+    "pilot": {
+      "specimens": 15,
+      "option_a": {
+        "sessions": 15,
+        "images_per_part": 30,
+        "total_images": 90,
+        "ph_readings": 45,
+        "reference_assessments": 15
+      },
+      "option_b": {
+        "sessions": 45,
+        "images_per_part": 90,
+        "total_images": 270,
+        "ph_readings": 135,
+        "reference_assessments": 45
+      }
+    },
+    "expanded": {
+      "specimens": 60,
+      "option_a": {
+        "sessions": 60,
+        "images_per_part": 120,
+        "total_images": 360,
+        "ph_readings": 180,
+        "reference_assessments": 60,
+        "negative_samples": 90
+      },
+      "option_b": {
+        "sessions": 180,
+        "images_per_part": 360,
+        "total_images": 1080,
+        "ph_readings": 540,
+        "reference_assessments": 180,
+        "negative_samples": 90
+      }
+    }
+  },
+  "validation_gates": {
+    "disallow_fabricated_data": true,
+    "require_adviser_approval": true,
+    "require_specimen_level_partition_grouping": true,
+    "require_dual_assessor_reference_verification": true,
+    "require_triplicate_ph_measurements": true,
+    "require_quality_review_approval": true,
+    "require_image_sha256_verification": true,
+    "require_visual_captures_before_destructive_sampling": true
+  },
+  "templates": {
+    "specimen_registry": "specimen_registry.csv",
+    "measurement_sessions": "measurement_sessions.csv",
+    "ph_measurements": "ph_measurements.csv",
+    "independent_reference_assessments": "independent_reference_assessments.csv",
+    "image_capture_manifest": "image_capture_manifest.csv",
+    "image_quality_review": "image_quality_review.csv",
+    "negative_sample_manifest": "negative_sample_manifest.csv"
+  }
+}

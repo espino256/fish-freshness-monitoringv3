@@ -1,0 +1,40 @@
+{
+  "project": "AquaSense",
+  "class_mapping": {
+    "Fresh": 0,
+    "Moderate": 1,
+    "Spoiled": 2
+  },
+  "supported_fish_parts": [
+    "gills",
+    "eyes",
+    "skin_scales"
+  ],
+  "models": {
+    "gills": {
+      "version": "V3",
+      "experimental_inference_enabled": true,
+      "official_classification_enabled": false,
+      "model_file": "aquasense_gills_v3_model.tflite",
+      "threshold": 0.85,
+      "fallback": "Inconclusive"
+    },
+    "eyes": {
+      "version": "V4",
+      "experimental_inference_enabled": false,
+      "official_classification_enabled": false,
+      "reason": "SCREENING_NOT_PASSED",
+      "fallback": "Inconclusive"
+    },
+    "skin_scales": {
+      "version": "V3",
+      "experimental_inference_enabled": false,
+      "official_classification_enabled": false,
+      "reason": "SCREENING_NOT_PASSED",
+      "fallback": "Inconclusive"
+    }
+  },
+  "independent_validation_completed": false,
+  "official_classification_enabled": false,
+  "food_safety_certification": false
+}

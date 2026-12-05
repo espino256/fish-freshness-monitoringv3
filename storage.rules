@@ -1,0 +1,33 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function human() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.get('app_role', '') != 'ph_device'
+        && request.auth.token.get('app_role', '') != 'camera_device'
+        && request.auth.token.get('role', '') != 'ph_device'
+        && request.auth.token.get('role', '') != 'camera_device';
+    }
+    function inspector() {
+      return human() && (request.auth.token.get('app_role', '') in ['inspector', 'admin']
+        || (request.auth.token.get('app_role', '') == ''
+          && request.auth.token.get('role', '') in ['inspector', 'admin']));
+    }
+    function admin() {
+      return human() && (request.auth.token.get('app_role', '') == 'admin'
+        || (request.auth.token.get('app_role', '') == ''
+          && request.auth.token.get('role', '') == 'admin'));
+    }
+    match /samples/{sampleId}/images/{filename} {
+      // Images are private evidence: owners and explicitly authorized admins only.
+      allow read: if human() && (resource.metadata.ownerUid == request.auth.uid || admin());
+      allow create: if inspector() && sampleId.matches('[A-Za-z0-9_-]{1,100}')
+        && filename.matches('[A-Za-z0-9._-]+')
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType == 'image/jpeg'
+        && request.resource.metadata.ownerUid == request.auth.uid;
+      allow delete: if inspector() && resource.metadata.ownerUid == request.auth.uid;
+      allow update: if false;
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "project": "AquaSense",
+  "audit_step": "Step 52-C: AI Model Readiness and Integration Gap Assessment",
+  "generated_at_utc": "2026-11-30T17:30:44.312155+00:00",
+  "target_species": "Bangus (Chanos chanos)",
+  "official_classification_enabled": false,
+  "deployment_approved": false,
+  "models": [
+    {
+      "fish_part": "Gills",
+      "model_name": "Gills V3",
+      "role": "Leading historical candidate (active experimental Android-only asset)",
+      "training_completion_status": "COMPLETED",
+      "historical_validation_status": "COMPLETED (90.48% on Gills V4 105-val; 90.65% on original V3 107-val; 91.43% on V3 105-reserved-test)",
+      "independent_validation_status": "PENDING",
+      "architecture": "MobileNetV2",
+      "input_tensor_dimensions": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "input_dtype": "float32",
+      "rgb_channel_ordering": "RGB",
+      "pixel_range": [
+        0,
+        255
+      ],
+      "pixel_normalization": {
+        "embedded": true,
+        "formula": "x / 127.5 - 1",
+        "output_range": [
+          -1.0,
+          1.0
+        ],
+        "external_normalization_required": false
+      },
+      "image_resizing_method": "TensorFlow half-pixel bilinear (align_corners=False, antialias=False)",
+      "exif_orientation_handling": "NO EXIF transpose (matches tf.io.decode_image; explicit user quarter-turns only in Flutter)",
+      "roi_cropping_at_inference": false,
+      "output_tensor_dimensions": [
+        1,
+        3
+      ],
+      "output_dtype": "float32",
+      "output_activation": "softmax (uncalibrated)",
+      "output_class_mapping": {
+        "Fresh": 0,
+        "Moderate": 1,
+        "Spoiled": 2
+      },
+      "confidence_threshold_qualification": {
+        "v3_reserved_test_locked_085": {
+          "qualified_for_experimental_integration": true,
+          "coverage": 0.8571428571428571,
+          "accepted_accuracy": 1.0,
+          "accepted_errors": 0
+        },
+        "v4_unified_3030_screening": {
+          "qualified_configurations": 0,
+          "failure_reason": "Moderate recall stalled at 4/7 (57.14% < 60.0% minimum effective class recall gate) at zero-critical-error thresholds"
+        }
+      },
+      "keras_checkpoint": {
+        "available_locally": false,
+        "location": "Google Drive (/content/gdrive/MyDrive/AquaSense_Gills_V3_Training/aquasense_gills_v3_phase1_best.keras)",
+        "sha256": "e0f47d474b6ebe7b8a6bf6a6b829d034c32a4cb344066aee985f088f5c6dc67a"
+      },
+      "tflite_artifact": {
+        "available_locally": true,
+        "path": "assets/models/aquasense_gills_v3_model.tflite",
+        "size_bytes": 9563456,
+        "sha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+        "quantization_enabled": false,
+        "keras_to_tflite_parity_passed": true,
+        "max_absolute_score_difference": 7.62939453125e-06
+      },
+      "flutter_runtime_compatibility": {
+        "android_native": "COMPATIBLE_EXPERIMENTAL_ONLY (flutter_litert 4.2.0 / LiteRT 2.23.0 / CPU)",
+        "web": "BLOCKED_RUNTIME_UNAVAILABLE (ai_runtime_web.dart intentionally abstains)",
+        "reuse_existing_gills_preprocessing": true
+      },
+      "model_integrity_requirements": {
+        "manifest_path": "assets/models/aquasense_gills_v3_model_manifest.json",
+        "manifest_sha256": "e59bd95075b9cb14ec324f362974ef881ce99e1cf386846056be996d849ef100",
+        "enforced_in": "lib/services/ai/model_registry.dart & lib/services/ai/ai_runtime.dart"
+      },
+      "known_limitations": [
+        "Only 7 Moderate validation images (V4 val) and 6 Moderate reserved test images (V3 test).",
+        "Zero qualified configurations under unified V4 3,030-config screening.",
+        "Physical Bangus specimen identities and reference labels remain unverified.",
+        "Manifest flags flutter_runtime_verified and flutter_preprocessing_verified remain false despite 2-image Android acceptance parity passing.",
+        "No EXIF transpose means EXIF-rotated smartphone JPEGs rely on manual user rotation.",
+        "Wrong-part and non-fish rejection not validated."
+      ]
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V5 Phase 1",
+      "role": "Leading historical candidate (NOT qualified for deployment; disabled in Flutter)",
+      "training_completion_status": "COMPLETED (15 epochs, best epoch 12)",
+      "historical_validation_status": "COMPLETED (81.36% accuracy, 0.8143 macro F1 on 118 validation images; reserved test 134 untouched)",
+      "independent_validation_status": "PENDING",
+      "architecture": "EfficientNetB0 (frozen ImageNet backbone; 4,213,926 total / 164,355 trainable params)",
+      "input_tensor_dimensions": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "input_dtype": "float32",
+      "rgb_channel_ordering": "RGB",
+      "pixel_range": [
+        0,
+        255
+      ],
+      "pixel_normalization": {
+        "embedded": true,
+        "formula": "EfficientNetB0 internal Rescaling(1/255) + ImageNet channel normalization",
+        "external_normalization_required": false,
+        "warning": "MUST NOT apply MobileNetV2 (x / 127.5 - 1) normalization externally or internally"
+      },
+      "image_resizing_method": "PIL_BILINEAR (Pillow Image.Resampling.BILINEAR)",
+      "exif_orientation_handling": "EXIF transpose ENABLED (exif_transpose: true)",
+      "roi_cropping_at_inference": false,
+      "output_tensor_dimensions": [
+        1,
+        3
+      ],
+      "output_dtype": "float32",
+      "output_activation": "softmax (uncalibrated)",
+      "output_class_mapping": {
+        "Fresh": 0,
+        "Moderate": 1,
+        "Spoiled": 2
+      },
+      "confidence_threshold_qualification": {
+        "v5_4040_screening": {
+          "qualified_configurations": 0,
+          "failure_reason": "Zero configs met coverage >= 0.70 AND (accepted_accuracy >= 0.95 OR zero critical Spoiled errors); 11 critical errors unthresholded (2 Spoiled->Fresh, 9 Spoiled->Moderate)"
+        }
+      },
+      "keras_checkpoint": {
+        "available_locally": true,
+        "location": "docs/ai_training/experimental_backups/AquaSense_Eyes_V5_Experimental_20261130_134519_862402_BACKUP.zip :: eyes_v5_phase1_best.keras",
+        "size_bytes": 19037640,
+        "sha256": "47f6717d343d7bb6efaf4c1e67c5bec3a08029463959b5f204c21ff873341f09"
+      },
+      "tflite_artifact": {
+        "available_locally": false,
+        "note": "Only legacy Eyes V4 asset assets/models/aquasense_eyes_model.tflite (8,901,272 bytes, sha256 2c774dd79cfcd95e4d97a110e7eaaea6eb07306b01e9d97a0fc57f371792b5af) is bundled and is DISABLED"
+      },
+      "flutter_runtime_compatibility": {
+        "android_native": "NOT_EXPORTED_AND_DISABLED",
+        "web": "BLOCKED_RUNTIME_UNAVAILABLE",
+        "reuse_existing_gills_preprocessing": false,
+        "incompatibility_reasons": [
+          "Gills uses no EXIF transpose; Eyes V5 requires exif_transpose=true.",
+          "Gills uses native libjpeg-turbo + TF half-pixel bilinear resize; Eyes V5 used PIL decode + PIL_BILINEAR.",
+          "Eyes V5 uses EfficientNetB0 internal normalization, not MobileNetV2 Rescaling(1/127.5, -1).",
+          "GillsModelManifest is hardcoded to aquasense_gills_v3."
+        ]
+      },
+      "model_integrity_requirements": {
+        "required_for_future_export": "Float32 TFLite export parity check against Eyes V5 Keras + dedicated manifest SHA-256 lock in model_registry.dart"
+      },
+      "known_limitations": [
+        "Zero qualified confidence threshold configurations out of 4,040 tested.",
+        "69.44% Spoiled recall unthresholded (11/36 Spoiled missed: 2 as Fresh, 9 as Moderate).",
+        "115/118 validation images still have quality_decision=PENDING and review_status=PENDING.",
+        "No ROI cropping applied during training or Flutter inference.",
+        "Historical labels only; no physical specimen verification."
+      ]
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V4 Phase 1",
+      "role": "Leading historical accuracy candidate (NOT qualified for deployment; disabled in Flutter)",
+      "training_completion_status": "COMPLETED (10 epochs, best epoch 6)",
+      "historical_validation_status": "COMPLETED (69.81% accuracy, 0.6124 macro F1 on 106 validation images; reserved test 106 untouched)",
+      "independent_validation_status": "PENDING",
+      "architecture": "EfficientNetB0 (frozen ImageNet backbone; 4,213,926 total / 164,355 trainable params)",
+      "input_tensor_dimensions": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "input_dtype": "float32",
+      "rgb_channel_ordering": "RGB",
+      "pixel_range": [
+        0,
+        255
+      ],
+      "pixel_normalization": {
+        "embedded": true,
+        "formula": "EfficientNetB0 internal Rescaling(1/255) + ImageNet channel normalization",
+        "external_normalization_required": false,
+        "warning": "MUST NOT apply MobileNetV2 (x / 127.5 - 1) normalization externally or internally"
+      },
+      "image_resizing_method": "PIL_BILINEAR (Pillow Image.Resampling.BILINEAR)",
+      "exif_orientation_handling": "EXIF transpose ENABLED (exif_transpose: true)",
+      "roi_cropping_at_inference": false,
+      "output_tensor_dimensions": [
+        1,
+        3
+      ],
+      "output_dtype": "float32",
+      "output_activation": "softmax (uncalibrated)",
+      "output_class_mapping": {
+        "Fresh": 0,
+        "Moderate": 1,
+        "Spoiled": 2
+      },
+      "confidence_threshold_qualification": {
+        "v4_4040_screening": {
+          "qualified_configurations": 0,
+          "failure_reason": "Mathematically impossible to meet 60% minimum class recall gate: unthresholded Spoiled recall is 13.79% (4/29; 2 Spoiled->Fresh, 23 Spoiled->Moderate). Scales V3 Phase 2 reached only 37.93% Spoiled recall."
+        }
+      },
+      "keras_checkpoint": {
+        "available_locally": true,
+        "location": "docs/ai_training/experimental_backups/AquaSense_Scales_V4_Experimental_20261130_151637_270872_BACKUP.zip :: scales_v4_phase1_best.keras",
+        "size_bytes": 19037669,
+        "sha256": "6254ff6194925dadd127c6ced92cf3540ebe2637015b0c1806dc4b3833fd4c80"
+      },
+      "tflite_artifact": {
+        "available_locally": false,
+        "note": "Only legacy Scales V3 assets (aquasense_scales_model.tflite sha256 2a5fbddb..., aquasense_scales_finetuned_model.tflite sha256 d1dcf791...) are bundled and both are DISABLED"
+      },
+      "flutter_runtime_compatibility": {
+        "android_native": "NOT_EXPORTED_AND_DISABLED",
+        "web": "BLOCKED_RUNTIME_UNAVAILABLE",
+        "reuse_existing_gills_preprocessing": false,
+        "incompatibility_reasons": [
+          "Gills uses no EXIF transpose; Scales V4 requires exif_transpose=true.",
+          "Gills uses native libjpeg-turbo + TF half-pixel bilinear resize; Scales V4 used PIL decode + PIL_BILINEAR.",
+          "Scales V4 uses EfficientNetB0 internal normalization, not MobileNetV2 Rescaling(1/127.5, -1).",
+          "GillsModelManifest is hardcoded to aquasense_gills_v3."
+        ]
+      },
+      "model_integrity_requirements": {
+        "required_for_future_export": "Float32 TFLite export parity check + dedicated manifest SHA-256 lock (only after Spoiled recall failure is resolved)"
+      },
+      "known_limitations": [
+        "Severe Spoiled recall collapse: 13.79% (4/29); 25/29 Spoiled misclassified (2 as Fresh, 23 as Moderate).",
+        "3.5541:1 training class imbalance (103 Fresh, 263 Moderate, 74 Spoiled).",
+        "105/106 validation images still have quality_decision=PENDING and review_status=PENDING.",
+        "No ROI cropping applied during training or Flutter inference despite glare/background notes.",
+        "Historical labels only; no physical specimen verification."
+      ]
+    }
+  ]
+}

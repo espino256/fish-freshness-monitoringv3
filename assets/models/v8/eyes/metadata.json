@@ -1,0 +1,76 @@
+{
+  "model": "AquaSense V8 Eyes",
+  "part": "EYES",
+  "created_utc": "20261202_053130",
+  "backbone": "EfficientNetV2B0",
+  "primary_tflite": "aquasense_eyes_v8_fp16.tflite",
+  "tflite_variants": {
+    "fp16": {
+      "file": "aquasense_eyes_v8_fp16.tflite",
+      "size_mb": 11.91,
+      "agreement_with_keras": 1.0
+    },
+    "int8_dynamic": {
+      "file": "aquasense_eyes_v8_int8_dynamic.tflite",
+      "size_mb": 6.67,
+      "agreement_with_keras": 1.0
+    }
+  },
+  "fallback_order": [
+    "aquasense_eyes_v8_fp16.tflite",
+    "aquasense_eyes_v8_int8_dynamic.tflite"
+  ],
+  "input": {
+    "name": "image",
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "float32",
+    "color_order": "RGB",
+    "pixel_range": [
+      0,
+      255
+    ],
+    "resize": "stretch whole photo to 224x224, apply EXIF orientation first",
+    "normalization": "inside the model \u2014 do NOT divide by 255 or subtract mean in the app"
+  },
+  "output": {
+    "name": "probabilities",
+    "shape": [
+      1,
+      3
+    ],
+    "labels": [
+      "Fresh",
+      "Moderate",
+      "Spoiled"
+    ]
+  },
+  "decision_rules": {
+    "1_quality_gate": {
+      "min_brightness": 99.93,
+      "max_brightness": 159.81,
+      "min_edge_variance": 595.0,
+      "on_fail": "RETAKE \u2014 photo too dark, too bright or blurry"
+    },
+    "2_confidence": {
+      "threshold": 0.6,
+      "rule": "if max probability < threshold -> INCONCLUSIVE"
+    },
+    "3_otherwise": "report argmax label"
+  },
+  "validation": "partial 5-fold grouped CV: held-out macro-F1 per fold = 1.00, 1.00, 0.43, 0.61 (fold 5 not run)",
+  "training_data": {
+    "images": 524,
+    "distinct_photos": 172,
+    "distinct_photos_per_class": {
+      "Fresh": 121,
+      "Moderate": 3,
+      "Spoiled": 48
+    }
+  },
+  "final_train_accuracy": 0.9761
+}

@@ -1,0 +1,60 @@
+{
+  "baseline_files": 192,
+  "unchanged_baseline_files": 186,
+  "changed_baseline_files": [
+    {
+      "path": "firmware/esp32_ph_sensor/esp32_ph_sensor.ino",
+      "before": "05ad3426a822e3a24face5c6158b5b3bbaca8c359c812eb0e3e896f732698048",
+      "after": "c4edaad041656f08803c94b887684932cfbd9c82c6752c1e09dc4e7452e8a496"
+    },
+    {
+      "path": "firmware/esp32_ph_sensor/secrets.example.h",
+      "before": "6b96cd7ce07235f541622a323f2275babcc21248fe7e2ac5999b89c2e728a248",
+      "after": "aa49b5d36fdccc67531899881ea7a6cc4a72a40e5d17ec866a23a70c9ba2b744"
+    },
+    {
+      "path": "lib/screens/dashboard_screen.dart",
+      "before": "d8d9256d10164e58658aadd1edcde1df7fb8c103d3b7b869feeedf7fc2236899",
+      "after": "19bbe0ff550faf85ec800ba606cd662ab4b10219ff1f9ccbc6cfe86d40aaec31"
+    },
+    {
+      "path": "lib/services/sensor_monitor.dart",
+      "before": "b950aabd940eb4f58e7a41c538f3f4c7af089e5c1b34c48cbda554cb26e6243b",
+      "after": "3aa62aeb3613d3cc0d2aa886febd18eab9cab3fe1b796f8c8ce1a8001b0d15ad"
+    },
+    {
+      "path": "lib/widgets/sensor_management_panel.dart",
+      "before": "cd461c7e26f382bfdc82f96767185d2d0d19dac44396d5b5d5e04101e5bd3da3",
+      "after": "5319c0aa6bec9e93a9268d595f1fbc332a5f859d457a72ecab94017ab3e63a9d"
+    },
+    {
+      "path": "test/sensor_monitor_test.dart",
+      "before": "91f2020e53afcac8230b7c26dd8bf46e50afbd7539c1f1e3fa595ba5d1a750c4",
+      "after": "9fd59914a70f0ce91f92159666033735583537750c59094efb2a5a77c5330c82"
+    }
+  ],
+  "additional_existing_test_edit": {
+    "path": "tools/rules.test.mjs",
+    "sha256": "0ac34bc8f8e678103aa5de2970f3d3b745dc34306e2d9d2b269bbc341f25e18c",
+    "note": "One emulator streaming test appended; tools directory was not included in the initial hash manifest."
+  },
+  "new_source_files": [
+    {
+      "path": "firmware/esp32_ph_sensor/publishing_mode.h",
+      "sha256": "d5bd3b14fb43e73a8c59a9f0947cd1c975ca5de43dfd7908e862355e26d91d32"
+    },
+    {
+      "path": "test/dashboard_live_ph_test.dart",
+      "sha256": "56565c992973256b780c75b54c0ea275ec05503d8a4ef55378ab1b9fa8186633"
+    },
+    {
+      "path": "test/firmware/CMakeLists.txt",
+      "sha256": "076fc7d6e43c295365e98bce1f96bc20f7893a0369e9b532e72adbbb32b8c6ef"
+    },
+    {
+      "path": "test/firmware/ph_publishing_state_test.cpp",
+      "sha256": "d53603402a22ebe16772f1a61c79ed050e8405220a2484a3154fdcf014221b13"
+    }
+  ],
+  "note": "Ignored local secrets.h retains device settings; no values included. Cloud implementation/rules/model baseline files match."
+}

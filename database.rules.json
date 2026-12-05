@@ -1,0 +1,560 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['displayName', 'email', 'createdAt'])",
+        "email": {
+          ".validate": "newData.isString() && newData.val() == auth.token.email"
+        },
+        "displayName": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "sensor_tests": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role == 'inspector' || auth.token.app_role == 'admin') || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin')))",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid && auth.token.app_role != 'camera_device' && auth.token.role != 'camera_device' && ((auth.token.app_role == 'ph_device' && (auth.token.role == null || auth.token.role == 'ph_device')) || (auth.token.app_role == null && auth.token.role == 'ph_device')) && newData.exists()",
+        ".validate": "newData.hasChildren(['deviceId', 'ph', 'adcRaw', 'measuredVoltage', 'timestamp', 'medium', 'extrapolated', 'stable', 'mode']) && newData.child('extrapolated').val() == (newData.child('ph').val() < 4 || newData.child('ph').val() > 7)",
+        "deviceId": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
+        },
+        "ph": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "adcRaw": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 4095"
+        },
+        "measuredVoltage": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3.3"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "medium": {
+          ".validate": "newData.val() == 'WATER' || newData.val() == 'BUFFER4' || newData.val() == 'BUFFER7'"
+        },
+        "extrapolated": {
+          ".validate": "newData.isBoolean()"
+        },
+        "stable": {
+          ".validate": "newData.val() == true"
+        },
+        "mode": {
+          ".validate": "newData.val() == 'SENSOR_TEST'"
+        }
+      }
+    },
+    "telemetry": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor')))",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid && auth.token.app_role != 'camera_device' && auth.token.role != 'camera_device' && ((auth.token.app_role == 'ph_device' && (auth.token.role == null || auth.token.role == 'ph_device')) || (auth.token.app_role == null && auth.token.role == 'ph_device')) && newData.exists()",
+        ".validate": "newData.hasChildren(['deviceId', 'ph', 'adcRaw', 'measuredVoltage', 'timestamp'])",
+        "deviceId": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
+        },
+        "ph": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "adcRaw": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 4095"
+        },
+        "measuredVoltage": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3.3"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "stable": {
+          ".validate": "newData.val() == true && newData.parent().child('mode').val() == 'FISH'"
+        },
+        "mode": {
+          ".validate": "newData.val() == 'FISH' && newData.parent().child('stable').val() == true"
+        }
+      }
+    },
+    "readings": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor')))",
+      ".indexOn": [
+        "timestamp"
+      ],
+      "$id": {
+        ".write": "auth != null && auth.token.app_role != 'camera_device' && auth.token.role != 'camera_device' && ((auth.token.app_role == 'ph_device' && (auth.token.role == null || auth.token.role == 'ph_device')) || (auth.token.app_role == null && auth.token.role == 'ph_device')) && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['deviceId', 'ph', 'adcRaw', 'measuredVoltage', 'timestamp'])",
+        "deviceId": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
+        },
+        "ph": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "adcRaw": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 4095"
+        },
+        "measuredVoltage": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3.3"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "stable": {
+          ".validate": "newData.val() == true && newData.parent().child('mode').val() == 'FISH'"
+        },
+        "mode": {
+          ".validate": "newData.val() == 'FISH' && newData.parent().child('stable').val() == true"
+        }
+      }
+    },
+    "measurement_history": {
+      ".read": "(auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor')))) && ((auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) || (query.orderByChild == 'createdBy' && query.equalTo == auth.uid))",
+      ".indexOn": [
+        "timestamp",
+        "fishOrSessionId",
+        "createdBy"
+      ],
+      "$id": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor'))) && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['measurementId', 'createdBy', 'fishOrSessionId', 'ph', 'status', 'source', 'timestamp'])",
+        "measurementId": {
+          ".validate": "newData.isString() && newData.val() == $id"
+        },
+        "createdBy": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
+        },
+        "fishOrSessionId": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "ph": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 50"
+        },
+        "source": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "deviceId": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128 && newData.parent().child('capturedAt').exists()"
+        },
+        "capturedAt": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 5000 && newData.parent().child('deviceId').exists()"
+        },
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor')))) && (!data.exists() || data.child('createdBy').val() == auth.uid || (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')))"
+      }
+    },
+    "analyses": {
+      ".read": "(auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor')))) && ((auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) || (query.orderByChild == 'createdBy' && query.equalTo == auth.uid))",
+      ".indexOn": [
+        "timestamp",
+        "createdBy"
+      ],
+      "$id": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && !data.exists() && newData.exists() && newData.child('createdBy').val() == auth.uid",
+        ".validate": "newData.hasChildren(['sampleId', 'storagePath', 'meanHue', 'classification', 'timestamp', 'createdBy'])",
+        "sampleId": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,100}$/)"
+        },
+        "storagePath": {
+          ".validate": "newData.isString() && newData.val().length <= 300 && newData.val().beginsWith('samples/' + newData.parent().child('sampleId').val() + '/images/') && newData.val().matches(/^samples\\/[A-Za-z0-9_-]{1,100}\\/images\\/[A-Za-z0-9._-]+$/)"
+        },
+        "meanHue": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 360"
+        },
+        "classification": {
+          ".validate": "newData.val() == 'Fresh' || newData.val() == 'Moderate' || newData.val() == 'Spoiled'"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "createdBy": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
+        },
+        "meanSaturation": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "meanValue": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "redFraction": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "usableFraction": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "$other": {
+          ".validate": false
+        },
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor')))) && (!data.exists() || data.child('createdBy').val() == auth.uid || (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')))"
+      }
+    },
+    "visual_inspections": {
+      ".read": "(auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor')))) && ((auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) || (query.orderByChild == 'createdBy' && query.equalTo == auth.uid))",
+      ".indexOn": [
+        "timestamp",
+        "createdBy"
+      ],
+      "$id": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor'))) && ((!data.exists() && newData.exists() && newData.child('createdBy').val() == auth.uid && newData.child('revision').val() == 1 && newData.child('isDeleted').val() == false) || (data.exists() && newData.exists() && (data.child('createdBy').val() == auth.uid || auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) && newData.child('createdBy').val() == data.child('createdBy').val() && ((newData.child('firestoreSync/status').val() == data.child('firestoreSync/status').val() && newData.child('firestoreSync/syncedAt').val() == data.child('firestoreSync/syncedAt').val() && newData.child('firestoreSync/syncedBy').val() == data.child('firestoreSync/syncedBy').val()) || (!data.child('firestoreSync/status').exists() && newData.child('firestoreSync/status').val() == 'pending_admin_reconciliation' && newData.child('isDeleted').val() == true)) && newData.child('timestamp').val() == data.child('timestamp').val() && newData.child('part').val() == data.child('part').val() && newData.child('classification').val() == data.child('classification').val() && newData.child('imageUsable').val() == data.child('imageUsable').val() && newData.child('width').val() == data.child('width').val() && newData.child('height').val() == data.child('height').val() && newData.child('experimentalModel').val() == data.child('experimentalModel').val() && newData.child('inferenceStatus').val() == data.child('inferenceStatus').val() && newData.child('modelMappingVerified').val() == data.child('modelMappingVerified').val() && newData.child('meanHue').val() == data.child('meanHue').val() && newData.child('meanSaturation').val() == data.child('meanSaturation').val() && newData.child('meanValue').val() == data.child('meanValue').val() && newData.child('redFraction').val() == data.child('redFraction').val() && newData.child('usableFraction').val() == data.child('usableFraction').val() && newData.child('confidence').val() == data.child('confidence').val() && newData.child('ph').val() == data.child('ph').val() && newData.child('imageSource').val() == data.child('imageSource').val() && newData.child('thumb').val() == data.child('thumb').val() && newData.child('imageStorage/provider').val() == data.child('imageStorage/provider').val() && newData.child('imageStorage/bucket').val() == data.child('imageStorage/bucket').val() && newData.child('imageStorage/objectPath').val() == data.child('imageStorage/objectPath').val() && newData.child('imageStorage/contentType').val() == data.child('imageStorage/contentType').val() && newData.child('imageStorage/sizeBytes').val() == data.child('imageStorage/sizeBytes').val() && newData.child('imageStorage/sha256').val() == data.child('imageStorage/sha256').val() && newData.child('updatedBy').val() == auth.uid && newData.child('updatedAt').val() == now && newData.child('revision').val() == (data.child('revision').isNumber() ? data.child('revision').val() + 1 : 2) && data.child('isDeleted').val() != true && ((newData.child('isDeleted').val() == false && newData.child('deletedAt').val() == data.child('deletedAt').val() && newData.child('deletedBy').val() == data.child('deletedBy').val() && newData.child('deletionReason').val() == data.child('deletionReason').val()) || (newData.child('isDeleted').val() == true && newData.child('deletedBy').val() == auth.uid && newData.child('deletedAt').val() == now && (!newData.child('deletionReason').exists() || (newData.child('deletionReason').isString() && newData.child('deletionReason').val().length <= 300))))))",
+        ".validate": "newData.hasChildren(['part', 'classification', 'imageUsable', 'width', 'height', 'experimentalModel', 'inferenceStatus', 'timestamp', 'createdBy']) && (data.exists() || (!newData.child('classification').val().matches(/^(Fresh|Moderate|Spoiled)$/) || (newData.child('modelMappingVerified').val() == true && newData.child('inferenceStatus').val() == 'completed'))) && (!newData.child('imageStorage').exists() || newData.child('imageStorage/objectPath').val() == newData.child('createdBy').val() + '/' + (newData.child('part').val() == 'skinScales' ? 'scales' : newData.child('part').val()) + '/' + $id + '.jpg')",
+        "part": {
+          ".validate": "newData.val() == 'gills' || newData.val() == 'eyes' || newData.val() == 'skinScales'"
+        },
+        "classification": {
+          ".validate": "newData.val() == 'Fresh' || newData.val() == 'Moderate' || newData.val() == 'Spoiled' || newData.val() == 'Unable to classify' || newData.val() == 'Unclassified' || newData.val() == 'Inconclusive'"
+        },
+        "imageUsable": {
+          ".validate": "newData.isBoolean()"
+        },
+        "width": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 16000"
+        },
+        "height": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 16000"
+        },
+        "experimentalModel": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "inferenceStatus": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() == now) || (data.exists() && newData.val() == data.val()))"
+        },
+        "createdBy": {
+          ".validate": "newData.isString() && ((!data.exists() && newData.val() == auth.uid) || (data.exists() && newData.val() == data.val()))"
+        },
+        "meanHue": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 360"
+        },
+        "meanSaturation": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "meanValue": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "redFraction": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "usableFraction": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "sessionId": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9 _.-]{1,100}$/)"
+        },
+        "ph": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "confidence": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+        },
+        "modelMappingVerified": {
+          ".validate": "newData.isBoolean()"
+        },
+        "thumb": {
+          ".validate": "newData.isString() && newData.val().length <= 20000"
+        },
+        "imageSource": {
+          ".validate": "newData.val() == 'camera' || newData.val() == 'gallery' || newData.val() == 'esp32cam'"
+        },
+        "revision": {
+          ".validate": "newData.isNumber() && newData.val() >= 1"
+        },
+        "notes": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "measurementId": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,128}$/)"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && ((data.exists() && newData.val() == data.val()) || newData.val() == now)"
+        },
+        "updatedBy": {
+          ".validate": "newData.isString() && ((data.exists() && newData.val() == data.val()) || newData.val() == auth.uid)"
+        },
+        "isDeleted": {
+          ".validate": "newData.isBoolean()"
+        },
+        "deletedAt": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() == now) || (data.exists() && (newData.val() == data.val() || newData.val() == now)))"
+        },
+        "deletedBy": {
+          ".validate": "newData.isString() && ((!data.exists() && newData.val() == auth.uid) || (data.exists() && (newData.val() == data.val() || newData.val() == auth.uid)))"
+        },
+        "deletionReason": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "firestoreSync": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && root.child('visual_inspections').child($id).child('isDeleted').val() == true && (root.child('visual_inspections').child($id).child('createdBy').val() == auth.uid || auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) && data.child('status').val() == 'pending_admin_reconciliation' && newData.child('status').val() == 'synced' && newData.child('syncedAt').val() == now && newData.child('syncedBy').val() == auth.uid",
+          ".validate": "(newData.child('status').val() == 'pending_admin_reconciliation') || (newData.hasChildren(['status', 'syncedAt', 'syncedBy']) && newData.child('status').val() == 'synced' && newData.child('syncedAt').isNumber() && newData.child('syncedAt').val() == now && newData.child('syncedBy').isString() && newData.child('syncedBy').val() == auth.uid)",
+          "status": {
+            ".validate": "newData.val() == 'pending_admin_reconciliation' || newData.val() == 'synced'"
+          },
+          "syncedAt": {
+            ".validate": "newData.isNumber() && newData.val() == now"
+          },
+          "syncedBy": {
+            ".validate": "newData.isString() && newData.val() == auth.uid"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "imageStorage": {
+          ".validate": "newData.hasChildren(['provider', 'bucket', 'objectPath', 'contentType', 'sizeBytes', 'sha256'])",
+          "provider": {
+            ".validate": "newData.val() == 'supabase'"
+          },
+          "bucket": {
+            ".validate": "newData.val() == 'fish-inspections'"
+          },
+          "objectPath": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,128}\\/(gills|eyes|scales)\\/[A-Za-z0-9_-]{1,128}\\.jpg$/)"
+          },
+          "contentType": {
+            ".validate": "newData.val() == 'image/jpeg'"
+          },
+          "sizeBytes": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 10485760"
+          },
+          "sha256": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{64}$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        },
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin' || auth.token.app_role == 'consumer' || auth.token.app_role == 'vendor')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin' || auth.token.role == 'consumer' || auth.token.role == 'vendor')))) && (!data.exists() || data.child('createdBy').val() == auth.uid || (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')))"
+      }
+    },
+    "stations": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin')))",
+      "$stationId": {
+        ".validate": "$stationId.matches(/^[A-Za-z0-9_-]{1,64}$/)",
+        "name": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin'))",
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "phDeviceUid": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin'))",
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "cameraDeviceUid": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin'))",
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "current": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && ((data.exists() && !newData.exists() && (data.child('holderUid').val() == auth.uid || data.child('startedBy').val() == auth.uid || (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) || data.child('lastActiveAt').val() <= now - 1200000)) || (newData.exists() && newData.child('sessionId').val() != data.child('sessionId').val() && newData.child('startedBy').val() == auth.uid && newData.child('startedAt').val() == now && (newData.child('holderKind').val() == 'walkin' || newData.child('holderUid').val() == auth.uid) && newData.child('lastActiveAt').val() == now) || (data.exists() && newData.exists() && (data.child('holderUid').val() == auth.uid || data.child('startedBy').val() == auth.uid) && newData.child('lastActiveAt').val() == now && newData.child('sessionId').val() == data.child('sessionId').val() && newData.child('holderKind').val() == data.child('holderKind').val() && newData.child('holderName').val() == data.child('holderName').val() && newData.child('holderUid').val() == data.child('holderUid').val() && newData.child('section').val() == data.child('section').val() && newData.child('startedBy').val() == data.child('startedBy').val() && newData.child('startedAt').val() == data.child('startedAt').val()))",
+          ".validate": "newData.hasChildren(['sessionId', 'holderKind', 'holderName', 'startedBy', 'startedAt', 'lastActiveAt']) && ((newData.child('holderKind').val() == 'account' && newData.child('holderUid').exists()) || (newData.child('holderKind').val() == 'walkin' && !newData.child('holderUid').exists() && newData.child('section').exists()))",
+          "sessionId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,128}$/)"
+          },
+          "holderKind": {
+            ".validate": "newData.val() == 'account' || newData.val() == 'walkin'"
+          },
+          "holderName": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+          },
+          "holderUid": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128"
+          },
+          "section": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9 _.\\-]{1,40}$/)"
+          },
+          "startedBy": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "startedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "lastActiveAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "station_sessions": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin')))",
+      ".indexOn": [
+        "startedAt",
+        "holderUid"
+      ],
+      "$sessionId": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && ((!data.exists() && newData.child('startedBy').val() == auth.uid && newData.child('startedAt').val() == now && (newData.child('holderKind').val() == 'walkin' || newData.child('holderUid').val() == auth.uid) && !newData.child('endedAt').exists()) || (data.exists() && newData.exists() && !data.child('endedAt').exists() && newData.child('endedAt').val() == now && newData.child('endedBy').val() == auth.uid && newData.child('stationId').val() == data.child('stationId').val() && newData.child('holderKind').val() == data.child('holderKind').val() && newData.child('holderName').val() == data.child('holderName').val() && newData.child('holderUid').val() == data.child('holderUid').val() && newData.child('section').val() == data.child('section').val() && newData.child('startedBy').val() == data.child('startedBy').val() && newData.child('startedAt').val() == data.child('startedAt').val()))",
+        ".validate": "$sessionId.matches(/^[A-Za-z0-9_-]{1,128}$/) && newData.hasChildren(['stationId', 'holderKind', 'holderName', 'startedBy', 'startedAt']) && ((newData.child('holderKind').val() == 'account' && newData.child('holderUid').exists()) || (newData.child('holderKind').val() == 'walkin' && !newData.child('holderUid').exists() && newData.child('section').exists())) && (newData.child('endedAt').exists() == newData.child('endReason').exists()) && (newData.child('endedAt').exists() == newData.child('endedBy').exists())",
+        "stationId": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,64}$/)"
+        },
+        "holderKind": {
+          ".validate": "newData.val() == 'account' || newData.val() == 'walkin'"
+        },
+        "holderName": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "holderUid": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128"
+        },
+        "section": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9 _.\\-]{1,40}$/)"
+        },
+        "startedBy": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "startedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "endedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "endedBy": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "endReason": {
+          ".validate": "newData.val() == 'ended' || newData.val() == 'taken_over' || newData.val() == 'timeout'"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "attributions": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin')))",
+      "$kind": {
+        "$recordId": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && ((!data.exists() && (($kind == 'captures' && root.child('visual_inspections').child($recordId).child('createdBy').val() == auth.uid) || ($kind == 'measurements' && root.child('measurement_history').child($recordId).child('createdBy').val() == auth.uid)) && newData.child('attributedBy').val() == auth.uid && !newData.child('assignedBy').exists() && (newData.child('status').val() == 'unclaimed' && !newData.child('sessionId').exists() && !newData.child('holderKind').exists() || (newData.child('status').val() == 'attributed' && root.child('stations').child(newData.child('stationId').val()).child('current').child('lastActiveAt').val() > now - 1200000 && newData.child('sessionId').val() == root.child('stations').child(newData.child('stationId').val()).child('current').child('sessionId').val() && newData.child('holderKind').val() == root.child('stations').child(newData.child('stationId').val()).child('current').child('holderKind').val() && newData.child('holderName').val() == root.child('stations').child(newData.child('stationId').val()).child('current').child('holderName').val() && newData.child('holderUid').val() == root.child('stations').child(newData.child('stationId').val()).child('current').child('holderUid').val() && newData.child('section').val() == root.child('stations').child(newData.child('stationId').val()).child('current').child('section').val()))) || ((auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) && (($kind == 'captures' && root.child('visual_inspections').child($recordId).exists()) || ($kind == 'measurements' && root.child('measurement_history').child($recordId).exists()) || ($kind == 'readings' && root.child('readings').child($recordId).exists())) && newData.exists() && newData.child('status').val() == 'assigned' && newData.child('assignedBy').val() == auth.uid && newData.child('assignedAt').val() == now && ((!data.exists() && newData.child('attributedBy').val() == auth.uid) || (newData.child('stationId').val() == data.child('stationId').val() && newData.child('attributedBy').val() == data.child('attributedBy').val() && newData.child('attributedAt').val() == data.child('attributedAt').val()))))",
+          ".validate": "($kind == 'captures' || $kind == 'measurements' || $kind == 'readings') && $recordId.matches(/^[A-Za-z0-9_-]{1,128}$/) && newData.hasChildren(['stationId', 'status', 'attributedBy', 'attributedAt']) && (newData.child('status').val() == 'unclaimed' || ((newData.child('holderKind').val() == 'account' && newData.child('holderUid').exists()) || (newData.child('holderKind').val() == 'walkin' && !newData.child('holderUid').exists() && newData.child('section').exists())))",
+          "stationId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,64}$/)"
+          },
+          "status": {
+            ".validate": "newData.val() == 'attributed' || newData.val() == 'unclaimed' || newData.val() == 'assigned'"
+          },
+          "sessionId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,128}$/)"
+          },
+          "holderKind": {
+            ".validate": "newData.val() == 'account' || newData.val() == 'walkin'"
+          },
+          "holderName": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+          },
+          "holderUid": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128"
+          },
+          "section": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9 _.\\-]{1,40}$/)"
+          },
+          "attributedBy": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "attributedAt": {
+            ".validate": "newData.isNumber() && (newData.val() == data.val() || (!data.exists() && newData.val() == now))"
+          },
+          "assignedBy": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "assignedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "support_tickets": {
+      ".read": "(auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin'))) || (auth != null && query.orderByChild == 'createdBy' && query.equalTo == auth.uid)",
+      ".indexOn": [
+        "createdBy",
+        "status",
+        "createdAt"
+      ],
+      "$ticketId": {
+        ".read": "auth != null && data.child('createdBy').val() == auth.uid",
+        ".write": "(!data.exists() && auth != null && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && newData.child('createdBy').val() == auth.uid && newData.child('createdAt').val() == now && newData.child('updatedAt').val() == now && newData.child('status').val() == 'open' && !newData.child('handledBy').exists() && !newData.child('response').exists() && (newData.child('createdByEmail').val() == auth.token.email || !newData.child('createdByEmail').exists())) || (data.exists() && newData.exists() && auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) && newData.child('handledBy').val() == auth.uid && newData.child('updatedAt').val() == now && newData.child('status').val() != 'open' && newData.child('createdBy').val() == data.child('createdBy').val() && newData.child('createdByEmail').val() == data.child('createdByEmail').val() && newData.child('createdByName').val() == data.child('createdByName').val() && newData.child('category').val() == data.child('category').val() && newData.child('subject').val() == data.child('subject').val() && newData.child('message').val() == data.child('message').val() && newData.child('relatedRecordId').val() == data.child('relatedRecordId').val() && newData.child('createdAt').val() == data.child('createdAt').val())",
+        ".validate": "$ticketId.matches(/^[A-Za-z0-9_-]{1,128}$/) && newData.hasChildren(['createdBy', 'category', 'subject', 'message', 'status', 'createdAt', 'updatedAt'])",
+        "createdBy": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "createdByEmail": {
+          ".validate": "newData.isString() && newData.val().length <= 254"
+        },
+        "createdByName": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "category": {
+          ".validate": "newData.val() == 'account' || newData.val() == 'station' || newData.val() == 'capture' || newData.val() == 'ph' || newData.val() == 'other'"
+        },
+        "subject": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000"
+        },
+        "relatedRecordId": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,128}$/)"
+        },
+        "status": {
+          ".validate": "newData.val() == 'open' || newData.val() == 'accepted' || newData.val() == 'escalated' || newData.val() == 'resolved' || newData.val() == 'rejected'"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "handledBy": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "handledByName": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "response": {
+          ".validate": "newData.isString() && newData.val().length <= 2000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "admin_audit": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.app_role != 'ph_device' && auth.token.app_role != 'camera_device' && auth.token.role != 'ph_device' && auth.token.role != 'camera_device' && ((auth.token.app_role != null && (auth.token.app_role == 'inspector' || auth.token.app_role == 'admin')) || (auth.token.app_role == null && (auth.token.role == 'inspector' || auth.token.role == 'admin'))) && (auth.token.app_role == 'admin' || (auth.token.app_role == null && auth.token.role == 'admin')) && auth.token.super_admin == true",
+      ".write": false,
+      ".indexOn": [
+        "at"
+      ]
+    }
+  }
+}

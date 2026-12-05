@@ -1,0 +1,707 @@
+{
+  "source": "C:\\Users\\JohnL_HCK\\Downloads\\fish-freshness-monitoringv2-main\\fish-freshness-monitoringv2-main",
+  "snapshot": "C:\\Users\\JohnL_HCK\\AppData\\Local\\Temp\\aquasense-build-z4_dxw7y",
+  "client_files_match": true,
+  "files": [
+    {
+      "path": ".metadata",
+      "sha256": "01cc752e78baf5443aa5932600933614d2a3a99c431820da8c80f0b829c30bf0"
+    },
+    {
+      "path": "analysis_options.yaml",
+      "sha256": "3b36bd54d080a7d7efafe26a0a23de05d6e5a9d4412718a99a554e475580a665"
+    },
+    {
+      "path": "pubspec.lock",
+      "sha256": "6c7d9c703c71d0678feebf7dc25b237b3b24db1695a3ddcf43d4053962583b20"
+    },
+    {
+      "path": "pubspec.yaml",
+      "sha256": "c69d2253a83db71b5cb6af516b08ccdd74cf9d388ffb0eb1ef95a9372f15ebb1"
+    },
+    {
+      "path": "android/.gitignore",
+      "sha256": "b027c9de1011765c015e5819bf857c0d75bfcd0886fb01721c091159012e50f1"
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "sha256": "d38e3fe9b729f3491cfc4f267120205a31917433ee34246546f5e7a71e2200de"
+    },
+    {
+      "path": "android/gradle.properties",
+      "sha256": "f6289c5f852e2551504d000f2e3af79a28e1c5783fbb2acc42b9d40246f5b534"
+    },
+    {
+      "path": "android/gradlew",
+      "sha256": "ec56c02543666d92d9ac5ae7fcc48f88ce4de0deb8b7f9b39928ca46f68c1b2b"
+    },
+    {
+      "path": "android/gradlew.bat",
+      "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62"
+    },
+    {
+      "path": "android/java_pid41816.hprof",
+      "sha256": "6c47d89d6deecc4f4625a0aacd218011caf4c0976ef4ef932b1d880fc05a50cc"
+    },
+    {
+      "path": "android/key.properties.example",
+      "sha256": "f617030f4e0335aa6b6f69ad66b33e8da11923cf2d91cdc13be364162ba6985a"
+    },
+    {
+      "path": "android/local.properties",
+      "sha256": "de1baffa7a8e041361658b08406bb27c437ebf50f9664571defe921f15e1624e"
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "sha256": "f0152c20653f326963c026a7a395fd23156843e92176b1a8eac8987a06a0bae3"
+    },
+    {
+      "path": "lib/firebase_options.dart",
+      "sha256": "defc753498b91075b4f5a8feac165786c7416f399ff289f66a2901a932a6003b"
+    },
+    {
+      "path": "lib/main.dart",
+      "sha256": "dfa332deea08dcde5c39e611f9d9cfd21173f23e7333912ffa47ed4057151fa6"
+    },
+    {
+      "path": "lib/main_admin.dart",
+      "sha256": "2de07db13c3c55cc878b8a70f70b7314c66eb1ac640cc6b55f70d229424e319f"
+    },
+    {
+      "path": "native/CMakeLists.txt",
+      "sha256": "2a258e49fbfa96331ac1216a33db11b000e233b4edcf7ab5e52337467c4d8fda"
+    },
+    {
+      "path": "native/gills_jpeg.c",
+      "sha256": "88f5cf7cff5ecd9bb1ceb045f71065526c247f91e7c2e8f99287279e6d416971"
+    },
+    {
+      "path": "native/README.md",
+      "sha256": "360bb839466a6c6dfd4e1eb2ccbe6f3f3ffdb9197500f76c38390c09b470b7ae"
+    },
+    {
+      "path": "scripts/run-aquasense.ps1",
+      "sha256": "3e1f9a05b9d92f2c5d92c54f916e5b5629e597ba1100cd0af7e412cea07ac21f"
+    },
+    {
+      "path": "scripts/run-aquasense.sh",
+      "sha256": "3fd311106edb1027592cf61c64651567671ae53ac2f712b4acdaa6bedd797224"
+    },
+    {
+      "path": "tools/client-config.mjs",
+      "sha256": "3eb8e78bf03dce1b82babe3c0cf391af404f80de3c21468940ab5c591c9f424f"
+    },
+    {
+      "path": "web/favicon.png",
+      "sha256": "7ab2525f4b86b65d3e4c70358a17e5a1aaf6f437f99cbcc046dad73d59bb9015"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "ce79f2f1420c866e2691a44cc39127e4f044206515ad447293050fdfac3dfbfe"
+    },
+    {
+      "path": "web/manifest.json",
+      "sha256": "54a77a6ad37f0d416f00772e317a4a47f8c3865d94a9cab4a5540a9f8d272a8f"
+    },
+    {
+      "path": "web/icons/Icon-192.png",
+      "sha256": "3dce99077602f70421c1c6b2a240bc9b83d64d86681d45f2154143310c980be3"
+    },
+    {
+      "path": "web/icons/Icon-512.png",
+      "sha256": "baccb205ae45f0b421be1657259b4943ac40c95094ab877f3bcbe12cd544dcbe"
+    },
+    {
+      "path": "web/icons/Icon-maskable-192.png",
+      "sha256": "d2c842e22a9f4ec9d996b23373a905c88d9a203b220c5c151885ad621f974b5c"
+    },
+    {
+      "path": "web/icons/Icon-maskable-512.png",
+      "sha256": "6aee06cdcab6b2aef74b1734c4778f4421d2da100b0ff9e52b21b55240202929"
+    },
+    {
+      "path": "native/third_party/libjpeg-turbo-2.1.4.tar.gz",
+      "sha256": "a78b05c0d8427a90eb5b4eb08af25309770c8379592bb0b8a863373128e6143f"
+    },
+    {
+      "path": "lib/admin/admin_console.dart",
+      "sha256": "1e1dbdf3af295669bd5f8edf32ca266ae9d120a64c5396c82fa68081b70ca881"
+    },
+    {
+      "path": "lib/core/ai_interpretation.dart",
+      "sha256": "1609ca6bb24454e1a62283f0ed1f0637d792aa997b6352f632e6e664dc0506fc"
+    },
+    {
+      "path": "lib/core/app_info.dart",
+      "sha256": "940c4a864ffed6b63cc34878d0c82d3b90fe4aa32830aa13a64bd51185507981"
+    },
+    {
+      "path": "lib/core/app_palette.dart",
+      "sha256": "d40bf6f9accead6676274e3f71c681df37cd7e7afd4e2b6a56ecc1979f4aa495"
+    },
+    {
+      "path": "lib/core/app_preferences.dart",
+      "sha256": "1f96034a474e5f9b2910dba3c8b62d25d33409cb040db062df48c363df91cf10"
+    },
+    {
+      "path": "lib/core/app_theme.dart",
+      "sha256": "440df86489c8df7b99c8f03061f843f4fe9861bd7fabc139aa24f4e799b76a86"
+    },
+    {
+      "path": "lib/core/formatting.dart",
+      "sha256": "c20b78725050cd35d80a85c5555f2635ea26ceea7049058932babe4cba8f1f19"
+    },
+    {
+      "path": "lib/models/classification.dart",
+      "sha256": "661a5c6bad7dc1acbb589bab9169a1b03903bef61021e1c87006ba93c618c732"
+    },
+    {
+      "path": "lib/models/experimental_ai.dart",
+      "sha256": "957767634601090a6d328260e0eec958128146be65e56905fe366360780f3b79"
+    },
+    {
+      "path": "lib/models/fish_model.dart",
+      "sha256": "b39d7e78abbb05426c9e099ce50b38d020628babf5131aca4d6b7c9e8a03322e"
+    },
+    {
+      "path": "lib/models/fish_sample.dart",
+      "sha256": "1dded022c3b1cd4eb7b4f2c0780afab9ff2d56948adad5fb6a5d3ec753535b1b"
+    },
+    {
+      "path": "lib/models/image_region.dart",
+      "sha256": "08465f50e1b7b52e206c5e04358dc765d88b09ac78a8851147ef111983b64aea"
+    },
+    {
+      "path": "lib/models/inspection_ai_evidence.dart",
+      "sha256": "22934835f022c2330b716153144e873cee5b33af9a82b05d9cd33e2c26e72b2d"
+    },
+    {
+      "path": "lib/models/inspection_entry.dart",
+      "sha256": "0a1923de110fa990f03ba22dda72bfb4defca16dc4318d5d5d704423e8eb4cfe"
+    },
+    {
+      "path": "lib/models/ph_measurement.dart",
+      "sha256": "065e5e9f0cbb0047741cff0f28d58a4753addbe76ecd536c05805207493190c5"
+    },
+    {
+      "path": "lib/models/sensor_diagnostic.dart",
+      "sha256": "661c6b582a05452754696a16bc3a1f90b5c5112d4a4d574496b2318a165ad013"
+    },
+    {
+      "path": "lib/models/station.dart",
+      "sha256": "109d6f7c34f4f06a5e8bc68b862a9a6fcb88833f5e579896f2a015103fb64085"
+    },
+    {
+      "path": "lib/models/support_ticket.dart",
+      "sha256": "b51aa794ff7bc34f9980bfb88ece33c853eb4ac63b6d189e22e3abe67aeea64e"
+    },
+    {
+      "path": "lib/models/telemetry.dart",
+      "sha256": "6cc6a08c161f5594d0aee625f00ee4b12dbd9e74acb07809e54cec29cf46a65a"
+    },
+    {
+      "path": "lib/models/visual_inspection.dart",
+      "sha256": "c50fc76566ca3356d055d468cc22b35b1aadb2a0e7d14babea2f07073ee77232"
+    },
+    {
+      "path": "lib/models/visual_inspection_history.dart",
+      "sha256": "23813a006f6476e98e1965d313ac966e3090c8e242be7b9a7185bd83aff0a094"
+    },
+    {
+      "path": "lib/screens/app_shell.dart",
+      "sha256": "5f84a010ed13f755d47077cebf5747ccce23714cbac4ab514776b9dac18d1eb3"
+    },
+    {
+      "path": "lib/screens/camera_screen.dart",
+      "sha256": "47c20f2441a80ac71ad67f3db985738e0f1f2a07c88f8b9870c98265e3f94c60"
+    },
+    {
+      "path": "lib/screens/dashboard_screen.dart",
+      "sha256": "d8d9256d10164e58658aadd1edcde1df7fb8c103d3b7b869feeedf7fc2236899"
+    },
+    {
+      "path": "lib/screens/guide_screen.dart",
+      "sha256": "b56e34f6e3f9834470b3f787acdaf386951f363003a0c3a660b6650a5027f89b"
+    },
+    {
+      "path": "lib/screens/history_screen.dart",
+      "sha256": "aaecd438ef588ed5e42c5d8df0b6b932285d7f154b4a38f3f3f552d9d85a00e8"
+    },
+    {
+      "path": "lib/screens/login_screen.dart",
+      "sha256": "01b3ee246490e4a34d1a8fe7d720467dc8af0d52a3ee6d65e392b0cebfaeecf8"
+    },
+    {
+      "path": "lib/screens/pages.dart",
+      "sha256": "6b3e499b4b36d6a143d672130f5d1327f533fba22c4d578f409e5acb86454bec"
+    },
+    {
+      "path": "lib/screens/ph_measurement_screen.dart",
+      "sha256": "7a2c42efcba4fdb75fc386d624424c7a62f1c6072a75cc7da98a60dfcd07a158"
+    },
+    {
+      "path": "lib/screens/register_screen.dart",
+      "sha256": "38138a1a7cdba4fef5429b2352f3a45e7068be1e13f8341966828451b9975089"
+    },
+    {
+      "path": "lib/screens/role_admin_screen.dart",
+      "sha256": "48e1bf1c3794513857b949d199a9a50e93031863ef81b9579c7a47cd9ed1b839"
+    },
+    {
+      "path": "lib/screens/sensor_diagnostics_screen.dart",
+      "sha256": "461f1b4d7c8901e7e8524555bf3bd6ead55b45d9aaab68b8fe194a578eb15e83"
+    },
+    {
+      "path": "lib/screens/settings_screen.dart",
+      "sha256": "38d3444fce21f24274425f03d8b911c11bb67468fab6178e20a18d160885a11f"
+    },
+    {
+      "path": "lib/screens/support_screen.dart",
+      "sha256": "7ddaba70311bbe0c6af3726ad88a29ce082d30fe4e6159fc90ff1587eef7fa02"
+    },
+    {
+      "path": "lib/screens/unclaimed_captures_screen.dart",
+      "sha256": "ff01a43e9be0b40d51d29b1d7f8c55a38f66e6edd0a44b86c56bb45e76dfc655"
+    },
+    {
+      "path": "lib/screens/verification_screen.dart",
+      "sha256": "9a769041a405ff3e46001461e051357bf3b0e58232b66dc713f316da7bca4768"
+    },
+    {
+      "path": "lib/services/ai_inference_service.dart",
+      "sha256": "918f39273a01297e6fd1e6236fe8164ec1fdcb92b650cd1954379014c13401c6"
+    },
+    {
+      "path": "lib/services/auth_session_controller.dart",
+      "sha256": "c5b37ed1cb2613ebac6ed560ed834e3a1be81186d994a5c215afa87f86bb232d"
+    },
+    {
+      "path": "lib/services/camera_service.dart",
+      "sha256": "2907ed369062d65dd68b275c36184ce7a272fe5f0c57a949a56ece41b3c6d1e9"
+    },
+    {
+      "path": "lib/services/cloud_history_service.dart",
+      "sha256": "dc67839f20cf097b20d28b69d9b72d8a3c3ef77aa3f3ba5946c7aa3b8953fc6c"
+    },
+    {
+      "path": "lib/services/demo_session.dart",
+      "sha256": "ca9dc592e3764afe4c969c471e6ef607b88c10716117d1241ff84c326c26955e"
+    },
+    {
+      "path": "lib/services/explain_service.dart",
+      "sha256": "64a0e59a5867957cc30db997117a919e311f74869fdb33915a306b0faf365984"
+    },
+    {
+      "path": "lib/services/firebase_service.dart",
+      "sha256": "456c6576eaa874780fc5db91ff7b62759d83a2c19b83b11da8a511a1274a54bc"
+    },
+    {
+      "path": "lib/services/firestore_sync_coordinator.dart",
+      "sha256": "ded1fcafac750ca608b439e135e55274da8960f58f5bdf464c4e55788871a686"
+    },
+    {
+      "path": "lib/services/firestore_sync_service.dart",
+      "sha256": "430aa9c0eb6cc7a7f9b33f42ae389c63c646c6990b5d41901c8eed68519c5520"
+    },
+    {
+      "path": "lib/services/freshness_interpreter.dart",
+      "sha256": "0f8e306fb57ae9c075df29e1a9281f08518465435e548c7c5b8e93b778159709"
+    },
+    {
+      "path": "lib/services/gill_analysis_service.dart",
+      "sha256": "137aa99f3880b8204c1bb4be0d1e51783abfb2db9c57bd8297a1785ebcaf4e8f"
+    },
+    {
+      "path": "lib/services/human_inspection_access.dart",
+      "sha256": "3f7a7f831d61b3345b3bee8ec291ae3fd4e0c9168ed30b8a31b83923736a0a43"
+    },
+    {
+      "path": "lib/services/image_analysis_service.dart",
+      "sha256": "be73a6dd91a8799cc42c5aced223311c1272167d1d915a3358c0a8b004de028f"
+    },
+    {
+      "path": "lib/services/image_region_analysis_service.dart",
+      "sha256": "023043c9678878a8a952ff03221789b27aa580987bd6a08851005bc3cd7eaf1a"
+    },
+    {
+      "path": "lib/services/local_history_store.dart",
+      "sha256": "070797d2b96f1fda4fbb8f64c38dcae9ffe1f956414b96bc5fe04aab42a021fb"
+    },
+    {
+      "path": "lib/services/local_store.dart",
+      "sha256": "3baa7e31da5097317045efd0c7cbe3ffd4041a344ff002068f0a3b73575fa38a"
+    },
+    {
+      "path": "lib/services/monitoring_repository.dart",
+      "sha256": "59f27592d57dc5340a0bcfa47a787b80f231a1d99e102d930b3c17ecf6720f96"
+    },
+    {
+      "path": "lib/services/pending_inspection_store.dart",
+      "sha256": "5beb7f27bfc8e93e76b50bbe0d27748c11f796e14a4b038514640b639fec8d53"
+    },
+    {
+      "path": "lib/services/ph_measurement_history_service.dart",
+      "sha256": "9fca3774cde446546ee27718cd6943e70df74ffdcc03055e0699d12f62929bc2"
+    },
+    {
+      "path": "lib/services/registration_service.dart",
+      "sha256": "0d52c44fdf85c467c5beda94b43b7a066b5c27837e6a0b9c603c077b4ca1ba6e"
+    },
+    {
+      "path": "lib/services/report_service.dart",
+      "sha256": "dc072f3511273e23c150bcbadfa877030a18421b78fd6870c78cc10e78f463f0"
+    },
+    {
+      "path": "lib/services/role_admin_service.dart",
+      "sha256": "c1ca1a84d5bac9c0d87f4e66fe0c134aa2fd4be7a41e21b8995667b5def9c4e9"
+    },
+    {
+      "path": "lib/services/sensor_diagnostics_controller.dart",
+      "sha256": "466f4ee37326f5b9e7511275351d2eb010be83ff97d79e73f59e3fb3579862bd"
+    },
+    {
+      "path": "lib/services/sensor_diagnostics_repository.dart",
+      "sha256": "69c08be390f8936bff69205135a37713a05061335d5623284340c2ac649be5fc"
+    },
+    {
+      "path": "lib/services/sensor_monitor.dart",
+      "sha256": "b950aabd940eb4f58e7a41c538f3f4c7af089e5c1b34c48cbda554cb26e6243b"
+    },
+    {
+      "path": "lib/services/station_service.dart",
+      "sha256": "a0747600a4fee7069240053e3b7c284512619dced68c112279ba2b217ecee15e"
+    },
+    {
+      "path": "lib/services/supabase_storage_service.dart",
+      "sha256": "242a15374978d32c7b58c6fcb19704e4c01896da40b6aadd74852cc9a3c10cc3"
+    },
+    {
+      "path": "lib/services/support_service.dart",
+      "sha256": "ceb1dcb08b58a649284fa15d2b1e162ec164f813d38f6d0d214d6cf6c90c2b26"
+    },
+    {
+      "path": "lib/services/thumbnail_service.dart",
+      "sha256": "10d7c28c3b6494f1443385a26b00a7e7e85fa2c97a2842c3c727437b90cf2ebd"
+    },
+    {
+      "path": "lib/services/visual_inspection_service.dart",
+      "sha256": "e691cdda5a507caa143cad7ec06a622976028860e2f7407334a94b5810497bb2"
+    },
+    {
+      "path": "lib/services/workspace_data.dart",
+      "sha256": "861a3fe33b12e4972db860c5890cab13ab6fffe19b3648b119811da0d206d9b0"
+    },
+    {
+      "path": "lib/widgets/account_setup_notice.dart",
+      "sha256": "f8125e1dac97d9e2b6fd75bf05d9af1c840ecc227f37a8c35cb7f0e9a29dacf8"
+    },
+    {
+      "path": "lib/widgets/ai_inference_diagnostics.dart",
+      "sha256": "a3603a886510b4db10a4e072c759474e10abeb01246a7410c1d308c9ef9d6d91"
+    },
+    {
+      "path": "lib/widgets/aqua_brand_mark.dart",
+      "sha256": "3f55051bb8e45d3bcaed0ff7733b5a6ef76d52952f8f53a29bcd837f285f8402"
+    },
+    {
+      "path": "lib/widgets/aqua_splash.dart",
+      "sha256": "f587494ac2c73e915f526afdb405c1808b9cb34812d29c6b5acca090a4dceab6"
+    },
+    {
+      "path": "lib/widgets/aqua_ui.dart",
+      "sha256": "bcd6ff52e4de3177101811ac6c7cb62d316287e6210bd31a639323ba66e3aa76"
+    },
+    {
+      "path": "lib/widgets/auth_feedback.dart",
+      "sha256": "0521fd6a9aca7dcc88f2c71e47a62c604b79da4d284126b73245b19a4164e15d"
+    },
+    {
+      "path": "lib/widgets/auth_layout.dart",
+      "sha256": "fe799b631a5d7d92cb2e8938492a5a48f7dd9808d41a4e70f5fd1231540045c2"
+    },
+    {
+      "path": "lib/widgets/auth_navigation.dart",
+      "sha256": "5f39cb50b9dd3f30c68addb67c25a70cdb762bf5c037c50ffa04db48fe19a808"
+    },
+    {
+      "path": "lib/widgets/camera_web_stream.dart",
+      "sha256": "0afcad4488e94f9e32c7c879a1d93852af1b70e558f1226dba6bd554747f9287"
+    },
+    {
+      "path": "lib/widgets/camera_web_stream_stub.dart",
+      "sha256": "f38654f407f99f8fed414a50160804fe42bc4619dcab237ba60082f74863771c"
+    },
+    {
+      "path": "lib/widgets/camera_web_stream_web.dart",
+      "sha256": "8975680af3ac1825e2ec694b6439804c7196b4f63387c245f0a0441e82980411"
+    },
+    {
+      "path": "lib/widgets/experimental_inspection_details.dart",
+      "sha256": "d646364dc8beb5e855a6e37b85db4b4c9ca72e59bb23254c05585823aa667be0"
+    },
+    {
+      "path": "lib/widgets/explain_result_panel.dart",
+      "sha256": "a16f9b36a38a109b0ecc7805b75659d7b209d035ee4741ec8fb46fb6240dd2bd"
+    },
+    {
+      "path": "lib/widgets/fish_region_selector.dart",
+      "sha256": "6cc67b33fea14575ca6da963ff004632f5378b38cc2911cbca2299e0f38e001a"
+    },
+    {
+      "path": "lib/widgets/inspection_card.dart",
+      "sha256": "370aeb380dafd40379be1368bc47e71796821fac1a5c075b9a46fa6b7187e862"
+    },
+    {
+      "path": "lib/widgets/live_ph_card.dart",
+      "sha256": "181a94d3d3c280b5d460b45dd891ad46652a6b814016e56a478f30bf22d26ea6"
+    },
+    {
+      "path": "lib/widgets/neumorphic_card.dart",
+      "sha256": "bf3553fd072533a9c1ba189a7e57fa7474a277fb858eae9d732fcb4cf3d1fc3c"
+    },
+    {
+      "path": "lib/widgets/ocean_art.dart",
+      "sha256": "6640ebc121e326c14cf01a2d8381c483939bde5b64867b7adbf8466c2d5f36ff"
+    },
+    {
+      "path": "lib/widgets/record_ph_dialog.dart",
+      "sha256": "a0eb30f41ebae64b4ad0dbb5dafd6239ffb205d3d8098cf45fa19f473a574350"
+    },
+    {
+      "path": "lib/widgets/sensor_management_panel.dart",
+      "sha256": "cd461c7e26f382bfdc82f96767185d2d0d19dac44396d5b5d5e04101e5bd3da3"
+    },
+    {
+      "path": "lib/widgets/soft_ui.dart",
+      "sha256": "0055fad3932062c63c2596d4f175dbff7f05c23b4b497d8ad07755fb4f6da941"
+    },
+    {
+      "path": "lib/widgets/station_bar.dart",
+      "sha256": "a4d949593858641c2a2b282bd8fbabc3f3587cc21c833e8abf1a16f0fb11c8b1"
+    },
+    {
+      "path": "lib/services/ai/ai_runtime.dart",
+      "sha256": "fbdde042c0ef0d2d78823f2559e2fc7b4b58f1e25e93e06ab27229ef3b6c22b0"
+    },
+    {
+      "path": "lib/services/ai/ai_runtime_native.dart",
+      "sha256": "56c5edd3339f9623d2775b92fd695b6d348d414d63fdc14464388f47fb2f8c1d"
+    },
+    {
+      "path": "lib/services/ai/ai_runtime_web.dart",
+      "sha256": "5d23466b961df6594a388e080b7a3fcc8f022955fe8a03cf3eb57d89f4866547"
+    },
+    {
+      "path": "lib/services/ai/batch_one_model.dart",
+      "sha256": "ffef5f7c3bcaedbfec258f8be12568f9b6685908302c634e88f4ba63c747273c"
+    },
+    {
+      "path": "lib/services/ai/gills_image_contract.dart",
+      "sha256": "3568f5a3d140e845b3079916ce028f6276a957ec58edf94d98f0569887f79053"
+    },
+    {
+      "path": "lib/services/ai/gills_image_native.dart",
+      "sha256": "f7cc24024b621c69490e04021247397daf19456c07d2cd5c8fe5935fd7e1b99f"
+    },
+    {
+      "path": "lib/services/ai/gills_image_web.dart",
+      "sha256": "f5a50427140f08921cadc5e012033f1055a4bce35aafecce54e13328224d9693"
+    },
+    {
+      "path": "lib/services/ai/model_registry.dart",
+      "sha256": "83b56e4080433a5fb1769d74103682f9a0d61dc6af07da7a87dbc21c93e765cd"
+    },
+    {
+      "path": "lib/core/config/supabase_config.dart",
+      "sha256": "dc40fb6bab0cabe3c63f6fb4d3941ca61a91bf9048496fb7ecfe0b72009fb34d"
+    },
+    {
+      "path": "assets/fonts/Roboto-Bold.ttf",
+      "sha256": "7d0b991ee3e0be7af01ad7ea8cd2beea6c00a25e679a0226b6737f079aafff86"
+    },
+    {
+      "path": "assets/fonts/Roboto-LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "assets/fonts/Roboto-Regular.ttf",
+      "sha256": "79e851404657dac2106b3d22ad256d47824a9a5765458edb72c9102a45816d95"
+    },
+    {
+      "path": "assets/images/gill_lab.svg",
+      "sha256": "f993865ab6b7d0e5ea2ab4bbea8809739535abda77f0f4754ea0e48e8490fa79"
+    },
+    {
+      "path": "assets/images/ocean_hero.svg",
+      "sha256": "a42ccdfd95f81d94ceb007f65f1ed8c323978b07860dd0b299e70f1a2ca8417a"
+    },
+    {
+      "path": "assets/images/ocean_water.png",
+      "sha256": "01819cde660503bd63371f37f5663de5f47d74ef96601f313699bc2c5d9d598b"
+    },
+    {
+      "path": "assets/licenses/libjpeg-turbo-LICENSE.md",
+      "sha256": "ee1eaf194d5924b6360af8a6ba6a4e1554037091f7505943300cdeec65f1aebb"
+    },
+    {
+      "path": "assets/licenses/libjpeg-turbo-README.ijg",
+      "sha256": "4b7b9f8c03bb8d60270dfd12684e70ab21e4abfd27e73905cd1a7c4cae6f5cdb"
+    },
+    {
+      "path": "assets/licenses/libjpeg-turbo-README.md",
+      "sha256": "db662a71c04f4d87904d3a165005ab3ad78db478b96938973fe158dadbd09d9b"
+    },
+    {
+      "path": "assets/models/aquasense_eyes_model.tflite",
+      "sha256": "2c774dd79cfcd95e4d97a110e7eaaea6eb07306b01e9d97a0fc57f371792b5af"
+    },
+    {
+      "path": "assets/models/aquasense_gills_model.tflite",
+      "sha256": "adfa10b697c409a7b1848945acef11b59d726bda15f8ed7e0d2d557a9e9225dd"
+    },
+    {
+      "path": "assets/models/aquasense_gills_v3_model.tflite",
+      "sha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e"
+    },
+    {
+      "path": "assets/models/aquasense_gills_v3_model_manifest.json",
+      "sha256": "e59bd95075b9cb14ec324f362974ef881ce99e1cf386846056be996d849ef100"
+    },
+    {
+      "path": "assets/models/aquasense_scales_finetuned_model.tflite",
+      "sha256": "d1dcf791f02e38696e912e37a4e8a648ec6dc17a3fd8ba6685bd7e99304a5d7e"
+    },
+    {
+      "path": "assets/models/aquasense_scales_model.tflite",
+      "sha256": "2a5fbddbe50471aaac627eb2bcd4e87d690103bd02795dbaf7db08c4f05ee494"
+    },
+    {
+      "path": "assets/models/fish_freshness_model.tflite",
+      "sha256": "c2f3f4aa6555bedc811d87d756441b3f49979e73620737392227308d41a5b44c"
+    },
+    {
+      "path": "assets/models/v8/eyes/aquasense_eyes_v8_fp16.tflite",
+      "sha256": "ba4e81d15ee449ef2d86925b10c0a616e0a197e4c2285b972ee1b589bef40c6c"
+    },
+    {
+      "path": "assets/models/v8/eyes/aquasense_eyes_v8_int8_dynamic.tflite",
+      "sha256": "19be4efd8e618b302527c44f3cf5a832f3358ed7c033ee20500f19d53d5e4e21"
+    },
+    {
+      "path": "assets/models/v8/eyes/labels.txt",
+      "sha256": "d8cd913cafd8b5fa4f12c9e220bbe3350dc6e5cec08bcc0f69293601bd73c7d5"
+    },
+    {
+      "path": "assets/models/v8/eyes/metadata.json",
+      "sha256": "832ecca197a9622710dadf6eff54374715f94c0f6ff9f1f0e0a041d54e14f6a7"
+    },
+    {
+      "path": "assets/models/v8/gills/aquasense_gills_v8_fp16.tflite",
+      "sha256": "f494d5deddd1c5093a9fc5c9e60a79f7bde5a073e3f6e27c43ccb46812bdb80e"
+    },
+    {
+      "path": "assets/models/v8/gills/aquasense_gills_v8_int8_dynamic.tflite",
+      "sha256": "1d962ae01ae3844b07cd7bc63ab24a415187967c3aefb85d84404f7237b38625"
+    },
+    {
+      "path": "assets/models/v8/gills/labels.txt",
+      "sha256": "d8cd913cafd8b5fa4f12c9e220bbe3350dc6e5cec08bcc0f69293601bd73c7d5"
+    },
+    {
+      "path": "assets/models/v8/gills/metadata.json",
+      "sha256": "32a8c21320e4d8267ca741ab94bb3c6f2c408687773f93980f532bdada6dd45b"
+    },
+    {
+      "path": "assets/models/v8/scales/aquasense_scales_v8_fp16.tflite",
+      "sha256": "803622686593145677bb5d695405be900de36e71131c8b1192a52019dac69914"
+    },
+    {
+      "path": "assets/models/v8/scales/aquasense_scales_v8_int8_dynamic.tflite",
+      "sha256": "cdf5b830f130c2de8c579f3952b47ac06da94ed27ac12089eb270895fdb350da"
+    },
+    {
+      "path": "assets/models/v8/scales/labels.txt",
+      "sha256": "d8cd913cafd8b5fa4f12c9e220bbe3350dc6e5cec08bcc0f69293601bd73c7d5"
+    },
+    {
+      "path": "assets/models/v8/scales/metadata.json",
+      "sha256": "f598d030781a89baad65de39df3b07e7dd1be8d00892206f445789e1bd2aaa4a"
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "sha256": "4edaf35a0ee464a7bb118236c61f94f76fe211540c36e1de7c493937bc1337d6"
+    },
+    {
+      "path": "android/app/build.gradle.kts.backup",
+      "sha256": "21bd89093ffc05139493d163175eb3f8b224e42bb9675cb41be05da1ea6dbb1f"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "297c9e63b6fa6e7e8b221900fa1787c1a0e38869d8957da66389fd0f6b00f78e"
+    },
+    {
+      "path": "android/app/src/debug/AndroidManifest.xml",
+      "sha256": "30b0832ed8b92dfbd6ae2abfa939ccf26333d37600056b1572bd4a397a18a74b"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "f7e542dd53dd34f3d5354c153cb7b3bde734587b2b07a24972a97f7150bfd755"
+    },
+    {
+      "path": "android/app/src/profile/AndroidManifest.xml",
+      "sha256": "30b0832ed8b92dfbd6ae2abfa939ccf26333d37600056b1572bd4a397a18a74b"
+    },
+    {
+      "path": "android/app/src/main/res/drawable/launch_background.xml",
+      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-v21/launch_background.xml",
+      "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
+    },
+    {
+      "path": "android/app/src/main/res/values-night/styles.xml",
+      "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
+      "path": "android/app/src/main/res/xml/network_security_config.xml",
+      "sha256": "9450b2f64ccb278097615f9a4acdfba93413beaabed6d277b2bbe8bb4ae8b7e3"
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/example/aqua_sense/MainActivity.kt",
+      "sha256": "623c4cd43a98a7ff9ad27c5be13496fc168678c23401c79d844f54e3427c2b4f"
+    },
+    {
+      "path": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "sha256": "2595303d36e7d4110f278aa349f82800de899131047e4b3044161ae3496aa32e"
+    }
+  ]
+}

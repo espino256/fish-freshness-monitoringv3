@@ -1,0 +1,78 @@
+{
+  "image_sha256": "b34d4bccaa20c5d0a37997fbde8ecdc9e5ed3b154d4dfa5810d185ecf29daa54",
+  "image_bytes": 42583,
+  "model_filename": "aquasense_gills_v3_model.tflite",
+  "model_sha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+  "model_version": "3.0.0-experimental",
+  "selected_fish_part": "gills",
+  "android_source": "gallery",
+  "android_runtime": "flutter_litert 4.2.0 / LiteRT 2.23.0 / CPU",
+  "reference_environment": "Local original TensorFlow 2.21.0; exact notebook STEP 46B function",
+  "reference_tensor_sha256": "1e4abd1dcb4a6fac638f9efc0133965420d34a782189de19689d975ea051a00d",
+  "actual_android_tensor_sha256": "1e4abd1dcb4a6fac638f9efc0133965420d34a782189de19689d975ea051a00d",
+  "tensor_bytes_identical_by_complete_sha256": true,
+  "tensor_maximum_absolute_difference": 0.0,
+  "tensor_mean_absolute_difference": 0.0,
+  "tensor_elements_outside_tolerance": 0,
+  "tensor_difference_basis": "Equality of full actual on-device tensor hash and full original-function reference tensor hash; not a device-memory export",
+  "tensor_tolerance_raw_rgb": 0.001,
+  "score_tolerance": 0.0001,
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "input_dtype": "float32",
+  "reference_pixel_range": [
+    0.0,
+    254.0
+  ],
+  "android_scores": {
+    "Fresh": 0.00039873868809081614,
+    "Moderate": 0.031585607677698135,
+    "Spoiled": 0.9680156707763672
+  },
+  "original_tflite_scores": {
+    "Fresh": 0.00039874218055047095,
+    "Moderate": 0.03158540651202202,
+    "Spoiled": 0.9680159091949463
+  },
+  "original_tflite_inference_executed": true,
+  "original_tflite_interpreter_initialized": true,
+  "reference_decision": {
+    "raw_class": "Spoiled",
+    "experimental_decision": "Spoiled"
+  },
+  "threshold": 0.85,
+  "score_comparison": {
+    "maximum_absolute_difference": 2.384185791015625e-07,
+    "mean_absolute_difference": 1.4769223829110464e-07,
+    "absolute_tolerance": 0.0001,
+    "within_tolerance": true,
+    "raw_class_agrees": true,
+    "threshold_decision_agrees": true
+  },
+  "original_keras_reference": {
+    "provenance": "User-supplied completed Google Colab report; no local Keras execution claimed",
+    "report_sha256": "0c058eefb244f34123dd03c18b7589ae82057e670e7e744f3b404ae356f5b3d9",
+    "scores": {
+      "Fresh": 0.0003987406671512872,
+      "Moderate": 0.03158537298440933,
+      "Spoiled": 0.9680159091949463
+    },
+    "versus_corrected_android": {
+      "maximum_absolute_difference": 2.384185791015625e-07,
+      "mean_absolute_difference": 1.5836364279190698e-07,
+      "absolute_tolerance": 0.0001,
+      "within_tolerance": true,
+      "raw_class_agrees": true,
+      "threshold_decision_agrees": true
+    }
+  },
+  "passed": true,
+  "official_classification_enabled": false,
+  "independent_freshness_ground_truth": false,
+  "weights_modified": false,
+  "training_executed": false
+}

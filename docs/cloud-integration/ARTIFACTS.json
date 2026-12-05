@@ -1,0 +1,36 @@
+[
+  {
+    "path": "build/web/main.dart.js",
+    "bytes": 4241142,
+    "sha256": "7306e5530f5e4ebb7f4b2362a668a847e128459f4148fafb21c8d6f7ed832539"
+  },
+  {
+    "path": "build/app/outputs/flutter-apk/app-arm64-debug.apk",
+    "bytes": 235875076,
+    "sha256": "de6c161d80d62193945a630e680da40f6d65c79050ebc22fc373d282c85bbffd",
+    "flutter_runtime_abis": [
+      "arm64-v8a"
+    ],
+    "packaged_library_abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "note": "ARM64 target; some dependencies package additional ABI libraries. Not a universal runtime build."
+  },
+  {
+    "path": "database.rules.json",
+    "bytes": 47222,
+    "sha256": "511f57dc07139c9409777ce76eac4650d67e93f895d868d02982b71417d1f55e"
+  },
+  {
+    "path": "firestore.rules",
+    "bytes": 11302,
+    "sha256": "2103cbd0a974beab9485db7cae20df27d25b04c432f662f949d77affa56aaae6"
+  },
+  {
+    "path": "supabase/migrations/202612050001_verified_human_inspection_storage.sql",
+    "bytes": 4347,
+    "sha256": "128c6d14fa73084c25721f16f7c8f1af4dcca504138223008b66f49c3044d112"
+  }
+]

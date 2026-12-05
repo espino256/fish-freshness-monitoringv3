@@ -1,0 +1,10 @@
+[auth.third_party.firebase]
+enabled = true
+project_id = "fish-freshness-monitor"
+
+[functions.admin-roles]
+# Callers send Firebase ID tokens, verified inside the function.
+verify_jwt = false
+
+[functions.explain-result]
+verify_jwt = false

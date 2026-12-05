@@ -1,0 +1,37 @@
+{
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "emulators": {
+    "database": {
+      "host": "127.0.0.1",
+      "port": 40151
+    },
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 40152
+    },
+    "storage": {
+      "host": "127.0.0.1",
+      "port": 40153
+    },
+    "hub": {
+      "host": "127.0.0.1",
+      "port": 40154
+    },
+    "logging": {
+      "host": "127.0.0.1",
+      "port": 40155
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}

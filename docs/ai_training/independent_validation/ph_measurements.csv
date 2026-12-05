@@ -1,0 +1,1 @@
+ph_measurement_id,session_id,fish_id,measurement_timestamp,sensor_source,device_id,measurement_method,ph_reading,sample_temperature_celsius,stabilization_seconds,buffer_calibration_verified,measurement_replicate_index,is_valid_measurement,notes

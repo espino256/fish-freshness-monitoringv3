@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "comparison": "Exact tested Bangus: original Keras, original TFLite, physical Android",
+  "image_sha256": "b34d4bccaa20c5d0a37997fbde8ecdc9e5ed3b154d4dfa5810d185ecf29daa54",
+  "artifact_hashes": {
+    "aquasense_gills_v3_model.tflite": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+    "aquasense_gills_v3_phase1_best.keras": "e0f47d474b6ebe7b8a6bf6a6b829d034c32a4cb344066aee985f088f5c6dc67a",
+    "aquasense_gills_v3_model_manifest.json": "e59bd95075b9cb14ec324f362974ef881ce99e1cf386846056be996d849ef100",
+    "gills_v3_experimental_model_lock.json": "69a41a32d03681abe7a91d39db301af772f8f9bd71b1af481ad37912b788371a",
+    "gills_v3_tflite_parity_report.json": "367864b1e64e0136dd6358eb49f795c78464f2bae89c0e9649e1a19e9de390e4"
+  },
+  "selected_checkpoint": "aquasense_gills_v3_phase1_best.keras",
+  "selected_phase": 1,
+  "tensorflow_version": "2.21.0",
+  "android_runtime": "flutter_litert 4.2.0 / LiteRT 2.23.0 / CPU",
+  "original_preprocessing_provenance": {
+    "source_notebook": "docs/ai_training/AquaSense_Model_Validation.ipynb",
+    "notebook_sha256": "0c9376769e2b48edc879273a82f40fb11f1196984b91f3d9be4aa1f8e04498c5",
+    "source_cell_index_zero_based": 150,
+    "source_step": "46B",
+    "cell_source_sha256": "b9c8c3f2f4a2868edad37eadc8e2c355d5382aba1b5e151744765992f5e538c2",
+    "original_function_sha256": "3cebbf1c9763566cf69676d73aa9e7bbb49800e0ad02037654eed89a113e74cb",
+    "adapter_source_sha256": "10071021c944e1c637d5a47a9a19fbbbcb13be24a7a4e8a492628bdb3fd0f719",
+    "original_function_verbatim": true,
+    "notebook_modified": false
+  },
+  "original_orientation_policy": {
+    "policy": "Original notebook TF decode_image; no EXIF transpose or user rotation",
+    "decoded_width": 800,
+    "decoded_height": 533,
+    "oriented_width": 800,
+    "oriented_height": 533
+  },
+  "android_orientation_policy": "Bake EXIF orientation, then user quarter-turns.",
+  "original_vs_android_tensor": {
+    "byte_identical": false,
+    "maximum_absolute_difference": 7.8591766357421875,
+    "mean_absolute_difference": 0.8557558701465997,
+    "elements_outside_tolerance": 138951,
+    "absolute_tolerance_raw_rgb": 0.001,
+    "within_tolerance": false,
+    "tolerance_provenance": "Local software tolerance, not scientific validation"
+  },
+  "android": {
+    "imageSha256": "b34d4bccaa20c5d0a37997fbde8ecdc9e5ed3b154d4dfa5810d185ecf29daa54",
+    "imageBytes": 42583,
+    "selectedFishPart": "gills",
+    "userQuarterTurns": 0,
+    "orientationPolicy": "Bake EXIF orientation, then user quarter-turns.",
+    "manifestContractVerified": true,
+    "interpreterInitialized": true,
+    "interpreterInitializationAttempted": true,
+    "inferenceExecuted": true,
+    "orientedImageDimensions": [
+      800,
+      533
+    ],
+    "imageQualityPassed": true,
+    "preprocessedTensorSha256": "7b375517611d0e98f247c62b2ed4d5d0a6342a91ecea1c239fc58df868b57483",
+    "preprocessedElementCount": 150528,
+    "observedInputPixelRange": [
+      0.0,
+      254.29591369628906
+    ],
+    "requiredInputPixelRange": [
+      0,
+      255
+    ],
+    "colorOrder": "RGB",
+    "resize": "224x224 half-pixel bilinear",
+    "normalization": "Embedded x / 127.5 - 1; no external normalization",
+    "loadedModelFilename": "aquasense_gills_v3_model.tflite",
+    "loadedModelSha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+    "modelSha256Verified": true,
+    "inferenceAttempted": true,
+    "interpreterClosed": true,
+    "actualInputTensorShape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "actualOutputTensorShape": [
+      1,
+      3
+    ],
+    "actualInputTensorType": "float32",
+    "actualOutputTensorType": "float32",
+    "tensorMetadataVerified": true,
+    "imageSource": "gallery",
+    "modelFishPart": "gills",
+    "modelFilename": "aquasense_gills_v3_model.tflite",
+    "modelVersion": "3.0.0-experimental",
+    "expectedModelSha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+    "runtime": "flutter_litert 4.2.0 / LiteRT 2.23.0 / CPU",
+    "analysisStatus": "completed",
+    "classMappingVerified": true,
+    "classMapping": {
+      "Fresh": 0,
+      "Moderate": 1,
+      "Spoiled": 2
+    },
+    "outputScores": {
+      "Fresh": 0.0003184585366398096,
+      "Moderate": 0.020728781819343567,
+      "Spoiled": 0.9789527654647827
+    },
+    "highestScoringClass": "Spoiled",
+    "maximumSoftmaxScore": 0.9789527654647827,
+    "experimentalThreshold": 0.85,
+    "thresholdDecision": "Spoiled",
+    "inconclusiveReason": null,
+    "officialClassificationEnabled": false,
+    "independentFreshnessValidationCompleted": false,
+    "officialResult": "Inconclusive",
+    "officialInconclusiveReason": "Independent freshness validation is pending.",
+    "originalColabImageParityVerified": false
+  },
+  "canonical_android_tensor": {
+    "input_source": "Exact Android prepared tensor; isolates runtime/export differences",
+    "selected_fish_part": "gills",
+    "input_shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "float32",
+    "observed_pixel_range": [
+      0.0,
+      254.29591369628906
+    ],
+    "tensor_sha256": "7b375517611d0e98f247c62b2ed4d5d0a6342a91ecea1c239fc58df868b57483",
+    "keras": {
+      "scores": {
+        "Fresh": 0.00031845553894527256,
+        "Moderate": 0.020728589966893196,
+        "Spoiled": 0.9789530038833618
+      },
+      "raw_class": "Spoiled",
+      "experimental_decision": "Spoiled",
+      "maximum_softmax_score": 0.9789530038833618,
+      "threshold": 0.85,
+      "inference_executed": true,
+      "official_result": "Inconclusive",
+      "official_classification_enabled": false
+    },
+    "tflite": {
+      "scores": {
+        "Fresh": 0.0003184558590874076,
+        "Moderate": 0.02072860486805439,
+        "Spoiled": 0.9789528846740723
+      },
+      "raw_class": "Spoiled",
+      "experimental_decision": "Spoiled",
+      "maximum_softmax_score": 0.9789528846740723,
+      "threshold": 0.85,
+      "inference_executed": true,
+      "official_result": "Inconclusive",
+      "official_classification_enabled": false
+    },
+    "keras_vs_tflite": {
+      "maximum_absolute_difference": 1.1920928955078125e-07,
+      "mean_absolute_difference": 4.4810197626550995e-08,
+      "absolute_tolerance": 0.0001,
+      "within_tolerance": true,
+      "raw_class_agrees": true,
+      "threshold_decision_agrees": true
+    },
+    "android_vs_tflite": {
+      "maximum_absolute_difference": 1.7695128917694092e-07,
+      "mean_absolute_difference": 9.961271037658055e-08,
+      "absolute_tolerance": 0.0001,
+      "within_tolerance": true,
+      "raw_class_agrees": true,
+      "threshold_decision_agrees": true
+    },
+    "android_vs_keras": {
+      "maximum_absolute_difference": 2.384185791015625e-07,
+      "mean_absolute_difference": 1.4442290800313154e-07,
+      "absolute_tolerance": 0.0001,
+      "within_tolerance": true,
+      "raw_class_agrees": true,
+      "threshold_decision_agrees": true
+    }
+  },
+  "original_notebook_preprocessing": {
+    "input_source": "Same JPEG through original notebook TF preprocessing",
+    "selected_fish_part": "gills",
+    "input_shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "float32",
+    "observed_pixel_range": [
+      0.0,
+      254.0
+    ],
+    "tensor_sha256": "1e4abd1dcb4a6fac638f9efc0133965420d34a782189de19689d975ea051a00d",
+    "keras": {
+      "scores": {
+        "Fresh": 0.0003987406671512872,
+        "Moderate": 0.03158537298440933,
+        "Spoiled": 0.9680159091949463
+      },
+      "raw_class": "Spoiled",
+      "experimental_decision": "Spoiled",
+      "maximum_softmax_score": 0.9680159091949463,
+      "threshold": 0.85,
+      "inference_executed": true,
+      "official_result": "Inconclusive",
+      "official_classification_enabled": false
+    },
+    "tflite": {
+      "scores": {
+        "Fresh": 0.00039874218055047095,
+        "Moderate": 0.03158540651202202,
+        "Spoiled": 0.9680159091949463
+      },
+      "raw_class": "Spoiled",
+      "experimental_decision": "Spoiled",
+      "maximum_softmax_score": 0.9680159091949463,
+      "threshold": 0.85,
+      "inference_executed": true,
+      "official_result": "Inconclusive",
+      "official_classification_enabled": false
+    },
+    "keras_vs_tflite": {
+      "maximum_absolute_difference": 3.3527612686157227e-08,
+      "mean_absolute_difference": 1.1680337289969126e-08,
+      "absolute_tolerance": 0.0001,
+      "within_tolerance": true,
+      "raw_class_agrees": true,
+      "threshold_decision_agrees": true
+    },
+    "android_vs_tflite": {
+      "maximum_absolute_difference": 0.010936856269836426,
+      "mean_absolute_difference": 0.007291254868808513,
+      "absolute_tolerance": 0.0001,
+      "within_tolerance": false,
+      "raw_class_agrees": true,
+      "threshold_decision_agrees": true
+    },
+    "android_vs_keras": {
+      "maximum_absolute_difference": 0.010936856269836426,
+      "mean_absolute_difference": 0.007291243188471223,
+      "absolute_tolerance": 0.0001,
+      "within_tolerance": false,
+      "raw_class_agrees": true,
+      "threshold_decision_agrees": true
+    }
+  },
+  "independent_freshness_ground_truth_available": false,
+  "model_generalization_failure_proven": false,
+  "weights_modified": false,
+  "retraining_executed": false,
+  "classification_policy_modified": false
+}

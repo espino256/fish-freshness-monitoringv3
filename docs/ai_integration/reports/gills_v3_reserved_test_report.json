@@ -1,0 +1,186 @@
+{
+  "project": "AquaSense Gills V3",
+  "evaluation": "reserved_test",
+  "model_filename": "aquasense_gills_v3_phase1_best.keras",
+  "model_sha256": "e0f47d474b6ebe7b8a6bf6a6b829d034c32a4cb344066aee985f088f5c6dc67a",
+  "dataset_manifest_sha256": "5b1baca66902f858c09a2ae88a8f37a6ca77abdedacd8507fa1af01833bab928",
+  "model_lock_sha256": "69a41a32d03681abe7a91d39db301af772f8f9bd71b1af481ad37912b788371a",
+  "selected_training_phase": 1,
+  "class_mapping": {
+    "Fresh": 0,
+    "Moderate": 1,
+    "Spoiled": 2
+  },
+  "locked_threshold": 0.85,
+  "test_images": 105,
+  "test_groups": 21,
+  "raw_accuracy": 0.9142857142857143,
+  "balanced_accuracy": 0.8931839402427637,
+  "image_macro_f1": 0.844415230304801,
+  "raw_correct": 96,
+  "raw_incorrect": 9,
+  "raw_confusion_matrix": [
+    [
+      13,
+      1,
+      0
+    ],
+    [
+      1,
+      5,
+      0
+    ],
+    [
+      7,
+      0,
+      78
+    ]
+  ],
+  "raw_classification_report": {
+    "Fresh": {
+      "precision": 0.6190476190476191,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.7428571428571429,
+      "support": 14.0
+    },
+    "Moderate": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8333333333333334,
+      "support": 6.0
+    },
+    "Spoiled": {
+      "precision": 1.0,
+      "recall": 0.9176470588235294,
+      "f1-score": 0.9570552147239264,
+      "support": 85.0
+    },
+    "accuracy": 0.9142857142857143,
+    "macro avg": {
+      "precision": 0.8174603174603176,
+      "recall": 0.8931839402427637,
+      "f1-score": 0.844415230304801,
+      "support": 105.0
+    },
+    "weighted avg": {
+      "precision": 0.9396825396825397,
+      "recall": 0.9142857142857143,
+      "f1-score": 0.9214256500146072,
+      "support": 105.0
+    }
+  },
+  "accepted_images": 90,
+  "inconclusive_images": 15,
+  "accepted_correct": 90,
+  "accepted_errors": 0,
+  "accepted_accuracy": 1.0,
+  "coverage": 0.8571428571428571,
+  "effective_correct_rate": 0.8571428571428571,
+  "accepted_spoiled_as_fresh": 0,
+  "class_threshold_performance": [
+    {
+      "class": "Fresh",
+      "total_images": 14,
+      "accepted": 13,
+      "inconclusive": 1,
+      "correct_accepted": 13,
+      "accepted_errors": 0,
+      "coverage": 0.9285714285714286,
+      "accepted_accuracy": 1.0
+    },
+    {
+      "class": "Moderate",
+      "total_images": 6,
+      "accepted": 4,
+      "inconclusive": 2,
+      "correct_accepted": 4,
+      "accepted_errors": 0,
+      "coverage": 0.6666666666666666,
+      "accepted_accuracy": 1.0
+    },
+    {
+      "class": "Spoiled",
+      "total_images": 85,
+      "accepted": 73,
+      "inconclusive": 12,
+      "correct_accepted": 73,
+      "accepted_errors": 0,
+      "coverage": 0.8588235294117647,
+      "accepted_accuracy": 1.0
+    }
+  ],
+  "abstention_confusion_matrix": [
+    [
+      13,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      4,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      73,
+      12
+    ]
+  ],
+  "group_accuracy": 0.8571428571428571,
+  "group_macro_f1": 0.8265512265512266,
+  "group_classification_report": {
+    "Fresh": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1-score": 0.7272727272727273,
+      "support": 5.0
+    },
+    "Moderate": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "Spoiled": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.9523809523809523,
+      "support": 11.0
+    },
+    "accuracy": 0.8571428571428571,
+    "macro avg": {
+      "precision": 0.8222222222222223,
+      "recall": 0.8363636363636364,
+      "f1-score": 0.8265512265512266,
+      "support": 21.0
+    },
+    "weighted avg": {
+      "precision": 0.8730158730158729,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8625025767882912,
+      "support": 21.0
+    }
+  },
+  "experimental_screening_checks": {
+    "at_least_one_accepted_image": true,
+    "zero_accepted_classification_errors": true,
+    "zero_accepted_spoiled_as_fresh": true,
+    "minimum_class_coverage_met": true
+  },
+  "experimental_screening_status": "EXPERIMENTAL_SCREENING_PASSED",
+  "prediction_file_sha256": "9646097ce037f7cd26fd55bf71156492b40d792e747578a1055bbf3b89ec6b78",
+  "group_prediction_file_sha256": "4abdf3c225299a1a4c5c5d3c71aff50cfc00d902700b7e69be2f2d43c78e7f9f",
+  "test_dataset_evaluated": true,
+  "test_used_for_model_selection": false,
+  "test_used_for_threshold_selection": false,
+  "confidence_calibrated": false,
+  "independent_specimen_validation": false,
+  "wrong_part_detection_validated": false,
+  "non_fish_detection_validated": false,
+  "official_classification_enabled": false,
+  "food_safety_certification": false,
+  "status": "RESERVED_TEST_EVALUATION_COMPLETE"
+}

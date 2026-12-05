@@ -1,0 +1,77 @@
+{
+  "imageSha256": "ddae7a0d31ff281bbc9558f4a63f4d9070841432705307445b2805e57b8731be",
+  "imageBytes": 103549,
+  "selectedFishPart": "gills",
+  "userQuarterTurns": 0,
+  "orientationPolicy": "Original Gills V3 notebook: no EXIF transpose; explicit user quarter-turns only.",
+  "manifestContractVerified": true,
+  "interpreterInitialized": true,
+  "interpreterInitializationAttempted": true,
+  "inferenceExecuted": true,
+  "orientedImageDimensions": [
+    800,
+    533
+  ],
+  "imageQualityPassed": true,
+  "preprocessedTensorSha256": "87c052bec13af7869ee1c38c21a04613fc490753b5008c28e1ba86577800d171",
+  "preprocessedElementCount": 150528,
+  "observedInputPixelRange": [
+    0.0,
+    254.0489501953125
+  ],
+  "requiredInputPixelRange": [
+    0,
+    255
+  ],
+  "colorOrder": "RGB",
+  "resize": "224x224 TensorFlow float32 half-pixel bilinear",
+  "imageDecoder": "libjpeg-turbo 2.1.4, JDCT_IFAST, fancy chroma upsampling; no EXIF transpose",
+  "normalization": "Embedded x / 127.5 - 1; no external normalization",
+  "inferenceImageRegion": "Full image; manual ROI affects descriptors and framing preview only",
+  "loadedModelFilename": "aquasense_gills_v3_model.tflite",
+  "loadedModelSha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+  "modelSha256Verified": true,
+  "inferenceAttempted": true,
+  "interpreterClosed": true,
+  "actualInputTensorShape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "actualOutputTensorShape": [
+    1,
+    3
+  ],
+  "actualInputTensorType": "float32",
+  "actualOutputTensorType": "float32",
+  "tensorMetadataVerified": true,
+  "imageSource": "gallery",
+  "modelFishPart": "gills",
+  "modelFilename": "aquasense_gills_v3_model.tflite",
+  "modelVersion": "3.0.0-experimental",
+  "expectedModelSha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+  "runtime": "flutter_litert 4.2.0 / LiteRT 2.23.0 / CPU",
+  "analysisStatus": "completed",
+  "classMappingVerified": true,
+  "classMapping": {
+    "Fresh": 0,
+    "Moderate": 1,
+    "Spoiled": 2
+  },
+  "outputScores": {
+    "Fresh": 0.00030034472001716495,
+    "Moderate": 0.03066157177090645,
+    "Spoiled": 0.9690380692481995
+  },
+  "highestScoringClass": "Spoiled",
+  "maximumSoftmaxScore": 0.9690380692481995,
+  "experimentalThreshold": 0.85,
+  "thresholdDecision": "Spoiled",
+  "inconclusiveReason": null,
+  "officialClassificationEnabled": false,
+  "independentFreshnessValidationCompleted": false,
+  "officialResult": "Inconclusive",
+  "officialInconclusiveReason": "Independent freshness validation is pending.",
+  "originalColabImageParityVerified": false
+}

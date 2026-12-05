@@ -1,0 +1,30 @@
+[
+  {
+    "path": "firmware/esp32_ph_sensor/esp32_ph_sensor.ino",
+    "bytes": 24876,
+    "sha256": "c4edaad041656f08803c94b887684932cfbd9c82c6752c1e09dc4e7452e8a496"
+  },
+  {
+    "path": "firmware/esp32_ph_sensor/publishing_mode.h",
+    "bytes": 1271,
+    "sha256": "d5bd3b14fb43e73a8c59a9f0947cd1c975ca5de43dfd7908e862355e26d91d32"
+  },
+  {
+    "path": "build/validation/ph-live/esp32_ph_sensor.ino.bin",
+    "bytes": 1063440,
+    "sha256": "b17f96e48f7d414a5af5ab2d19b5c979d30bbc5d6ff270c95e58734090ae5fe1",
+    "distribution": "Local compile evidence only; no hardware upload authorized. App binary embeds device settings."
+  },
+  {
+    "path": "build/validation/ph-live/esp32_ph_sensor.ino.partitions.bin",
+    "bytes": 3072,
+    "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+    "distribution": "Local compile evidence only; no hardware upload authorized. App binary embeds device settings."
+  },
+  {
+    "path": "build/validation/ph-live/esp32_ph_sensor.ino.bootloader.bin",
+    "bytes": 24992,
+    "sha256": "47bbbfca119fe87190f63a67af9d85adff6433bcf3812ec92a9b9c9416a53ad1",
+    "distribution": "Local compile evidence only; no hardware upload authorized. App binary embeds device settings."
+  }
+]

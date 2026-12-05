@@ -1,0 +1,8 @@
+{
+  "models/aquasense_gills_v3_model.tflite": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+  "models/aquasense_gills_v3_model_manifest.json": "e59bd95075b9cb14ec324f362974ef881ce99e1cf386846056be996d849ef100",
+  "reports/gills_v3_tflite_parity_report.json": "367864b1e64e0136dd6358eb49f795c78464f2bae89c0e9649e1a19e9de390e4",
+  "reports/gills_v3_reserved_test_report.json": "d852be4883bcc8c6a44dd25cf28133623e73d2f7a35511913eec2560501920cf",
+  "reports/aquasense_final_screening_report.json": "be9404ccd62c6cfd8be82068e22da91f4fdbb2adc3eb74309a2085527d7119ce",
+  "reports/aquasense_model_readiness_report.json": "14f53935deaee8fa3818eca45dcc615b7beb1bf453dc755fb29f61b6d4f4a791"
+}

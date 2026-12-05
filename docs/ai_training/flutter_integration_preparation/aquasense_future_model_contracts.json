@@ -1,0 +1,189 @@
+{
+  "registry_version": "1.1.0-experimental-spec",
+  "project": "AquaSense",
+  "target_species": "Chanos chanos",
+  "cloud_persistence_architecture": {
+    "realtime_database": {
+      "telemetry": "/telemetry (Transient ESP32 sensor telemetry)",
+      "readings": "/readings (Archived ESP32 sensor readings)",
+      "sensor_tests": "/sensor_tests (Buffer diagnostic logs: TESTBUFFER4 / TESTBUFFER7)",
+      "measurement_history": "/measurement_history (User-saved confirmed pH measurement history)",
+      "visual_inspections": "/visual_inspections (Visual inspection & AI records)",
+      "analyses": "/analyses (Visual analysis records)"
+    },
+    "firestore": {
+      "visual_inspections": "visual_inspections (Mirrored cloud history collection)",
+      "measurement_history": "measurement_history (Mirrored confirmed pH history collection)"
+    },
+    "supabase_storage": {
+      "bucket": "fish-inspections",
+      "path_template": "inspections/{fish_id}/{session_id}/{image_id}_{fish_part}_{camera_source}.jpg"
+    }
+  },
+  "models": {
+    "gills_v3": {
+      "model_id": "aquasense_gills_v3",
+      "model_version": "3.0.0-experimental",
+      "fish_part": "gills",
+      "architecture": "MobileNetV2",
+      "model_filename": "aquasense_gills_v3_model.tflite",
+      "model_sha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+      "model_size_bytes": 9563456,
+      "input_contract": {
+        "shape": [1, 224, 224, 3],
+        "dtype": "float32",
+        "color_order": "RGB",
+        "raw_pixel_range": [0.0, 255.0],
+        "resize_method": "tf_bilinear_224x224",
+        "normalization_embedded": true,
+        "normalization_formula": "x / 127.5 - 1",
+        "external_normalization_required": false,
+        "exif_transpose_policy": "upright_no_exif_transpose"
+      },
+      "output_contract": {
+        "shape": [1, 3],
+        "dtype": "float32",
+        "activation": "softmax",
+        "score_type": "uncalibrated_softmax",
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_names": ["Fresh", "Moderate", "Spoiled"]
+      },
+      "classification_policy": {
+        "experimental_threshold": 0.85,
+        "acceptance_rule": "maximum_softmax_score >= threshold",
+        "experimental_only": true,
+        "abstention_label": "Inconclusive",
+        "invalid_output_policy": "Inconclusive"
+      },
+      "performance_benchmarks": {
+        "historical_val_accuracy": "90.48% (on Gills V4 105-val set)",
+        "original_reserved_test_accuracy": "91.43% (on Gills V3 105-test set)",
+        "target_latency_cpu_ms": "<= 100ms (unverified engineering objective)"
+      },
+      "validation_status": {
+        "historical_reserved_test_screening_passed": true,
+        "latest_v4_dataset_screening_passed": false,
+        "screening_note": "Gills V3 passed 0.85 threshold screening on original V3 test set, but 0 of 3,030 threshold configs passed on Gills V4 dataset screen due to Moderate sample scarcity (7 val / 6 test images)",
+        "class_mapping_provenance_verified": true,
+        "experimental_inference_enabled": true,
+        "independent_specimen_validation": false,
+        "official_classification_enabled": false,
+        "food_safety_certification": false
+      }
+    },
+    "eyes_v5_candidate": {
+      "model_id": "aquasense_eyes_v5_candidate",
+      "model_version": "5.1.0-experimental-candidate",
+      "fish_part": "eyes",
+      "architecture": "EfficientNetB0",
+      "source_keras_backup": "AquaSense_Eyes_V5_Experimental_20261130_134519_862402_BACKUP.zip",
+      "source_checkpoint": "eyes_v5_phase1_best.keras",
+      "model_filename": "aquasense_eyes_v5_model.tflite",
+      "model_sha256": null,
+      "model_size_bytes": null,
+      "input_contract": {
+        "shape": [1, 224, 224, 3],
+        "dtype": "float32",
+        "color_order": "RGB",
+        "raw_pixel_range": [0.0, 255.0],
+        "resize_method": "pil_bilinear_224x224",
+        "normalization_embedded": true,
+        "normalization_formula": "tf.keras.applications.efficientnet.preprocess_input (embedded internal scale=1/255)",
+        "external_normalization_required": false,
+        "exif_transpose_policy": "upright_exif_transpose",
+        "resizing_parity_note": "PIL Bilinear and Flutter image library bilinear resizing are NOT assumed numerically identical; parity diff testing required"
+      },
+      "output_contract": {
+        "shape": [1, 3],
+        "dtype": "float32",
+        "activation": "softmax",
+        "score_type": "uncalibrated_softmax",
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_names": ["Fresh", "Moderate", "Spoiled"]
+      },
+      "classification_policy": {
+        "experimental_threshold": null,
+        "threshold_qualification_status": "UNQUALIFIED (0 of 4,040 screening rows passed)",
+        "experimental_only": true,
+        "abstention_label": "Inconclusive",
+        "invalid_output_policy": "Inconclusive"
+      },
+      "performance_benchmarks": {
+        "historical_val_accuracy": "81.36% (118 validation images)",
+        "target_latency_cpu_ms": "<= 100ms (unverified engineering objective)"
+      },
+      "validation_status": {
+        "experimental_screening_passed": false,
+        "screening_failure_reason": "0 of 4,040 confidence threshold screening rows qualified (11 unthresholded critical Spoiled errors: 2 Spoiled->Fresh, 9 Spoiled->Moderate)",
+        "class_mapping_provenance_verified": false,
+        "experimental_inference_enabled": false,
+        "independent_specimen_validation": false,
+        "official_classification_enabled": false,
+        "food_safety_certification": false
+      }
+    },
+    "scales_v4_candidate": {
+      "model_id": "aquasense_scales_v4_candidate",
+      "model_version": "4.1.0-experimental-candidate",
+      "fish_part": "skin_scales",
+      "architecture": "EfficientNetB0",
+      "source_keras_backup": "AquaSense_Scales_V4_Experimental_20261130_151637_270872_BACKUP.zip",
+      "source_checkpoint": "scales_v4_phase1_best.keras",
+      "model_filename": "aquasense_scales_v4_model.tflite",
+      "model_sha256": null,
+      "model_size_bytes": null,
+      "input_contract": {
+        "shape": [1, 224, 224, 3],
+        "dtype": "float32",
+        "color_order": "RGB",
+        "raw_pixel_range": [0.0, 255.0],
+        "resize_method": "pil_bilinear_224x224",
+        "normalization_embedded": true,
+        "normalization_formula": "tf.keras.applications.efficientnet.preprocess_input (embedded internal scale=1/255)",
+        "external_normalization_required": false,
+        "exif_transpose_policy": "upright_exif_transpose",
+        "resizing_parity_note": "PIL Bilinear and Flutter image library bilinear resizing are NOT assumed numerically identical; parity diff testing required"
+      },
+      "output_contract": {
+        "shape": [1, 3],
+        "dtype": "float32",
+        "activation": "softmax",
+        "score_type": "uncalibrated_softmax",
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_names": ["Fresh", "Moderate", "Spoiled"]
+      },
+      "classification_policy": {
+        "experimental_threshold": null,
+        "threshold_qualification_status": "UNQUALIFIED (0 of 4,040 screening rows passed)",
+        "experimental_only": true,
+        "abstention_label": "Inconclusive",
+        "invalid_output_policy": "Inconclusive"
+      },
+      "performance_benchmarks": {
+        "historical_val_accuracy": "69.81% (106 validation images)",
+        "target_latency_cpu_ms": "<= 100ms (unverified engineering objective)"
+      },
+      "validation_status": {
+        "experimental_screening_passed": false,
+        "screening_failure_reason": "0 of 4,040 confidence threshold screening rows qualified (catastrophic 13.79% Spoiled recall; missing 25 of 29 Spoiled images)",
+        "class_mapping_provenance_verified": false,
+        "experimental_inference_enabled": false,
+        "independent_specimen_validation": false,
+        "official_classification_enabled": false,
+        "food_safety_certification": false
+      }
+    }
+  }
+}

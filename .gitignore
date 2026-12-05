@@ -1,0 +1,101 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+# Device-specific credentials are local-only.
+/firmware/secrets.h
+**/secrets.h
+.env
+.env.*
+!supabase/.env.example
+supabase/.env
+supabase/.env.local
+**/service-account*.json
+**/google-services.json
+**/GoogleService-Info.plist
+node_modules/
+.firebase/
+firmware/.pio/
+*.jks
+*.keystore
+android/key.properties
+.kotlin/
+**/.kotlin/
+/android/build/
+
+# Ignore Oracle JDK
+lib/oracleJdk-27/
+
+/lib/oracleJdk-27/
+
+/docs/ai_training/experimental_backups/
+
+# Local tool state and build logs
+supabase/.temp/
+build_v8_log*.txt
+
+!supabase/.env.example
+/config/*.local.json
+/.cxx/
+
+# Credentials
+.env
+.env.*
+!.env.example
+secrets.h
+*service-account*.json
+*firebase-adminsdk*.json
+*.jks
+*.keystore
+key.properties
+
+# Build and diagnostic files
+*.hprof
+*.apk
+*.aab
+*.backup
+/build/
+/.dart_tool/
+/android_backup_before_wrapper_fix/
+node_modules/

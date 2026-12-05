@@ -1,0 +1,5 @@
+# Optional historical image migration
+
+No production migration is performed. First inventory Firebase Storage paths and inspection ownership; back up Firebase Storage and Realtime Database metadata. A migration utility should start in dry-run mode, verify each source object's owner metadata and Firebase row owner, validate/decode the bytes, hash source and destination, and use deterministic `{uid}/{part}/{inspectionId}.jpg` destinations with no overwrite. It should log each planned/completed/skipped/failed row and update only that row's image reference after destination verification.
+
+On any failure, retain the Firebase object and original metadata. Rollback consists of restoring the RTDB backup/reference and deleting only destination objects created by that migration batch after confirming no Firebase row references them. Do not delete legacy Firebase images until a separately reviewed retention decision. A migration command and production execution are intentionally not included because no cloud project credentials or staging data are available.

@@ -1,0 +1,197 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function appRole() {
+      return signedIn() ? request.auth.token.get('app_role', '') : '';
+    }
+    function legacyRole() {
+      return signedIn() ? request.auth.token.get('role', '') : '';
+    }
+    function hasDeviceClaim() {
+      return appRole() in ['ph_device', 'camera_device']
+        || legacyRole() in ['ph_device', 'camera_device'];
+    }
+    function verifiedHuman() {
+      return signedIn()
+        && request.auth.token.get('email_verified', false) == true
+        && !hasDeviceClaim()
+        && (appRole() in ['inspector', 'admin', 'consumer', 'vendor']
+          || (appRole() == '' && legacyRole() in ['inspector', 'admin', 'consumer', 'vendor']));
+    }
+    function inspector() {
+      return verifiedHuman()
+        && (appRole() in ['inspector', 'admin']
+          || (appRole() == '' && legacyRole() in ['inspector', 'admin']));
+    }
+    function admin() {
+      return verifiedHuman() && (appRole() == 'admin'
+        || (appRole() == '' && legacyRole() == 'admin'));
+    }
+    function optionalNumber(field, minimum, maximum) {
+      return !(field in request.resource.data)
+        || (request.resource.data[field] is number
+          && request.resource.data[field] >= minimum
+          && request.resource.data[field] <= maximum);
+    }
+    function optionalString(field, maximum) {
+      return !(field in request.resource.data)
+        || (request.resource.data[field] is string
+          && request.resource.data[field].size() <= maximum);
+    }
+    function allowedClassification(data) {
+      return (data.classification in ['Fresh', 'Moderate', 'Spoiled']
+          && data.classificationStatus == 'classified'
+          && data.get('modelMappingVerified', false) == true
+          && data.inferenceStatus == 'completed')
+        || (data.classification in ['Unable to classify', 'Unclassified', 'Inconclusive']
+          && data.classificationStatus == 'unclassified');
+    }
+    function validImageStorage(data, owner, inspectionId) {
+      return !('imageStorage' in data) || (
+        data.imageStorage is map
+        && data.imageStorage.keys().hasOnly(['provider', 'bucket', 'objectPath', 'contentType', 'sizeBytes', 'sha256'])
+        && data.imageStorage.provider == 'supabase'
+        && data.imageStorage.bucket == 'fish-inspections'
+        && data.imageStorage.contentType == 'image/jpeg'
+        && data.imageStorage.sizeBytes is int
+        && data.imageStorage.sizeBytes > 0
+        && data.imageStorage.sizeBytes <= 10485760
+        && data.imageStorage.sha256 is string
+        && data.imageStorage.sha256.matches('^[a-f0-9]{64}$')
+        && data.imageStorage.objectPath is string
+        && data.imageStorage.objectPath.size() <= 300
+        && data.imageStorage.objectPath == owner + '/'
+          + (data.part == 'skinScales' ? 'scales' : data.part)
+          + '/' + inspectionId + '.jpg'
+      );
+    }
+    function validDeletion(data) {
+      return data.get('isDeleted', false) == true
+        && data.get('deletedBy', '') == request.auth.uid
+        && data.get('deletedAt', null) is timestamp
+        && (!('deletionReason' in data)
+          || (data.deletionReason is string && data.deletionReason.size() <= 300));
+    }
+    function deletionFieldsUnchanged() {
+      return request.resource.data.get('isDeleted', false) == resource.data.get('isDeleted', false)
+        && request.resource.data.get('deletedAt', null) == resource.data.get('deletedAt', null)
+        && request.resource.data.get('deletedBy', null) == resource.data.get('deletedBy', null)
+        && request.resource.data.get('deletionReason', null) == resource.data.get('deletionReason', null);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && request.resource.data.uid == uid
+        && uid.size() <= 128
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email == request.auth.token.get('email', '')
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && (!('displayName' in request.resource.data)
+          || (request.resource.data.displayName is string
+            && request.resource.data.displayName.size() <= 100));
+      allow update, delete: if false;
+    }
+
+    match /visual_inspections/{inspectionId} {
+      // Inspection evidence is private to its owner and explicitly authorized admins.
+      allow get: if verifiedHuman() && (!exists(/databases/$(database)/documents/visual_inspections/$(inspectionId))
+        || resource.data.inspectorUid == request.auth.uid || admin());
+      allow list: if verifiedHuman() && (resource.data.inspectorUid == request.auth.uid || admin());
+      allow create: if verifiedHuman()
+        && request.resource.data.keys().hasAll([
+          'inspectionId', 'inspectorUid', 'part', 'classification', 'classificationStatus', 'imageUsable',
+          'width', 'height', 'modelIdentity', 'inferenceStatus', 'imageSource',
+          'inspectedAt', 'recordSchemaVersion', 'revision'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'inspectionId', 'inspectorUid', 'part', 'classification', 'classificationStatus', 'imageUsable',
+          'width', 'height', 'modelIdentity', 'modelMappingVerified', 'inferenceStatus', 'imageSource',
+          'ph', 'confidence', 'sessionId', 'meanHue', 'meanSaturation', 'meanValue', 'redFraction',
+          'usableFraction', 'imageStorage', 'inspectedAt', 'recordSchemaVersion', 'revision', 'notes',
+          'measurementId', 'updatedAt', 'updatedBy', 'isDeleted', 'deletedAt', 'deletedBy', 'deletionReason'
+        ])
+        && request.resource.data.inspectionId == inspectionId
+        && inspectionId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && request.resource.data.inspectorUid == request.auth.uid
+        && request.resource.data.part in ['gills', 'eyes', 'skinScales']
+        && allowedClassification(request.resource.data)
+        && request.resource.data.imageUsable is bool
+        && request.resource.data.width is int && request.resource.data.width >= 0 && request.resource.data.width <= 16000
+        && request.resource.data.height is int && request.resource.data.height >= 0 && request.resource.data.height <= 16000
+        && request.resource.data.modelIdentity is string && request.resource.data.modelIdentity.size() <= 100
+        && request.resource.data.inferenceStatus is string && request.resource.data.inferenceStatus.size() <= 40
+        && request.resource.data.imageSource in ['camera', 'gallery', 'esp32cam']
+        && request.resource.data.recordSchemaVersion is int && request.resource.data.recordSchemaVersion == 1
+        && request.resource.data.revision is int && request.resource.data.revision >= 1
+        && request.resource.data.inspectedAt is timestamp
+        && optionalNumber('ph', 0, 14) && optionalNumber('confidence', 0, 1)
+        && optionalNumber('meanHue', 0, 360) && optionalNumber('meanSaturation', 0, 1)
+        && optionalNumber('meanValue', 0, 1) && optionalNumber('redFraction', 0, 1)
+        && optionalNumber('usableFraction', 0, 1)
+        && optionalString('sessionId', 100) && optionalString('notes', 1000)
+        && optionalString('measurementId', 128)
+        && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp)
+        && (!('updatedBy' in request.resource.data) || request.resource.data.updatedBy == request.auth.uid)
+        && request.resource.data.get('isDeleted', false) == false
+        && !('deletedAt' in request.resource.data)
+        && !('deletedBy' in request.resource.data)
+        && !('deletionReason' in request.resource.data)
+        && (!('modelMappingVerified' in request.resource.data) || request.resource.data.modelMappingVerified is bool)
+        && validImageStorage(request.resource.data, request.auth.uid, inspectionId);
+
+      allow update: if verifiedHuman()
+        && (resource.data.inspectorUid == request.auth.uid || admin())
+        && resource.data.inspectionId == inspectionId
+        && request.resource.data.inspectionId == resource.data.inspectionId
+        && request.resource.data.inspectorUid == resource.data.inspectorUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'sessionId', 'notes', 'measurementId', 'revision', 'updatedAt', 'updatedBy',
+          'isDeleted', 'deletedAt', 'deletedBy', 'deletionReason'
+        ])
+        && request.resource.data.revision is int
+        && request.resource.data.revision > resource.data.get('revision', 1)
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.updatedBy == request.auth.uid
+        && optionalString('sessionId', 100) && optionalString('notes', 1000)
+        && optionalString('measurementId', 128)
+        && resource.data.get('isDeleted', false) == false
+        && (request.resource.data.get('isDeleted', false) == true
+          ? validDeletion(request.resource.data)
+          : deletionFieldsUnchanged());
+      allow delete: if false;
+    }
+
+    match /measurement_history/{measurementId} {
+      allow get: if verifiedHuman() && (!exists(/databases/$(database)/documents/measurement_history/$(measurementId))
+        || resource.data.inspectorUid == request.auth.uid || admin());
+      allow list: if verifiedHuman() && (resource.data.inspectorUid == request.auth.uid || admin());
+      allow create: if verifiedHuman()
+        && request.resource.data.keys().hasAll([
+          'measurementId', 'inspectorUid', 'fishOrSessionId', 'ph', 'status',
+          'source', 'measuredAt', 'recordSchemaVersion'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'measurementId', 'inspectorUid', 'fishOrSessionId', 'ph', 'status',
+          'source', 'measuredAt', 'recordSchemaVersion'
+        ])
+        && request.resource.data.measurementId == measurementId
+        && measurementId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && request.resource.data.inspectorUid == request.auth.uid
+        && request.resource.data.fishOrSessionId is string
+        && request.resource.data.fishOrSessionId.size() > 0 && request.resource.data.fishOrSessionId.size() <= 100
+        && request.resource.data.ph is number && request.resource.data.ph >= 0 && request.resource.data.ph <= 14
+        && request.resource.data.status is string && request.resource.data.status.size() <= 50
+        && request.resource.data.source is string && request.resource.data.source.size() <= 100
+        && request.resource.data.measuredAt is timestamp
+        && request.resource.data.recordSchemaVersion is int && request.resource.data.recordSchemaVersion == 1;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "model": "AquaSense V8 Scales",
+  "part": "SCALES",
+  "created_utc": "20261202_132624",
+  "backbone": "EfficientNetV2B0",
+  "primary_tflite": "aquasense_scales_v8_fp16.tflite",
+  "tflite_variants": {
+    "fp16": {
+      "file": "aquasense_scales_v8_fp16.tflite",
+      "size_mb": 11.91,
+      "agreement_with_keras": 1.0,
+      "max_prob_diff": 0.0012
+    },
+    "int8_dynamic": {
+      "file": "aquasense_scales_v8_int8_dynamic.tflite",
+      "size_mb": 6.67,
+      "agreement_with_keras": 1.0,
+      "max_prob_diff": 0.04
+    }
+  },
+  "fallback_order": [
+    "aquasense_scales_v8_fp16.tflite",
+    "aquasense_scales_v8_int8_dynamic.tflite"
+  ],
+  "input": {
+    "name": "image",
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "float32",
+    "color_order": "RGB",
+    "pixel_range": [
+      0,
+      255
+    ],
+    "resize": "stretch whole photo to 224x224 (bilinear/average), apply EXIF orientation first",
+    "normalization": "inside the model \u2014 do NOT divide by 255 or subtract mean in the app"
+  },
+  "output": {
+    "name": "probabilities",
+    "shape": [
+      1,
+      3
+    ],
+    "meaning": "calibrated softmax probabilities",
+    "labels": [
+      "Fresh",
+      "Moderate",
+      "Spoiled"
+    ]
+  },
+  "calibration_temperature": 1.4519,
+  "flip_tta_baked_in": false,
+  "decision_rules": {
+    "1_quality_gate": {
+      "min_brightness": 106.03,
+      "max_brightness": 156.28,
+      "min_edge_variance": 541.64,
+      "on_fail": "RETAKE \u2014 photo too dark, too bright or blurry"
+    },
+    "2_confidence": {
+      "threshold": 0.69,
+      "rule": "if max probability < threshold -> INCONCLUSIVE (retake / check another part)"
+    },
+    "3_otherwise": "report argmax label"
+  },
+  "expected_accuracy_cross_validated": {
+    "image_level": {
+      "accuracy": 0.6554,
+      "balanced_accuracy": 0.6252,
+      "macro_f1": 0.6149,
+      "recall_per_class": {
+        "Fresh": 0.5946,
+        "Moderate": 0.7097,
+        "Spoiled": 0.5714
+      }
+    },
+    "photo_level": {
+      "accuracy": 0.8287,
+      "macro_f1": 0.8271
+    },
+    "with_inconclusive": {
+      "coverage": 0.5222,
+      "accepted_accuracy": 0.7331
+    }
+  },
+  "training_data": {
+    "images": 653,
+    "distinct_photos": 216,
+    "distinct_photos_per_class": {
+      "Fresh": 55,
+      "Moderate": 96,
+      "Spoiled": 65
+    }
+  },
+  "bakeoff_cv_macro_f1": {
+    "EfficientNetV2B0": 0.6149
+  }
+}

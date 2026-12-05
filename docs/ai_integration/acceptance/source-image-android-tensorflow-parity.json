@@ -1,0 +1,62 @@
+{
+  "image_sha256": "ddae7a0d31ff281bbc9558f4a63f4d9070841432705307445b2805e57b8731be",
+  "image_bytes": 103549,
+  "model_filename": "aquasense_gills_v3_model.tflite",
+  "model_sha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+  "model_version": "3.0.0-experimental",
+  "selected_fish_part": "gills",
+  "android_source": "gallery",
+  "android_runtime": "flutter_litert 4.2.0 / LiteRT 2.23.0 / CPU",
+  "reference_environment": "Local original TensorFlow 2.21.0; exact notebook STEP 46B function",
+  "reference_tensor_sha256": "87c052bec13af7869ee1c38c21a04613fc490753b5008c28e1ba86577800d171",
+  "actual_android_tensor_sha256": "87c052bec13af7869ee1c38c21a04613fc490753b5008c28e1ba86577800d171",
+  "tensor_bytes_identical_by_complete_sha256": true,
+  "tensor_maximum_absolute_difference": 0.0,
+  "tensor_mean_absolute_difference": 0.0,
+  "tensor_elements_outside_tolerance": 0,
+  "tensor_difference_basis": "Equality of full actual on-device tensor hash and full original-function reference tensor hash; not a device-memory export",
+  "tensor_tolerance_raw_rgb": 0.001,
+  "score_tolerance": 0.0001,
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "input_dtype": "float32",
+  "reference_pixel_range": [
+    0.0,
+    254.0489501953125
+  ],
+  "android_scores": {
+    "Fresh": 0.00030034472001716495,
+    "Moderate": 0.03066157177090645,
+    "Spoiled": 0.9690380692481995
+  },
+  "original_tflite_scores": {
+    "Fresh": 0.00030034451629035175,
+    "Moderate": 0.030661337077617645,
+    "Spoiled": 0.9690383076667786
+  },
+  "original_tflite_inference_executed": true,
+  "original_tflite_interpreter_initialized": true,
+  "reference_decision": {
+    "raw_class": "Spoiled",
+    "experimental_decision": "Spoiled"
+  },
+  "threshold": 0.85,
+  "score_comparison": {
+    "maximum_absolute_difference": 2.384185791015625e-07,
+    "mean_absolute_difference": 1.577718649059534e-07,
+    "absolute_tolerance": 0.0001,
+    "within_tolerance": true,
+    "raw_class_agrees": true,
+    "threshold_decision_agrees": true
+  },
+  "original_keras_reference": null,
+  "passed": true,
+  "official_classification_enabled": false,
+  "independent_freshness_ground_truth": false,
+  "weights_modified": false,
+  "training_executed": false
+}

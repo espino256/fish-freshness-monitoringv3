@@ -1,0 +1,4 @@
+part,distinct_photos,train_acc,tflite,MB,validation
+EYES,172,0.9761,aquasense_eyes_v8_fp16.tflite,11.91,"partial 5-fold grouped CV: held-out macro-F1 per fold = 1.00, 1.00, 0.43, 0.61 (fold 5 not run)"
+GILLS,106,0.9883,aquasense_gills_v8_fp16.tflite,11.91,cross-validation not run (finalized early)
+SCALES,216,0.9896,aquasense_scales_v8_fp16.tflite,11.91,cross-validation not run (finalized early)

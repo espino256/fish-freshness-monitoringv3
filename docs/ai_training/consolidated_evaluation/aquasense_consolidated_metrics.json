@@ -1,0 +1,2694 @@
+{
+  "project": "AquaSense",
+  "audit_step": "Step 52-B Consolidated AI Model Evaluation and Readiness Audit",
+  "generated_at_utc": "2026-11-30T17:22:56.746293+00:00",
+  "summary_verdict": {
+    "official_classification_enabled": false,
+    "deployment_approved": false,
+    "independent_specimen_validation_completed": false,
+    "confidence_screening_qualified_configurations": 0,
+    "total_confidence_configurations_tested": 11110,
+    "leading_historical_candidates": {
+      "gills": {
+        "model": "Gills V3",
+        "validation_images": 105,
+        "validation_accuracy": 0.9047619047619048,
+        "macro_f1": 0.8335727969348659,
+        "gills_v3_original_val_accuracy_107": 0.9065420627593994,
+        "gills_v3_reserved_test_accuracy_105": 0.9142857142857143,
+        "gills_v3_reserved_test_085_accepted_accuracy": 1.0,
+        "gills_v3_reserved_test_085_coverage": 0.8571428571428571,
+        "flutter_status": "EXPERIMENTAL_ONLY_ANDROID_CPU_OFFICIAL_DISABLED"
+      },
+      "eyes": {
+        "model": "Eyes V5 Phase 1",
+        "validation_images": 118,
+        "validation_accuracy": 0.8135593220338984,
+        "macro_f1": 0.8143247055061639,
+        "reserved_test_evaluated": false,
+        "flutter_status": "DISABLED_LEGACY_EYES_V4_ASSET_INACTIVE"
+      },
+      "skin_scales": {
+        "model": "Scales V4 Phase 1",
+        "validation_images": 106,
+        "validation_accuracy": 0.6981132075471698,
+        "macro_f1": 0.6124171619867459,
+        "spoiled_recall": 0.13793103448275862,
+        "highest_spoiled_recall_model": "Scales V3 Phase 2",
+        "highest_spoiled_recall": 0.3793103448275862,
+        "reserved_test_evaluated": false,
+        "flutter_status": "DISABLED_LEGACY_SCALES_V3_ASSETS_INACTIVE"
+      }
+    }
+  },
+  "active_flutter_assets": [
+    {
+      "filename": "aquasense_eyes_model.tflite",
+      "path": "assets/models/aquasense_eyes_model.tflite",
+      "size_bytes": 8901272,
+      "sha256": "2c774dd79cfcd95e4d97a110e7eaaea6eb07306b01e9d97a0fc57f371792b5af"
+    },
+    {
+      "filename": "aquasense_gills_model.tflite",
+      "path": "assets/models/aquasense_gills_model.tflite",
+      "size_bytes": 8901272,
+      "sha256": "adfa10b697c409a7b1848945acef11b59d726bda15f8ed7e0d2d557a9e9225dd"
+    },
+    {
+      "filename": "aquasense_gills_v3_model.tflite",
+      "path": "assets/models/aquasense_gills_v3_model.tflite",
+      "size_bytes": 9563456,
+      "sha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e"
+    },
+    {
+      "filename": "aquasense_gills_v3_model_manifest.json",
+      "path": "assets/models/aquasense_gills_v3_model_manifest.json",
+      "size_bytes": 4341,
+      "sha256": "e59bd95075b9cb14ec324f362974ef881ce99e1cf386846056be996d849ef100"
+    },
+    {
+      "filename": "aquasense_scales_finetuned_model.tflite",
+      "path": "assets/models/aquasense_scales_finetuned_model.tflite",
+      "size_bytes": 8901916,
+      "sha256": "d1dcf791f02e38696e912e37a4e8a648ec6dc17a3fd8ba6685bd7e99304a5d7e"
+    },
+    {
+      "filename": "aquasense_scales_model.tflite",
+      "path": "assets/models/aquasense_scales_model.tflite",
+      "size_bytes": 8901916,
+      "sha256": "2a5fbddbe50471aaac627eb2bcd4e87d690103bd02795dbaf7db08c4f05ee494"
+    },
+    {
+      "filename": "fish_freshness_model.tflite",
+      "path": "assets/models/fish_freshness_model.tflite",
+      "size_bytes": 9542724,
+      "sha256": "c2f3f4aa6555bedc811d87d756441b3f49979e73620737392227308d41a5b44c"
+    }
+  ],
+  "gills_v3_manifest_reference": {
+    "manifest_version": 1,
+    "project": "AquaSense",
+    "model_id": "aquasense_gills_v3",
+    "model_version": "3.0.0-experimental",
+    "fish_part": "gills",
+    "architecture": "MobileNetV2",
+    "model_filename": "aquasense_gills_v3_model.tflite",
+    "model_sha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+    "model_size_bytes": 9563456,
+    "model_format": "tflite",
+    "class_mapping_verified": true,
+    "class_mapping_verification_scope": "training_provenance_and_export_parity",
+    "class_names": [
+      "Fresh",
+      "Moderate",
+      "Spoiled"
+    ],
+    "class_mapping": {
+      "Fresh": 0,
+      "Moderate": 1,
+      "Spoiled": 2
+    },
+    "output_index_to_label": {
+      "0": "Fresh",
+      "1": "Moderate",
+      "2": "Spoiled"
+    },
+    "input": {
+      "shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "dtype": "float32",
+      "color_order": "RGB",
+      "pixel_range": [
+        0,
+        255
+      ],
+      "resize_method": "bilinear",
+      "normalization_embedded": true,
+      "normalization_formula": "x / 127.5 - 1",
+      "external_normalization_required": false
+    },
+    "output": {
+      "shape": [
+        1,
+        3
+      ],
+      "dtype": "float32",
+      "activation": "softmax",
+      "score_type": "uncalibrated_softmax"
+    },
+    "classification_policy": {
+      "experimental_threshold": 0.85,
+      "abstention_label": "Inconclusive",
+      "threshold_selected_using": "validation_only",
+      "acceptance_rule": "maximum_softmax_score >= threshold",
+      "invalid_output_policy": "Inconclusive",
+      "experimental_only": true
+    },
+    "training": {
+      "dataset_version": "Gills V3",
+      "dataset_manifest_sha256": "5b1baca66902f858c09a2ae88a8f37a6ca77abdedacd8507fa1af01833bab928",
+      "initial_weights": "ImageNet",
+      "selected_phase": 1,
+      "best_epoch": 10,
+      "epochs_completed": 18,
+      "training_images": 528,
+      "validation_images": 107,
+      "test_images": 105,
+      "training_accuracy": 0.9867424368858337,
+      "validation_accuracy": 0.9065420627593994,
+      "validation_macro_f1": 0.8360546926855171
+    },
+    "experimental_test_results": {
+      "images": 105,
+      "provisional_groups": 21,
+      "raw_accuracy": 0.9142857142857143,
+      "balanced_accuracy": 0.8931839402427637,
+      "macro_f1": 0.844415230304801,
+      "group_accuracy": 0.8571428571428571,
+      "group_macro_f1": 0.8265512265512266,
+      "accepted_images": 90,
+      "inconclusive_images": 15,
+      "accepted_accuracy": 1.0,
+      "coverage": 0.8571428571428571,
+      "accepted_errors": 0,
+      "accepted_spoiled_as_fresh": 0
+    },
+    "export_verification": {
+      "keras_model_sha256": "e0f47d474b6ebe7b8a6bf6a6b829d034c32a4cb344066aee985f088f5c6dc67a",
+      "parity_test_images": 105,
+      "raw_classification_matches": 105,
+      "threshold_decision_matches": 105,
+      "maximum_absolute_difference": 7.62939453125e-06,
+      "numerical_tolerance": 0.0001,
+      "quantization_enabled": false,
+      "parity_passed": true
+    },
+    "evidence": {
+      "training_report_sha256": "384fb1ed10c7054d89dc6a97e4d6f8e181c14943ff17bc81e0b12ab7d54c55c7",
+      "model_lock_sha256": "69a41a32d03681abe7a91d39db301af772f8f9bd71b1af481ad37912b788371a",
+      "reserved_test_report_sha256": "d852be4883bcc8c6a44dd25cf28133623e73d2f7a35511913eec2560501920cf",
+      "parity_report_sha256": "367864b1e64e0136dd6358eb49f795c78464f2bae89c0e9649e1a19e9de390e4",
+      "parity_predictions_sha256": "28d09b1fa965c9365926fba7d9f8967b2b68fc5905c3e12f4728227427605b5d"
+    },
+    "validation_status": {
+      "class_mapping_provenance_verified": true,
+      "keras_to_tflite_parity_verified": true,
+      "experimental_screening_passed": true,
+      "flutter_runtime_verified": false,
+      "flutter_preprocessing_verified": false,
+      "confidence_calibrated": false,
+      "independent_specimen_validation": false,
+      "wrong_part_detection_validated": false,
+      "non_fish_detection_validated": false,
+      "official_classification_enabled": false,
+      "food_safety_certification": false
+    },
+    "limitations": [
+      "Experimental dataset evaluation only.",
+      "Physical fish identities remain unverified.",
+      "Independent freshness reference validation pending.",
+      "Only six Moderate images in the reserved test set.",
+      "Softmax scores are not calibrated confidence.",
+      "Wrong-part and non-fish rejection not validated.",
+      "Not a food safety certification system."
+    ],
+    "status": "READY_FOR_EXPERIMENTAL_FLUTTER_INTEGRATION_TESTING"
+  },
+  "gills_v4_preparation_integrity": {
+    "bundle": "build/critical-ai/gills-v4-preparation.zip",
+    "bundle_sha256": "999c09818937bf3a6e7e278e06e8a2b2e649c024f062ecdabcadf718972c320a",
+    "bundle_bytes": 13940,
+    "files": {
+      "gills_v4_workflow.py": "ab9d7e45ea0dc628da2447f1d106561b928081b559c539fa02a369384c8698cd",
+      "requirements.txt": "338ce3a6275ae1695448d4b372b387fae4a042c8ac25eefd203aff8a872b06a7",
+      "README.txt": "6dac39f35de330bbcca8520650b3b989bee9d6c75d07ceb75dcaddb27ea90755"
+    },
+    "notebook_sha256": "ad13c838ccd79e69e5bb91cf4cdd19783638ea52c69f0e6b006e45d3a41e6277",
+    "code_cells_compiled": 13,
+    "training_executed": false,
+    "integrity_provenance": "Locally generated preparation baseline, not independently supplied original hashes"
+  },
+  "experimental_archives": {
+    "gills_v4": {
+      "fish_part": "Gills",
+      "archive_path": "docs/ai_training/experimental_backups/AquaSense_Gills_V4_Experimental_20261130_124428_197524_BACKUP.zip",
+      "archive_size_bytes": 29829507,
+      "archive_sha256": "5770cb9be1d887367121e7330f681c9aae542aee21f54231fb12e74f72b5adfc",
+      "entry_count": 31,
+      "crc_testzip_result": "PASSED",
+      "unsafe_paths": [],
+      "symlinks": [],
+      "manifest_entries": 30,
+      "manifest_mismatches": 0,
+      "archived_keras_checkpoints": {
+        "gills_v4_phase1_best.keras": {
+          "size_bytes": 11616552,
+          "sha256": "5c4de659c968a5b92f787633522e70260ef7e12a562d0c88c34a2a5b2c4f2fad"
+        },
+        "gills_v4_phase2_best.keras": {
+          "size_bytes": 21174691,
+          "sha256": "9b64655e0301b7d8770c39d606fc18cca0e1a88b7bf7838ee2a62bb1cf2f3c68"
+        }
+      },
+      "dataset_splits": {
+        "train_manifest.csv": {
+          "count": 502,
+          "labels": {
+            "Fresh": 66,
+            "Moderate": 62,
+            "Spoiled": 374
+          }
+        },
+        "val_manifest.csv": {
+          "count": 105,
+          "labels": {
+            "Fresh": 14,
+            "Moderate": 7,
+            "Spoiled": 84
+          }
+        },
+        "reserved_test_manifest.csv": {
+          "count": 105,
+          "labels": {
+            "Fresh": 14,
+            "Moderate": 6,
+            "Spoiled": 85
+          }
+        },
+        "quarantine_manifest.csv": {
+          "count": 28,
+          "labels": {
+            "Fresh": 3,
+            "Moderate": 2,
+            "Spoiled": 23
+          }
+        }
+      },
+      "dataset_screening_report": null,
+      "training_config": {
+        "project": "AquaSense Gills V4 Experimental",
+        "seed": 42,
+        "image_size": [
+          224,
+          224
+        ],
+        "batch_size": 16,
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_weights": {
+          "0": 1.7486404716008976,
+          "1": 1.8041666422602207,
+          "2": 0.7345759279524251
+        },
+        "train_images": 502,
+        "validation_images": 105,
+        "reserved_test_images": 105,
+        "quarantined_images": 28,
+        "input_dtype": "float32",
+        "input_pixel_range": [
+          0,
+          255
+        ],
+        "resize_method": "tensorflow_bilinear",
+        "normalization": "embedded_in_model",
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false
+      },
+      "model_build_config": {
+        "model_name": "AquaSense_Gills_V4_Experimental",
+        "architecture": "MobileNetV2",
+        "pretrained_weights": "ImageNet",
+        "input_shape": [
+          224,
+          224,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_pixel_range": [
+          0,
+          255
+        ],
+        "color_order": "RGB",
+        "normalization": "embedded",
+        "normalization_formula": "x / 127.5 - 1",
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_weights": {
+          "0": 1.7486404716008976,
+          "1": 1.8041666422602207,
+          "2": 0.7345759279524251
+        },
+        "learning_rate": 0.0003,
+        "backbone_frozen": true,
+        "feature_dropout": 0.35,
+        "classifier_dropout": 0.3,
+        "l2_regularization": 0.0001,
+        "training_images": 502,
+        "validation_images": 105,
+        "reserved_test_images": 105,
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false
+      },
+      "phase1_training": {
+        "completed_epochs": 7,
+        "best_checkpoint_epoch": 2,
+        "checkpoint_sha256": "5c4de659c968a5b92f787633522e70260ef7e12a562d0c88c34a2a5b2c4f2fad"
+      },
+      "phase2_training": {
+        "completed_epochs": 5,
+        "best_checkpoint_epoch": 2,
+        "checkpoint_sha256": "9b64655e0301b7d8770c39d606fc18cca0e1a88b7bf7838ee2a62bb1cf2f3c68"
+      },
+      "comparison_report": {
+        "project": "AquaSense",
+        "fish_part": "Gills",
+        "comparison_validation_images": 105,
+        "same_validation_dataset": true,
+        "validation_label_order_verified": true,
+        "results": {
+          "Gills V3": {
+            "accuracy": 0.9047619047619048,
+            "balanced_accuracy": 0.9404761904761906,
+            "macro_f1": 0.8335727969348659,
+            "fresh_recall": 0.9285714285714286,
+            "moderate_recall": 1.0,
+            "spoiled_recall": 0.8928571428571429,
+            "spoiled_as_fresh": 2,
+            "spoiled_as_moderate": 7,
+            "correct_predictions": 95,
+            "incorrect_predictions": 10
+          },
+          "Gills V4 Phase 1": {
+            "accuracy": 0.7523809523809524,
+            "balanced_accuracy": 0.6825396825396824,
+            "macro_f1": 0.593833067517278,
+            "fresh_recall": 0.8571428571428571,
+            "moderate_recall": 0.42857142857142855,
+            "spoiled_recall": 0.7619047619047619,
+            "spoiled_as_fresh": 8,
+            "spoiled_as_moderate": 12,
+            "correct_predictions": 79,
+            "incorrect_predictions": 26
+          },
+          "Gills V4 Phase 2": {
+            "accuracy": 0.8380952380952381,
+            "balanced_accuracy": 0.7420634920634921,
+            "macro_f1": 0.6884843292639395,
+            "fresh_recall": 0.7857142857142857,
+            "moderate_recall": 0.5714285714285714,
+            "spoiled_recall": 0.8690476190476191,
+            "spoiled_as_fresh": 3,
+            "spoiled_as_moderate": 8,
+            "correct_predictions": 88,
+            "incorrect_predictions": 17
+          }
+        },
+        "confusion_matrices": {
+          "Gills V3": [
+            [
+              13,
+              0,
+              1
+            ],
+            [
+              0,
+              7,
+              0
+            ],
+            [
+              2,
+              7,
+              75
+            ]
+          ],
+          "Gills V4 Phase 1": [
+            [
+              12,
+              0,
+              2
+            ],
+            [
+              2,
+              3,
+              2
+            ],
+            [
+              8,
+              12,
+              64
+            ]
+          ],
+          "Gills V4 Phase 2": [
+            [
+              11,
+              1,
+              2
+            ],
+            [
+              1,
+              4,
+              2
+            ],
+            [
+              3,
+              8,
+              73
+            ]
+          ]
+        },
+        "model_hashes": {
+          "Gills V3": "e0f47d474b6ebe7b8a6bf6a6b829d034c32a4cb344066aee985f088f5c6dc67a",
+          "Gills V4 Phase 1": "5c4de659c968a5b92f787633522e70260ef7e12a562d0c88c34a2a5b2c4f2fad",
+          "Gills V4 Phase 2": "9b64655e0301b7d8770c39d606fc18cca0e1a88b7bf7838ee2a62bb1cf2f3c68"
+        },
+        "model_paths": {
+          "Gills V3": "/content/gdrive/MyDrive/AquaSense_Gills_V3_Training/aquasense_gills_v3_phase1_best.keras",
+          "Gills V4 Phase 1": "/content/AquaSense_Gills_V4_Experimental_20261130_124428_197524/gills_v4_phase1_best.keras",
+          "Gills V4 Phase 2": "/content/AquaSense_Gills_V4_Experimental_20261130_124428_197524/gills_v4_phase2_best.keras"
+        },
+        "highest_accuracy_candidate": "Gills V3",
+        "highest_macro_f1_candidate": "Gills V3",
+        "lowest_critical_error_candidate": "Gills V3",
+        "final_model_selection": "PENDING",
+        "confidence_threshold_screening": "PENDING",
+        "reserved_test_evaluated": false,
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "confidence_screening_report": {
+        "project": "AquaSense",
+        "fish_part": "Gills",
+        "validation_images": 105,
+        "models_screened": 3,
+        "configurations_tested": 3030,
+        "qualified_configurations": 0,
+        "criteria": {
+          "minimum_coverage": 0.7,
+          "minimum_accepted_accuracy": 0.95,
+          "minimum_effective_class_recall": 0.6,
+          "maximum_spoiled_as_fresh": 0,
+          "maximum_spoiled_as_moderate": 0
+        },
+        "selected_experimental_configuration": null,
+        "baseline_085_results": [
+          {
+            "model": "Gills V3",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 79,
+            "correct_accepted": 79,
+            "incorrect_accepted": 0,
+            "inconclusive_images": 26,
+            "coverage": 0.7523809523809524,
+            "accepted_accuracy": 1.0,
+            "effective_accuracy": 0.7523809523809524,
+            "fresh_recall": 0.21428571428571427,
+            "moderate_recall": 0.5714285714285714,
+            "spoiled_recall": 0.8571428571428571,
+            "minimum_class_recall": 0.21428571428571427,
+            "balanced_effective_recall": 0.5476190476190476,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          },
+          {
+            "model": "Gills V4 Phase 1",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 56,
+            "correct_accepted": 54,
+            "incorrect_accepted": 2,
+            "inconclusive_images": 49,
+            "coverage": 0.5333333333333333,
+            "accepted_accuracy": 0.9642857142857143,
+            "effective_accuracy": 0.5142857142857142,
+            "fresh_recall": 0.0,
+            "moderate_recall": 0.0,
+            "spoiled_recall": 0.6428571428571429,
+            "minimum_class_recall": 0.0,
+            "balanced_effective_recall": 0.2142857142857143,
+            "spoiled_as_fresh": 1,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          },
+          {
+            "model": "Gills V4 Phase 2",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 61,
+            "correct_accepted": 57,
+            "incorrect_accepted": 4,
+            "inconclusive_images": 44,
+            "coverage": 0.580952380952381,
+            "accepted_accuracy": 0.9344262295081968,
+            "effective_accuracy": 0.5428571428571428,
+            "fresh_recall": 0.0,
+            "moderate_recall": 0.0,
+            "spoiled_recall": 0.6785714285714286,
+            "minimum_class_recall": 0.0,
+            "balanced_effective_recall": 0.2261904761904762,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          }
+        ],
+        "reserved_test_evaluated": false,
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "final_experimental_status": {
+        "project": "AquaSense",
+        "fish_part": "Gills",
+        "experiment": "Gills V4 Historical Dataset Experiment",
+        "training_completed": true,
+        "leading_experimental_candidate": "Gills V3",
+        "comparison_results": {
+          "Gills V3": {
+            "accuracy": 0.9047619047619048,
+            "balanced_accuracy": 0.9404761904761906,
+            "macro_f1": 0.8335727969348659,
+            "fresh_recall": 0.9285714285714286,
+            "moderate_recall": 1.0,
+            "spoiled_recall": 0.8928571428571429,
+            "spoiled_as_fresh": 2,
+            "spoiled_as_moderate": 7,
+            "correct_predictions": 95,
+            "incorrect_predictions": 10
+          },
+          "Gills V4 Phase 1": {
+            "accuracy": 0.7523809523809524,
+            "balanced_accuracy": 0.6825396825396824,
+            "macro_f1": 0.593833067517278,
+            "fresh_recall": 0.8571428571428571,
+            "moderate_recall": 0.42857142857142855,
+            "spoiled_recall": 0.7619047619047619,
+            "spoiled_as_fresh": 8,
+            "spoiled_as_moderate": 12,
+            "correct_predictions": 79,
+            "incorrect_predictions": 26
+          },
+          "Gills V4 Phase 2": {
+            "accuracy": 0.8380952380952381,
+            "balanced_accuracy": 0.7420634920634921,
+            "macro_f1": 0.6884843292639395,
+            "fresh_recall": 0.7857142857142857,
+            "moderate_recall": 0.5714285714285714,
+            "spoiled_recall": 0.8690476190476191,
+            "spoiled_as_fresh": 3,
+            "spoiled_as_moderate": 8,
+            "correct_predictions": 88,
+            "incorrect_predictions": 17
+          }
+        },
+        "threshold_configurations_tested": 3030,
+        "qualified_configurations": 0,
+        "selected_qualified_model": null,
+        "screening_status": "NOT_QUALIFIED",
+        "reserved_test_evaluated_in_this_experiment": false,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false,
+        "original_models_preserved": true
+      },
+      "notebook": {
+        "path": "docs/ai_training/experimental_notebooks/AquaSense_Gills_V4_Improvement.ipynb",
+        "size_bytes": 532030,
+        "sha256": "8da0a8ea6a85c077a56867ef987994cf72a498cd188e84070fd0ce280dceab4e",
+        "total_cells": 38,
+        "markdown_cells": 13,
+        "code_cells": 25,
+        "executed_code_cells": 14,
+        "cell_errors": [
+          {
+            "cell_index": 20,
+            "ename": "AssertionError",
+            "evalue": "Collect new independently referenceable field captures first"
+          }
+        ]
+      }
+    },
+    "eyes_v5": {
+      "fish_part": "Eyes",
+      "archive_path": "docs/ai_training/experimental_backups/AquaSense_Eyes_V5_Experimental_20261130_134519_862402_BACKUP.zip",
+      "archive_size_bytes": 45421990,
+      "archive_sha256": "f8b650bca8b4ee66fdd4973c82423bae2779b7c3b098ec99269c1a75ee6aecaf",
+      "entry_count": 41,
+      "crc_testzip_result": "PASSED",
+      "unsafe_paths": [],
+      "symlinks": [],
+      "manifest_entries": 40,
+      "manifest_mismatches": 0,
+      "archived_keras_checkpoints": {
+        "eyes_v5_phase1_best.keras": {
+          "size_bytes": 19037640,
+          "sha256": "47f6717d343d7bb6efaf4c1e67c5bec3a08029463959b5f204c21ff873341f09"
+        },
+        "eyes_v5_phase2_best.keras": {
+          "size_bytes": 30905330,
+          "sha256": "6fba266da9ff573d8c9368859bf22f000a747387a420f3bab855766906360845"
+        }
+      },
+      "dataset_splits": {
+        "train_manifest.csv": {
+          "count": 642,
+          "labels": {
+            "Fresh": 213,
+            "Moderate": 225,
+            "Spoiled": 204
+          }
+        },
+        "val_manifest.csv": {
+          "count": 118,
+          "labels": {
+            "Fresh": 46,
+            "Moderate": 36,
+            "Spoiled": 36
+          }
+        },
+        "reserved_test_manifest.csv": {
+          "count": 134,
+          "labels": {
+            "Fresh": 53,
+            "Moderate": 50,
+            "Spoiled": 31
+          }
+        },
+        "quarantine_manifest.csv": {
+          "count": 0,
+          "labels": {}
+        }
+      },
+      "dataset_screening_report": {
+        "project": "AquaSense Eyes V5 Experimental",
+        "original_images": 894,
+        "training_images": 642,
+        "validation_images": 118,
+        "reserved_test_images": 134,
+        "quarantined_images": 0,
+        "quarantined_groups": 0,
+        "cross_split_candidates": 0,
+        "remaining_detected_cross_split_candidates": 0,
+        "image_integrity_problems": 0,
+        "dhash_distance_limit": 4,
+        "source_manifest_hashes": {
+          "train": "651a55641de80dbf3c86f1ca129378aaab1f8b866d5da003abd7f556a68e5615",
+          "val": "06764ec6241202beb7381562397c2c6ceb34810b8cd230ab92bc3ca7b97c18bc",
+          "test": "353b31c845449ec12577e2e59a82da0e49d6f626db13af3c11e607714819e8df"
+        },
+        "similarity_is_proof_of_duplicate": false,
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "reserved_test_predictions_performed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "training_config": {
+        "project": "AquaSense Eyes V5 Experimental",
+        "seed": 42,
+        "image_size": [
+          224,
+          224
+        ],
+        "batch_size": 16,
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_weights": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0
+        },
+        "class_imbalance_ratio": 1.1029411764705883,
+        "training_images": 642,
+        "validation_images": 118,
+        "reserved_test_images": 134,
+        "preprocessing": {
+          "decoder": "PIL",
+          "exif_transpose": true,
+          "color_order": "RGB",
+          "resize_method": "PIL_BILINEAR",
+          "dtype": "float32",
+          "pixel_range": [
+            0,
+            255
+          ],
+          "normalization": "embedded_in_model",
+          "roi_cropping": false
+        },
+        "cache_location": "Colab RAM",
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "reserved_test_predictions_performed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "model_build_config": {
+        "project": "AquaSense",
+        "fish_part": "Eyes",
+        "model": "Eyes V5 Experimental",
+        "architecture": "EfficientNetB0",
+        "pretrained_weights": "ImageNet",
+        "input_shape": [
+          224,
+          224,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_pixel_range": [
+          0,
+          255
+        ],
+        "color_order": "RGB",
+        "resize_method": "PIL_BILINEAR",
+        "exif_transpose": true,
+        "normalization": "EfficientNetB0_internal_preprocessing",
+        "external_mobilenet_normalization": false,
+        "roi_cropping": false,
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_weights": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 1.0
+        },
+        "learning_rate": 0.0003,
+        "backbone_frozen": true,
+        "feature_dropout": 0.35,
+        "classifier_dropout": 0.3,
+        "l2_regularization": 0.0001,
+        "total_parameters": 4213926,
+        "trainable_parameters": 164355,
+        "non_trainable_parameters": 4049571,
+        "training_images": 642,
+        "validation_images": 118,
+        "reserved_test_images": 134,
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "phase1_training": {
+        "completed_epochs": 15,
+        "best_checkpoint_epoch": 12,
+        "checkpoint_sha256": "47f6717d343d7bb6efaf4c1e67c5bec3a08029463959b5f204c21ff873341f09"
+      },
+      "phase2_training": {
+        "completed_epochs": 4,
+        "best_checkpoint_epoch": 1,
+        "checkpoint_sha256": "6fba266da9ff573d8c9368859bf22f000a747387a420f3bab855766906360845"
+      },
+      "comparison_report": {
+        "project": "AquaSense",
+        "fish_part": "Eyes",
+        "models_compared": 4,
+        "validation_images": 118,
+        "same_validation_dataset": true,
+        "validation_label_order_verified": true,
+        "historical_baselines_reproduced": true,
+        "results": {
+          "Eyes V4 Phase 1": {
+            "accuracy": 0.7457627118644068,
+            "balanced_accuracy": 0.7443639291465378,
+            "macro_f1": 0.7430381994828191,
+            "fresh_recall": 0.7608695652173914,
+            "moderate_recall": 0.8888888888888888,
+            "spoiled_recall": 0.5833333333333334,
+            "spoiled_as_fresh": 3,
+            "spoiled_as_moderate": 12,
+            "correct_predictions": 88,
+            "incorrect_predictions": 30
+          },
+          "Eyes V4 Phase 2": {
+            "accuracy": 0.7203389830508474,
+            "balanced_accuracy": 0.7085346215780999,
+            "macro_f1": 0.7093434343434343,
+            "fresh_recall": 0.8478260869565217,
+            "moderate_recall": 0.6944444444444444,
+            "spoiled_recall": 0.5833333333333334,
+            "spoiled_as_fresh": 3,
+            "spoiled_as_moderate": 12,
+            "correct_predictions": 85,
+            "incorrect_predictions": 33
+          },
+          "Eyes V5 Phase 1": {
+            "accuracy": 0.8135593220338984,
+            "balanced_accuracy": 0.8144122383252818,
+            "macro_f1": 0.8143247055061639,
+            "fresh_recall": 0.8043478260869565,
+            "moderate_recall": 0.9444444444444444,
+            "spoiled_recall": 0.6944444444444444,
+            "spoiled_as_fresh": 2,
+            "spoiled_as_moderate": 9,
+            "correct_predictions": 96,
+            "incorrect_predictions": 22
+          },
+          "Eyes V5 Phase 2": {
+            "accuracy": 0.7711864406779662,
+            "balanced_accuracy": 0.7661030595813205,
+            "macro_f1": 0.7670876816813799,
+            "fresh_recall": 0.8260869565217391,
+            "moderate_recall": 0.7777777777777778,
+            "spoiled_recall": 0.6944444444444444,
+            "spoiled_as_fresh": 2,
+            "spoiled_as_moderate": 9,
+            "correct_predictions": 91,
+            "incorrect_predictions": 27
+          }
+        },
+        "confusion_matrices": {
+          "Eyes V4 Phase 1": [
+            [
+              35,
+              11,
+              0
+            ],
+            [
+              2,
+              32,
+              2
+            ],
+            [
+              3,
+              12,
+              21
+            ]
+          ],
+          "Eyes V4 Phase 2": [
+            [
+              39,
+              7,
+              0
+            ],
+            [
+              2,
+              25,
+              9
+            ],
+            [
+              3,
+              12,
+              21
+            ]
+          ],
+          "Eyes V5 Phase 1": [
+            [
+              37,
+              9,
+              0
+            ],
+            [
+              2,
+              34,
+              0
+            ],
+            [
+              2,
+              9,
+              25
+            ]
+          ],
+          "Eyes V5 Phase 2": [
+            [
+              38,
+              8,
+              0
+            ],
+            [
+              2,
+              28,
+              6
+            ],
+            [
+              2,
+              9,
+              25
+            ]
+          ]
+        },
+        "model_hashes": {
+          "Eyes V4 Phase 1": "2bde887d4e29d1f013b3eb4ecaf484d8f485cc6239dbf3d1895b8635f021e896",
+          "Eyes V4 Phase 2": "f6c8aeb9c774e984a639147115a362bb374c7bb5a537ce9b0fc8f03ec1e20cf8",
+          "Eyes V5 Phase 1": "47f6717d343d7bb6efaf4c1e67c5bec3a08029463959b5f204c21ff873341f09",
+          "Eyes V5 Phase 2": "6fba266da9ff573d8c9368859bf22f000a747387a420f3bab855766906360845"
+        },
+        "highest_accuracy_candidate": "Eyes V5 Phase 1",
+        "highest_macro_f1_candidate": "Eyes V5 Phase 1",
+        "lowest_critical_error_candidate": "Eyes V5 Phase 1",
+        "final_model_selection": "PENDING",
+        "confidence_threshold_screening": "PENDING",
+        "historical_labels_only": true,
+        "reserved_test_evaluated": false,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "confidence_screening_report": {
+        "project": "AquaSense",
+        "fish_part": "Eyes",
+        "validation_images": 118,
+        "models_screened": 4,
+        "configurations_tested": 4040,
+        "unique_configurations_tested": 4000,
+        "qualified_configurations": 0,
+        "criteria": {
+          "minimum_coverage": 0.7,
+          "minimum_accepted_accuracy": 0.95,
+          "minimum_effective_class_recall": 0.6,
+          "maximum_spoiled_as_fresh": 0,
+          "maximum_spoiled_as_moderate": 0
+        },
+        "selected_experimental_configuration": null,
+        "leading_unthresholded_candidate": "Eyes V5 Phase 1",
+        "baseline_085_results": [
+          {
+            "model": "Eyes V4 Phase 1",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 29,
+            "correct_accepted": 28,
+            "incorrect_accepted": 1,
+            "inconclusive_images": 89,
+            "coverage": 0.2457627118644068,
+            "accepted_accuracy": 0.9655172413793104,
+            "effective_accuracy": 0.23728813559322035,
+            "fresh_recall": 0.1956521739130435,
+            "moderate_recall": 0.25,
+            "spoiled_recall": 0.2777777777777778,
+            "fresh_coverage": 0.21739130434782608,
+            "moderate_coverage": 0.25,
+            "spoiled_coverage": 0.2777777777777778,
+            "minimum_class_recall": 0.1956521739130435,
+            "balanced_effective_recall": 0.24114331723027374,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          },
+          {
+            "model": "Eyes V4 Phase 2",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 33,
+            "correct_accepted": 26,
+            "incorrect_accepted": 7,
+            "inconclusive_images": 85,
+            "coverage": 0.2796610169491525,
+            "accepted_accuracy": 0.7878787878787878,
+            "effective_accuracy": 0.22033898305084745,
+            "fresh_recall": 0.2608695652173913,
+            "moderate_recall": 0.25,
+            "spoiled_recall": 0.1388888888888889,
+            "fresh_coverage": 0.2826086956521739,
+            "moderate_coverage": 0.25,
+            "spoiled_coverage": 0.3055555555555556,
+            "minimum_class_recall": 0.1388888888888889,
+            "balanced_effective_recall": 0.21658615136876005,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 6,
+            "qualified": false
+          },
+          {
+            "model": "Eyes V5 Phase 1",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 48,
+            "correct_accepted": 46,
+            "incorrect_accepted": 2,
+            "inconclusive_images": 70,
+            "coverage": 0.4067796610169492,
+            "accepted_accuracy": 0.9583333333333334,
+            "effective_accuracy": 0.3898305084745763,
+            "fresh_recall": 0.2826086956521739,
+            "moderate_recall": 0.2777777777777778,
+            "spoiled_recall": 0.6388888888888888,
+            "fresh_coverage": 0.30434782608695654,
+            "moderate_coverage": 0.2777777777777778,
+            "spoiled_coverage": 0.6666666666666666,
+            "minimum_class_recall": 0.2777777777777778,
+            "balanced_effective_recall": 0.3997584541062802,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 1,
+            "qualified": false
+          },
+          {
+            "model": "Eyes V5 Phase 2",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 50,
+            "correct_accepted": 49,
+            "incorrect_accepted": 1,
+            "inconclusive_images": 68,
+            "coverage": 0.423728813559322,
+            "accepted_accuracy": 0.98,
+            "effective_accuracy": 0.4152542372881356,
+            "fresh_recall": 0.34782608695652173,
+            "moderate_recall": 0.25,
+            "spoiled_recall": 0.6666666666666666,
+            "fresh_coverage": 0.3695652173913043,
+            "moderate_coverage": 0.25,
+            "spoiled_coverage": 0.6666666666666666,
+            "minimum_class_recall": 0.25,
+            "balanced_effective_recall": 0.42149758454106284,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          }
+        ],
+        "diagnostic_candidates": [
+          {
+            "model": "Eyes V5 Phase 1",
+            "screening_type": "class_specific",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.5,
+            "spoiled_threshold": 0.5,
+            "accepted_images": 89,
+            "correct_accepted": 71,
+            "incorrect_accepted": 18,
+            "inconclusive_images": 29,
+            "coverage": 0.7542372881355932,
+            "accepted_accuracy": 0.797752808988764,
+            "effective_accuracy": 0.6016949152542372,
+            "fresh_recall": 0.2826086956521739,
+            "moderate_recall": 0.9444444444444444,
+            "spoiled_recall": 0.6666666666666666,
+            "fresh_coverage": 0.4782608695652174,
+            "moderate_coverage": 0.9444444444444444,
+            "spoiled_coverage": 0.9166666666666666,
+            "minimum_class_recall": 0.2826086956521739,
+            "balanced_effective_recall": 0.6312399355877617,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 9,
+            "qualified": false
+          },
+          {
+            "model": "Eyes V5 Phase 2",
+            "screening_type": "class_specific",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.5,
+            "spoiled_threshold": 0.55,
+            "accepted_images": 87,
+            "correct_accepted": 69,
+            "incorrect_accepted": 18,
+            "inconclusive_images": 31,
+            "coverage": 0.7372881355932204,
+            "accepted_accuracy": 0.7931034482758621,
+            "effective_accuracy": 0.5847457627118644,
+            "fresh_recall": 0.34782608695652173,
+            "moderate_recall": 0.7777777777777778,
+            "spoiled_recall": 0.6944444444444444,
+            "fresh_coverage": 0.5217391304347826,
+            "moderate_coverage": 0.8055555555555556,
+            "spoiled_coverage": 0.9444444444444444,
+            "minimum_class_recall": 0.34782608695652173,
+            "balanced_effective_recall": 0.606682769726248,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 9,
+            "qualified": false
+          },
+          {
+            "model": "Eyes V4 Phase 1",
+            "screening_type": "class_specific",
+            "fresh_threshold": 0.75,
+            "moderate_threshold": 0.5,
+            "spoiled_threshold": 0.5,
+            "accepted_images": 83,
+            "correct_accepted": 58,
+            "incorrect_accepted": 25,
+            "inconclusive_images": 35,
+            "coverage": 0.7033898305084746,
+            "accepted_accuracy": 0.6987951807228916,
+            "effective_accuracy": 0.4915254237288136,
+            "fresh_recall": 0.2608695652173913,
+            "moderate_recall": 0.6944444444444444,
+            "spoiled_recall": 0.5833333333333334,
+            "fresh_coverage": 0.4782608695652174,
+            "moderate_coverage": 0.7777777777777778,
+            "spoiled_coverage": 0.9166666666666666,
+            "minimum_class_recall": 0.2608695652173913,
+            "balanced_effective_recall": 0.5128824476650564,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 12,
+            "qualified": false
+          },
+          {
+            "model": "Eyes V4 Phase 2",
+            "screening_type": "class_specific",
+            "fresh_threshold": 0.65,
+            "moderate_threshold": 0.5,
+            "spoiled_threshold": 0.6,
+            "accepted_images": 83,
+            "correct_accepted": 63,
+            "incorrect_accepted": 20,
+            "inconclusive_images": 35,
+            "coverage": 0.7033898305084746,
+            "accepted_accuracy": 0.7590361445783133,
+            "effective_accuracy": 0.5338983050847458,
+            "fresh_recall": 0.5434782608695652,
+            "moderate_recall": 0.4722222222222222,
+            "spoiled_recall": 0.5833333333333334,
+            "fresh_coverage": 0.6956521739130435,
+            "moderate_coverage": 0.5,
+            "spoiled_coverage": 0.9166666666666666,
+            "minimum_class_recall": 0.4722222222222222,
+            "balanced_effective_recall": 0.533011272141707,
+            "spoiled_as_fresh": 1,
+            "spoiled_as_moderate": 11,
+            "qualified": false
+          }
+        ],
+        "reserved_test_evaluated": false,
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "final_experimental_status": {
+        "project": "AquaSense",
+        "fish_part": "Eyes",
+        "experiment": "Eyes V5 Experimental Improvement",
+        "architecture": "EfficientNetB0",
+        "training_completed": true,
+        "original_images": 894,
+        "training_images": 642,
+        "validation_images": 118,
+        "reserved_test_images": 134,
+        "leading_experimental_candidate": "Eyes V5 Phase 1",
+        "best_checkpoint": "eyes_v5_phase1_best.keras",
+        "best_checkpoint_sha256": "47f6717d343d7bb6efaf4c1e67c5bec3a08029463959b5f204c21ff873341f09",
+        "comparison_results": {
+          "Eyes V4 Phase 1": {
+            "accuracy": 0.7457627118644068,
+            "balanced_accuracy": 0.7443639291465378,
+            "macro_f1": 0.7430381994828191,
+            "fresh_recall": 0.7608695652173914,
+            "moderate_recall": 0.8888888888888888,
+            "spoiled_recall": 0.5833333333333334,
+            "spoiled_as_fresh": 3,
+            "spoiled_as_moderate": 12,
+            "correct_predictions": 88,
+            "incorrect_predictions": 30
+          },
+          "Eyes V4 Phase 2": {
+            "accuracy": 0.7203389830508474,
+            "balanced_accuracy": 0.7085346215780999,
+            "macro_f1": 0.7093434343434343,
+            "fresh_recall": 0.8478260869565217,
+            "moderate_recall": 0.6944444444444444,
+            "spoiled_recall": 0.5833333333333334,
+            "spoiled_as_fresh": 3,
+            "spoiled_as_moderate": 12,
+            "correct_predictions": 85,
+            "incorrect_predictions": 33
+          },
+          "Eyes V5 Phase 1": {
+            "accuracy": 0.8135593220338984,
+            "balanced_accuracy": 0.8144122383252818,
+            "macro_f1": 0.8143247055061639,
+            "fresh_recall": 0.8043478260869565,
+            "moderate_recall": 0.9444444444444444,
+            "spoiled_recall": 0.6944444444444444,
+            "spoiled_as_fresh": 2,
+            "spoiled_as_moderate": 9,
+            "correct_predictions": 96,
+            "incorrect_predictions": 22
+          },
+          "Eyes V5 Phase 2": {
+            "accuracy": 0.7711864406779662,
+            "balanced_accuracy": 0.7661030595813205,
+            "macro_f1": 0.7670876816813799,
+            "fresh_recall": 0.8260869565217391,
+            "moderate_recall": 0.7777777777777778,
+            "spoiled_recall": 0.6944444444444444,
+            "spoiled_as_fresh": 2,
+            "spoiled_as_moderate": 9,
+            "correct_predictions": 91,
+            "incorrect_predictions": 27
+          }
+        },
+        "threshold_configurations_tested": 4040,
+        "qualified_configurations": 0,
+        "selected_qualified_configuration": null,
+        "screening_status": "NOT_QUALIFIED",
+        "historical_labels_only": true,
+        "reserved_test_evaluated": false,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false,
+        "original_models_preserved": true
+      },
+      "notebook": {
+        "path": "docs/ai_training/experimental_notebooks/AquaSense_Eyes_V5_Improvement.ipynb",
+        "size_bytes": 2219866,
+        "sha256": "2ba9fc45c92ea52c78a6e3c91c43203396e9053744fa75f3289e7d7fe260dc36",
+        "total_cells": 10,
+        "markdown_cells": 0,
+        "code_cells": 10,
+        "executed_code_cells": 10,
+        "cell_errors": []
+      }
+    },
+    "scales_v4": {
+      "fish_part": "Skin/Scales",
+      "archive_path": "docs/ai_training/experimental_backups/AquaSense_Scales_V4_Experimental_20261130_151637_270872_BACKUP.zip",
+      "archive_size_bytes": 47516618,
+      "archive_sha256": "cb9039e6481ce10b75fda118c9c7dbb0fa3dd4df0c401a866c370773a189f59a",
+      "entry_count": 49,
+      "crc_testzip_result": "PASSED",
+      "unsafe_paths": [],
+      "symlinks": [],
+      "manifest_entries": 48,
+      "manifest_mismatches": 0,
+      "archived_keras_checkpoints": {
+        "scales_v4_phase1_best.keras": {
+          "size_bytes": 19037669,
+          "sha256": "6254ff6194925dadd127c6ced92cf3540ebe2637015b0c1806dc4b3833fd4c80"
+        },
+        "scales_v4_phase2_best.keras": {
+          "size_bytes": 30905359,
+          "sha256": "0ab585dcad70326a41d6a767cfa257e9c50d118eda2a36ef81794884e7b83c4e"
+        }
+      },
+      "dataset_splits": {
+        "train_manifest.csv": {
+          "count": 440,
+          "labels": {
+            "Fresh": 103,
+            "Moderate": 263,
+            "Spoiled": 74
+          }
+        },
+        "val_manifest.csv": {
+          "count": 106,
+          "labels": {
+            "Fresh": 19,
+            "Moderate": 58,
+            "Spoiled": 29
+          }
+        },
+        "reserved_test_manifest.csv": {
+          "count": 106,
+          "labels": {
+            "Fresh": 25,
+            "Moderate": 51,
+            "Spoiled": 30
+          }
+        },
+        "quarantine_manifest.csv": {
+          "count": 0,
+          "labels": {}
+        }
+      },
+      "dataset_screening_report": {
+        "project": "AquaSense Scales V4 Experimental",
+        "original_images": 652,
+        "training_images": 440,
+        "validation_images": 106,
+        "reserved_test_images": 106,
+        "quarantined_images": 0,
+        "quarantined_groups": 0,
+        "image_integrity_problems": 0,
+        "cross_split_candidates": 0,
+        "remaining_detected_cross_split_candidates": 0,
+        "dhash_distance_limit": 4,
+        "source_manifest_hashes": {
+          "train": "5a75cb901b5a84f424588d97e34bbf16bf6c364ec4aca73de2d893df637354e9",
+          "val": "73885eecd6df6af331c6ffd3ee3ba9d9cebb1235e35b77e75a30faeca4818301",
+          "test": "1c0cdf4dc80edc4c70ae2c1bf8b68f427d87acfa4b94df38aad1da8c062d95fc"
+        },
+        "actual_image_integrity_verified": true,
+        "known_group_overlap": 0,
+        "quality_review_completed": false,
+        "similarity_is_proof_of_duplicate": false,
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "reserved_test_predictions_performed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "training_config": {
+        "project": "AquaSense Scales V4 Experimental",
+        "planned_architecture": "EfficientNetB0",
+        "seed": 42,
+        "image_size": [
+          224,
+          224
+        ],
+        "batch_size": 16,
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_weights": {
+          "0": 1.2398157967298566,
+          "1": 0.7758859785786498,
+          "2": 1.4627156833870254
+        },
+        "class_imbalance_ratio": 3.554054054054054,
+        "class_weight_method": "normalized_square_root_balanced",
+        "training_images": 440,
+        "validation_images": 106,
+        "reserved_test_images": 106,
+        "preprocessing": {
+          "decoder": "PIL",
+          "exif_transpose": true,
+          "color_order": "RGB",
+          "resize_method": "PIL_BILINEAR",
+          "dtype": "float32",
+          "pixel_range": [
+            0,
+            255
+          ],
+          "normalization": "planned_EfficientNetB0_internal",
+          "automatic_roi_cropping": false,
+          "approved_roi_applied": false,
+          "artificial_blur": false,
+          "color_filtering": false
+        },
+        "cache_location": "Colab RAM",
+        "quality_review_completed": false,
+        "historical_labels_only": true,
+        "independent_validation_completed": false,
+        "reserved_test_predictions_performed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "model_build_config": {
+        "project": "AquaSense",
+        "fish_part": "Skin/Scales",
+        "model": "Scales V4 Experimental",
+        "architecture": "EfficientNetB0",
+        "pretrained_weights": "ImageNet",
+        "input_shape": [
+          224,
+          224,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_pixel_range": [
+          0,
+          255
+        ],
+        "color_order": "RGB",
+        "resize_method": "PIL_BILINEAR",
+        "exif_transpose": true,
+        "normalization": "EfficientNetB0_internal_preprocessing",
+        "external_mobilenet_normalization": false,
+        "roi_cropping": false,
+        "artificial_blur": false,
+        "aggressive_color_augmentation": false,
+        "class_mapping": {
+          "Fresh": 0,
+          "Moderate": 1,
+          "Spoiled": 2
+        },
+        "class_weights": {
+          "0": 1.2398157967298566,
+          "1": 0.7758859785786498,
+          "2": 1.4627156833870254
+        },
+        "learning_rate": 0.0003,
+        "backbone_frozen": true,
+        "feature_dropout": 0.35,
+        "classifier_dropout": 0.3,
+        "l2_regularization": 0.0001,
+        "total_parameters": 4213926,
+        "trainable_parameters": 164355,
+        "non_trainable_parameters": 4049571,
+        "training_images": 440,
+        "validation_images": 106,
+        "reserved_test_images": 106,
+        "historical_labels_only": true,
+        "quality_review_completed": false,
+        "independent_validation_completed": false,
+        "reserved_test_predictions_performed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "phase1_training": {
+        "completed_epochs": 10,
+        "best_checkpoint_epoch": 6,
+        "checkpoint_sha256": "6254ff6194925dadd127c6ced92cf3540ebe2637015b0c1806dc4b3833fd4c80"
+      },
+      "phase2_training": {
+        "completed_epochs": 9,
+        "best_checkpoint_epoch": 6,
+        "checkpoint_sha256": "0ab585dcad70326a41d6a767cfa257e9c50d118eda2a36ef81794884e7b83c4e"
+      },
+      "comparison_report": {
+        "project": "AquaSense",
+        "fish_part": "Skin/Scales",
+        "models_compared": 4,
+        "validation_images": 106,
+        "same_validation_dataset": true,
+        "validation_label_order_verified": true,
+        "historical_baselines_reproduced": true,
+        "results": {
+          "Scales V3 Phase 1": {
+            "accuracy": 0.37735849056603776,
+            "balanced_accuracy": 0.28160919540229884,
+            "macro_f1": 0.25493025493025495,
+            "fresh_recall": 0.0,
+            "moderate_recall": 0.5344827586206896,
+            "spoiled_recall": 0.3103448275862069,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 20,
+            "total_missed_spoiled": 20,
+            "correct_predictions": 40,
+            "incorrect_predictions": 66
+          },
+          "Scales V3 Phase 2": {
+            "accuracy": 0.6037735849056604,
+            "balanced_accuracy": 0.6315789473684211,
+            "macro_f1": 0.5826388888888888,
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.6206896551724138,
+            "spoiled_recall": 0.3793103448275862,
+            "spoiled_as_fresh": 6,
+            "spoiled_as_moderate": 12,
+            "total_missed_spoiled": 18,
+            "correct_predictions": 64,
+            "incorrect_predictions": 42
+          },
+          "Scales V4 Phase 1": {
+            "accuracy": 0.6981132075471698,
+            "balanced_accuracy": 0.6488203266787659,
+            "macro_f1": 0.6124171619867459,
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.9137931034482759,
+            "spoiled_recall": 0.13793103448275862,
+            "spoiled_as_fresh": 2,
+            "spoiled_as_moderate": 23,
+            "total_missed_spoiled": 25,
+            "correct_predictions": 74,
+            "incorrect_predictions": 32
+          },
+          "Scales V4 Phase 2": {
+            "accuracy": 0.5849056603773585,
+            "balanced_accuracy": 0.5913490623109497,
+            "macro_f1": 0.5712987972854935,
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.6724137931034483,
+            "spoiled_recall": 0.20689655172413793,
+            "spoiled_as_fresh": 1,
+            "spoiled_as_moderate": 22,
+            "total_missed_spoiled": 23,
+            "correct_predictions": 62,
+            "incorrect_predictions": 44
+          }
+        },
+        "confusion_matrices": {
+          "Scales V3 Phase 1": [
+            [
+              0,
+              17,
+              2
+            ],
+            [
+              1,
+              31,
+              26
+            ],
+            [
+              0,
+              20,
+              9
+            ]
+          ],
+          "Scales V3 Phase 2": [
+            [
+              17,
+              2,
+              0
+            ],
+            [
+              22,
+              36,
+              0
+            ],
+            [
+              6,
+              12,
+              11
+            ]
+          ],
+          "Scales V4 Phase 1": [
+            [
+              17,
+              2,
+              0
+            ],
+            [
+              3,
+              53,
+              2
+            ],
+            [
+              2,
+              23,
+              4
+            ]
+          ],
+          "Scales V4 Phase 2": [
+            [
+              17,
+              2,
+              0
+            ],
+            [
+              4,
+              39,
+              15
+            ],
+            [
+              1,
+              22,
+              6
+            ]
+          ]
+        },
+        "model_hashes": {
+          "Scales V3 Phase 1": "9c5aae48a97e69f52ed04cf0152f2c3b1112f9166b926ab6f7f4d742660f2d82",
+          "Scales V3 Phase 2": "930ec19999f5acafa7b29e60b31ce7b41dac178bdf7e56557cb6741c902e3ae7",
+          "Scales V4 Phase 1": "6254ff6194925dadd127c6ced92cf3540ebe2637015b0c1806dc4b3833fd4c80",
+          "Scales V4 Phase 2": "0ab585dcad70326a41d6a767cfa257e9c50d118eda2a36ef81794884e7b83c4e"
+        },
+        "highest_accuracy_candidate": "Scales V4 Phase 1",
+        "highest_macro_f1_candidate": "Scales V4 Phase 1",
+        "highest_spoiled_recall_candidate": "Scales V3 Phase 2",
+        "lowest_spoiled_as_fresh_candidate": "Scales V3 Phase 1",
+        "lowest_total_missed_spoiled_candidate": "Scales V3 Phase 2",
+        "final_model_selection": "PENDING",
+        "confidence_threshold_screening": "PENDING",
+        "historical_labels_only": true,
+        "quality_review_completed": false,
+        "reserved_test_evaluated": false,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "confidence_screening_report": {
+        "project": "AquaSense",
+        "fish_part": "Skin/Scales",
+        "validation_images": 106,
+        "models_screened": 4,
+        "configurations_tested": 4040,
+        "unique_configurations_tested": 4000,
+        "qualified_configurations": 0,
+        "criteria": {
+          "minimum_coverage": 0.7,
+          "minimum_accepted_accuracy": 0.95,
+          "minimum_effective_class_recall": 0.6,
+          "maximum_spoiled_as_fresh": 0,
+          "maximum_spoiled_as_moderate": 0
+        },
+        "selected_experimental_configuration": null,
+        "leading_unthresholded_candidate": "Scales V4 Phase 1",
+        "highest_spoiled_recall_candidate": "Scales V3 Phase 2",
+        "recall_upper_bounds": {
+          "Scales V3 Phase 1": {
+            "fresh_recall": 0.0,
+            "moderate_recall": 0.5344827586206896,
+            "spoiled_recall": 0.3103448275862069,
+            "minimum_class_recall": 0.0,
+            "recall_gate_possible": false
+          },
+          "Scales V3 Phase 2": {
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.6206896551724138,
+            "spoiled_recall": 0.3793103448275862,
+            "minimum_class_recall": 0.3793103448275862,
+            "recall_gate_possible": false
+          },
+          "Scales V4 Phase 1": {
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.9137931034482759,
+            "spoiled_recall": 0.13793103448275862,
+            "minimum_class_recall": 0.13793103448275862,
+            "recall_gate_possible": false
+          },
+          "Scales V4 Phase 2": {
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.6724137931034483,
+            "spoiled_recall": 0.20689655172413793,
+            "minimum_class_recall": 0.20689655172413793,
+            "recall_gate_possible": false
+          }
+        },
+        "baseline_085_results": [
+          {
+            "model": "Scales V3 Phase 1",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 0,
+            "correct_accepted": 0,
+            "incorrect_accepted": 0,
+            "inconclusive_images": 106,
+            "coverage": 0.0,
+            "accepted_accuracy": 0.0,
+            "effective_accuracy": 0.0,
+            "fresh_recall": 0.0,
+            "moderate_recall": 0.0,
+            "spoiled_recall": 0.0,
+            "fresh_coverage": 0.0,
+            "moderate_coverage": 0.0,
+            "spoiled_coverage": 0.0,
+            "minimum_class_recall": 0.0,
+            "balanced_effective_recall": 0.0,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          },
+          {
+            "model": "Scales V3 Phase 2",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 0,
+            "correct_accepted": 0,
+            "incorrect_accepted": 0,
+            "inconclusive_images": 106,
+            "coverage": 0.0,
+            "accepted_accuracy": 0.0,
+            "effective_accuracy": 0.0,
+            "fresh_recall": 0.0,
+            "moderate_recall": 0.0,
+            "spoiled_recall": 0.0,
+            "fresh_coverage": 0.0,
+            "moderate_coverage": 0.0,
+            "spoiled_coverage": 0.0,
+            "minimum_class_recall": 0.0,
+            "balanced_effective_recall": 0.0,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          },
+          {
+            "model": "Scales V4 Phase 1",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 5,
+            "correct_accepted": 5,
+            "incorrect_accepted": 0,
+            "inconclusive_images": 101,
+            "coverage": 0.04716981132075472,
+            "accepted_accuracy": 1.0,
+            "effective_accuracy": 0.04716981132075472,
+            "fresh_recall": 0.05263157894736842,
+            "moderate_recall": 0.06896551724137931,
+            "spoiled_recall": 0.0,
+            "fresh_coverage": 0.05263157894736842,
+            "moderate_coverage": 0.06896551724137931,
+            "spoiled_coverage": 0.0,
+            "minimum_class_recall": 0.0,
+            "balanced_effective_recall": 0.04053236539624924,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          },
+          {
+            "model": "Scales V4 Phase 2",
+            "screening_type": "single",
+            "fresh_threshold": 0.85,
+            "moderate_threshold": 0.85,
+            "spoiled_threshold": 0.85,
+            "accepted_images": 8,
+            "correct_accepted": 7,
+            "incorrect_accepted": 1,
+            "inconclusive_images": 98,
+            "coverage": 0.07547169811320754,
+            "accepted_accuracy": 0.875,
+            "effective_accuracy": 0.0660377358490566,
+            "fresh_recall": 0.05263157894736842,
+            "moderate_recall": 0.06896551724137931,
+            "spoiled_recall": 0.06896551724137931,
+            "fresh_coverage": 0.05263157894736842,
+            "moderate_coverage": 0.08620689655172414,
+            "spoiled_coverage": 0.06896551724137931,
+            "minimum_class_recall": 0.05263157894736842,
+            "balanced_effective_recall": 0.06352087114337568,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 0,
+            "qualified": false
+          }
+        ],
+        "diagnostic_candidates": [
+          {
+            "model": "Scales V4 Phase 2",
+            "screening_type": "single",
+            "fresh_threshold": 0.5,
+            "moderate_threshold": 0.5,
+            "spoiled_threshold": 0.5,
+            "accepted_images": 79,
+            "correct_accepted": 49,
+            "incorrect_accepted": 30,
+            "inconclusive_images": 27,
+            "coverage": 0.7452830188679245,
+            "accepted_accuracy": 0.620253164556962,
+            "effective_accuracy": 0.46226415094339623,
+            "fresh_recall": 0.8421052631578947,
+            "moderate_recall": 0.4827586206896552,
+            "spoiled_recall": 0.1724137931034483,
+            "fresh_coverage": 0.9473684210526315,
+            "moderate_coverage": 0.603448275862069,
+            "spoiled_coverage": 0.896551724137931,
+            "minimum_class_recall": 0.1724137931034483,
+            "balanced_effective_recall": 0.4990925589836661,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 21,
+            "qualified": false
+          }
+        ],
+        "reserved_test_evaluated": false,
+        "historical_labels_only": true,
+        "quality_review_completed": false,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false
+      },
+      "final_experimental_status": {
+        "project": "AquaSense",
+        "fish_part": "Skin/Scales",
+        "experiment": "Scales V4 Experimental Improvement",
+        "architecture": "EfficientNetB0",
+        "training_completed": true,
+        "original_images": 652,
+        "training_images": 440,
+        "validation_images": 106,
+        "reserved_test_images": 106,
+        "leading_experimental_candidate": "Scales V4 Phase 1",
+        "highest_spoiled_recall_candidate": "Scales V3 Phase 2",
+        "best_accuracy_checkpoint": "scales_v4_phase1_best.keras",
+        "best_accuracy_checkpoint_sha256": "6254ff6194925dadd127c6ced92cf3540ebe2637015b0c1806dc4b3833fd4c80",
+        "comparison_results": {
+          "Scales V3 Phase 1": {
+            "accuracy": 0.37735849056603776,
+            "balanced_accuracy": 0.28160919540229884,
+            "macro_f1": 0.25493025493025495,
+            "fresh_recall": 0.0,
+            "moderate_recall": 0.5344827586206896,
+            "spoiled_recall": 0.3103448275862069,
+            "spoiled_as_fresh": 0,
+            "spoiled_as_moderate": 20,
+            "total_missed_spoiled": 20,
+            "correct_predictions": 40,
+            "incorrect_predictions": 66
+          },
+          "Scales V3 Phase 2": {
+            "accuracy": 0.6037735849056604,
+            "balanced_accuracy": 0.6315789473684211,
+            "macro_f1": 0.5826388888888888,
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.6206896551724138,
+            "spoiled_recall": 0.3793103448275862,
+            "spoiled_as_fresh": 6,
+            "spoiled_as_moderate": 12,
+            "total_missed_spoiled": 18,
+            "correct_predictions": 64,
+            "incorrect_predictions": 42
+          },
+          "Scales V4 Phase 1": {
+            "accuracy": 0.6981132075471698,
+            "balanced_accuracy": 0.6488203266787659,
+            "macro_f1": 0.6124171619867459,
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.9137931034482759,
+            "spoiled_recall": 0.13793103448275862,
+            "spoiled_as_fresh": 2,
+            "spoiled_as_moderate": 23,
+            "total_missed_spoiled": 25,
+            "correct_predictions": 74,
+            "incorrect_predictions": 32
+          },
+          "Scales V4 Phase 2": {
+            "accuracy": 0.5849056603773585,
+            "balanced_accuracy": 0.5913490623109497,
+            "macro_f1": 0.5712987972854935,
+            "fresh_recall": 0.8947368421052632,
+            "moderate_recall": 0.6724137931034483,
+            "spoiled_recall": 0.20689655172413793,
+            "spoiled_as_fresh": 1,
+            "spoiled_as_moderate": 22,
+            "total_missed_spoiled": 23,
+            "correct_predictions": 62,
+            "incorrect_predictions": 44
+          }
+        },
+        "threshold_configurations_tested": 4040,
+        "unique_configurations_tested": 4000,
+        "qualified_configurations": 0,
+        "selected_qualified_configuration": null,
+        "screening_status": "NOT_QUALIFIED",
+        "historical_labels_only": true,
+        "quality_review_completed": false,
+        "reserved_test_evaluated": false,
+        "independent_validation_completed": false,
+        "official_classification_enabled": false,
+        "deployment_approved": false,
+        "original_models_preserved": true,
+        "remaining_limitations": [
+          "Insufficient Spoiled recall",
+          "Training class imbalance",
+          "Pending image quality reviews",
+          "Unresolved ROI cropping requirements",
+          "Unverified historical freshness labels",
+          "Independent physical specimen validation pending"
+        ]
+      },
+      "notebook": {
+        "path": "docs/ai_training/experimental_notebooks/AquaSense_Scales_V4_Improvement.ipynb",
+        "size_bytes": 2848668,
+        "sha256": "bb9de195b1c134fcf687b4ac63325375944d1e0c601006f6c6b6ed56b5cb0fb4",
+        "total_cells": 10,
+        "markdown_cells": 0,
+        "code_cells": 10,
+        "executed_code_cells": 10,
+        "cell_errors": []
+      }
+    }
+  },
+  "model_comparison": [
+    {
+      "fish_part": "Gills",
+      "model_name": "Gills V3",
+      "version_family": "V3",
+      "phase": "Baseline",
+      "architecture": "MobileNetV2",
+      "validation_images": 105,
+      "correct_predictions": 95,
+      "incorrect_predictions": 10,
+      "accuracy": 0.9047619047619048,
+      "balanced_accuracy": 0.9404761904761906,
+      "macro_f1": 0.8335727969348659,
+      "fresh_recall": 0.9285714285714286,
+      "moderate_recall": 1.0,
+      "spoiled_recall": 0.8928571428571429,
+      "spoiled_as_fresh": 2,
+      "spoiled_as_moderate": 7,
+      "total_missed_spoiled": 9,
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          7,
+          0
+        ],
+        [
+          2,
+          7,
+          75
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": true,
+      "checkpoint_sha256": "e0f47d474b6ebe7b8a6bf6a6b829d034c32a4cb344066aee985f088f5c6dc67a",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Gills",
+      "model_name": "Gills V4 Phase 1",
+      "version_family": "V4",
+      "phase": "Phase 1",
+      "architecture": "MobileNetV2",
+      "validation_images": 105,
+      "correct_predictions": 79,
+      "incorrect_predictions": 26,
+      "accuracy": 0.7523809523809524,
+      "balanced_accuracy": 0.6825396825396824,
+      "macro_f1": 0.593833067517278,
+      "fresh_recall": 0.8571428571428571,
+      "moderate_recall": 0.42857142857142855,
+      "spoiled_recall": 0.7619047619047619,
+      "spoiled_as_fresh": 8,
+      "spoiled_as_moderate": 12,
+      "total_missed_spoiled": 20,
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          2
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          8,
+          12,
+          64
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": false,
+      "checkpoint_sha256": "5c4de659c968a5b92f787633522e70260ef7e12a562d0c88c34a2a5b2c4f2fad",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Gills",
+      "model_name": "Gills V4 Phase 2",
+      "version_family": "V4",
+      "phase": "Phase 2",
+      "architecture": "MobileNetV2",
+      "validation_images": 105,
+      "correct_predictions": 88,
+      "incorrect_predictions": 17,
+      "accuracy": 0.8380952380952381,
+      "balanced_accuracy": 0.7420634920634921,
+      "macro_f1": 0.6884843292639395,
+      "fresh_recall": 0.7857142857142857,
+      "moderate_recall": 0.5714285714285714,
+      "spoiled_recall": 0.8690476190476191,
+      "spoiled_as_fresh": 3,
+      "spoiled_as_moderate": 8,
+      "total_missed_spoiled": 11,
+      "confusion_matrix": [
+        [
+          11,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          2
+        ],
+        [
+          3,
+          8,
+          73
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": false,
+      "checkpoint_sha256": "9b64655e0301b7d8770c39d606fc18cca0e1a88b7bf7838ee2a62bb1cf2f3c68",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V4 Phase 1",
+      "version_family": "V4",
+      "phase": "Phase 1",
+      "architecture": "MobileNetV2 (historical V4)",
+      "validation_images": 118,
+      "correct_predictions": 88,
+      "incorrect_predictions": 30,
+      "accuracy": 0.7457627118644068,
+      "balanced_accuracy": 0.7443639291465378,
+      "macro_f1": 0.7430381994828191,
+      "fresh_recall": 0.7608695652173914,
+      "moderate_recall": 0.8888888888888888,
+      "spoiled_recall": 0.5833333333333334,
+      "spoiled_as_fresh": 3,
+      "spoiled_as_moderate": 12,
+      "total_missed_spoiled": 15,
+      "confusion_matrix": [
+        [
+          35,
+          11,
+          0
+        ],
+        [
+          2,
+          32,
+          2
+        ],
+        [
+          3,
+          12,
+          21
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": false,
+      "checkpoint_sha256": "2bde887d4e29d1f013b3eb4ecaf484d8f485cc6239dbf3d1895b8635f021e896",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V4 Phase 2",
+      "version_family": "V4",
+      "phase": "Phase 2",
+      "architecture": "MobileNetV2 (historical V4)",
+      "validation_images": 118,
+      "correct_predictions": 85,
+      "incorrect_predictions": 33,
+      "accuracy": 0.7203389830508474,
+      "balanced_accuracy": 0.7085346215780999,
+      "macro_f1": 0.7093434343434343,
+      "fresh_recall": 0.8478260869565217,
+      "moderate_recall": 0.6944444444444444,
+      "spoiled_recall": 0.5833333333333334,
+      "spoiled_as_fresh": 3,
+      "spoiled_as_moderate": 12,
+      "total_missed_spoiled": 15,
+      "confusion_matrix": [
+        [
+          39,
+          7,
+          0
+        ],
+        [
+          2,
+          25,
+          9
+        ],
+        [
+          3,
+          12,
+          21
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": false,
+      "checkpoint_sha256": "f6c8aeb9c774e984a639147115a362bb374c7bb5a537ce9b0fc8f03ec1e20cf8",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V5 Phase 1",
+      "version_family": "V5",
+      "phase": "Phase 1",
+      "architecture": "EfficientNetB0",
+      "validation_images": 118,
+      "correct_predictions": 96,
+      "incorrect_predictions": 22,
+      "accuracy": 0.8135593220338984,
+      "balanced_accuracy": 0.8144122383252818,
+      "macro_f1": 0.8143247055061639,
+      "fresh_recall": 0.8043478260869565,
+      "moderate_recall": 0.9444444444444444,
+      "spoiled_recall": 0.6944444444444444,
+      "spoiled_as_fresh": 2,
+      "spoiled_as_moderate": 9,
+      "total_missed_spoiled": 11,
+      "confusion_matrix": [
+        [
+          37,
+          9,
+          0
+        ],
+        [
+          2,
+          34,
+          0
+        ],
+        [
+          2,
+          9,
+          25
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": true,
+      "checkpoint_sha256": "47f6717d343d7bb6efaf4c1e67c5bec3a08029463959b5f204c21ff873341f09",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V5 Phase 2",
+      "version_family": "V5",
+      "phase": "Phase 2",
+      "architecture": "EfficientNetB0",
+      "validation_images": 118,
+      "correct_predictions": 91,
+      "incorrect_predictions": 27,
+      "accuracy": 0.7711864406779662,
+      "balanced_accuracy": 0.7661030595813205,
+      "macro_f1": 0.7670876816813799,
+      "fresh_recall": 0.8260869565217391,
+      "moderate_recall": 0.7777777777777778,
+      "spoiled_recall": 0.6944444444444444,
+      "spoiled_as_fresh": 2,
+      "spoiled_as_moderate": 9,
+      "total_missed_spoiled": 11,
+      "confusion_matrix": [
+        [
+          38,
+          8,
+          0
+        ],
+        [
+          2,
+          28,
+          6
+        ],
+        [
+          2,
+          9,
+          25
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": false,
+      "checkpoint_sha256": "6fba266da9ff573d8c9368859bf22f000a747387a420f3bab855766906360845",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V3 Phase 1",
+      "version_family": "V3",
+      "phase": "Phase 1",
+      "architecture": "MobileNetV2 (historical V3)",
+      "validation_images": 106,
+      "correct_predictions": 40,
+      "incorrect_predictions": 66,
+      "accuracy": 0.37735849056603776,
+      "balanced_accuracy": 0.28160919540229884,
+      "macro_f1": 0.25493025493025495,
+      "fresh_recall": 0.0,
+      "moderate_recall": 0.5344827586206896,
+      "spoiled_recall": 0.3103448275862069,
+      "spoiled_as_fresh": 0,
+      "spoiled_as_moderate": 20,
+      "total_missed_spoiled": 20,
+      "confusion_matrix": [
+        [
+          0,
+          17,
+          2
+        ],
+        [
+          1,
+          31,
+          26
+        ],
+        [
+          0,
+          20,
+          9
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": false,
+      "checkpoint_sha256": "9c5aae48a97e69f52ed04cf0152f2c3b1112f9166b926ab6f7f4d742660f2d82",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V3 Phase 2",
+      "version_family": "V3",
+      "phase": "Phase 2",
+      "architecture": "MobileNetV2 (historical V3)",
+      "validation_images": 106,
+      "correct_predictions": 64,
+      "incorrect_predictions": 42,
+      "accuracy": 0.6037735849056604,
+      "balanced_accuracy": 0.6315789473684211,
+      "macro_f1": 0.5826388888888888,
+      "fresh_recall": 0.8947368421052632,
+      "moderate_recall": 0.6206896551724138,
+      "spoiled_recall": 0.3793103448275862,
+      "spoiled_as_fresh": 6,
+      "spoiled_as_moderate": 12,
+      "total_missed_spoiled": 18,
+      "confusion_matrix": [
+        [
+          17,
+          2,
+          0
+        ],
+        [
+          22,
+          36,
+          0
+        ],
+        [
+          6,
+          12,
+          11
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": false,
+      "checkpoint_sha256": "930ec19999f5acafa7b29e60b31ce7b41dac178bdf7e56557cb6741c902e3ae7",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V4 Phase 1",
+      "version_family": "V4",
+      "phase": "Phase 1",
+      "architecture": "EfficientNetB0",
+      "validation_images": 106,
+      "correct_predictions": 74,
+      "incorrect_predictions": 32,
+      "accuracy": 0.6981132075471698,
+      "balanced_accuracy": 0.6488203266787659,
+      "macro_f1": 0.6124171619867459,
+      "fresh_recall": 0.8947368421052632,
+      "moderate_recall": 0.9137931034482759,
+      "spoiled_recall": 0.13793103448275862,
+      "spoiled_as_fresh": 2,
+      "spoiled_as_moderate": 23,
+      "total_missed_spoiled": 25,
+      "confusion_matrix": [
+        [
+          17,
+          2,
+          0
+        ],
+        [
+          3,
+          53,
+          2
+        ],
+        [
+          2,
+          23,
+          4
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": true,
+      "checkpoint_sha256": "6254ff6194925dadd127c6ced92cf3540ebe2637015b0c1806dc4b3833fd4c80",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V4 Phase 2",
+      "version_family": "V4",
+      "phase": "Phase 2",
+      "architecture": "EfficientNetB0",
+      "validation_images": 106,
+      "correct_predictions": 62,
+      "incorrect_predictions": 44,
+      "accuracy": 0.5849056603773585,
+      "balanced_accuracy": 0.5913490623109497,
+      "macro_f1": 0.5712987972854935,
+      "fresh_recall": 0.8947368421052632,
+      "moderate_recall": 0.6724137931034483,
+      "spoiled_recall": 0.20689655172413793,
+      "spoiled_as_fresh": 1,
+      "spoiled_as_moderate": 22,
+      "total_missed_spoiled": 23,
+      "confusion_matrix": [
+        [
+          17,
+          2,
+          0
+        ],
+        [
+          4,
+          39,
+          15
+        ],
+        [
+          1,
+          22,
+          6
+        ]
+      ],
+      "qualified_threshold_configs": 0,
+      "is_leading_historical_candidate": false,
+      "checkpoint_sha256": "0ab585dcad70326a41d6a767cfa257e9c50d118eda2a36ef81794884e7b83c4e",
+      "reserved_test_evaluated_in_experiment": false,
+      "official_classification_enabled": false
+    }
+  ],
+  "confidence_screening_summary": [
+    {
+      "fish_part": "Gills",
+      "model_name": "Gills V3",
+      "validation_images": 105,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 183,
+      "configs_cov_ge_070": 1003,
+      "configs_cov_ge_070_acc_ge_095": 659,
+      "configs_cov_ge_070_zero_critical": 176,
+      "baseline_085_coverage": 0.7523809523809524,
+      "baseline_085_accepted_accuracy": 1.0,
+      "baseline_085_effective_accuracy": 0.7523809523809524,
+      "baseline_085_min_class_recall": 0.21428571428571427,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.7/0.85/0.5",
+      "best_zce_coverage": 0.8380952380952381,
+      "best_zce_accepted_accuracy": 1.0,
+      "best_zce_min_class_recall": 0.5714285714285714,
+      "best_cov70_acc_type": "class_specific",
+      "best_cov70_acc_thresholds": "0.7/0.85/0.5",
+      "best_cov70_acc_coverage": 0.8380952380952381,
+      "best_cov70_acc_accepted_accuracy": 1.0,
+      "best_cov70_acc_min_class_recall": 0.5714285714285714,
+      "best_cov70_acc_spoiled_as_fresh": 0,
+      "best_cov70_acc_spoiled_as_moderate": 0,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Gills",
+      "model_name": "Gills V4 Phase 1",
+      "validation_images": 105,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 61,
+      "configs_cov_ge_070": 165,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.5333333333333333,
+      "baseline_085_accepted_accuracy": 0.9642857142857143,
+      "baseline_085_effective_accuracy": 0.5142857142857142,
+      "baseline_085_min_class_recall": 0.0,
+      "baseline_085_spoiled_as_fresh": 1,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.95/0.7/0.5",
+      "best_zce_coverage": 0.5714285714285714,
+      "best_zce_accepted_accuracy": 0.9333333333333333,
+      "best_zce_min_class_recall": 0.0,
+      "best_cov70_acc_type": "class_specific",
+      "best_cov70_acc_thresholds": "0.5/0.7/0.75",
+      "best_cov70_acc_coverage": 0.7142857142857143,
+      "best_cov70_acc_accepted_accuracy": 0.8933333333333333,
+      "best_cov70_acc_min_class_recall": 0.0,
+      "best_cov70_acc_spoiled_as_fresh": 5,
+      "best_cov70_acc_spoiled_as_moderate": 0,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Gills",
+      "model_name": "Gills V4 Phase 2",
+      "validation_images": 105,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 123,
+      "configs_cov_ge_070": 552,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 48,
+      "baseline_085_coverage": 0.580952380952381,
+      "baseline_085_accepted_accuracy": 0.9344262295081968,
+      "baseline_085_effective_accuracy": 0.5428571428571428,
+      "baseline_085_min_class_recall": 0.0,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.85/0.8/0.5",
+      "best_zce_coverage": 0.7333333333333333,
+      "best_zce_accepted_accuracy": 0.948051948051948,
+      "best_zce_min_class_recall": 0.0,
+      "best_cov70_acc_type": "class_specific",
+      "best_cov70_acc_thresholds": "0.85/0.8/0.5",
+      "best_cov70_acc_coverage": 0.7333333333333333,
+      "best_cov70_acc_accepted_accuracy": 0.948051948051948,
+      "best_cov70_acc_min_class_recall": 0.0,
+      "best_cov70_acc_spoiled_as_fresh": 0,
+      "best_cov70_acc_spoiled_as_moderate": 0,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V4 Phase 1",
+      "validation_images": 118,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 153,
+      "configs_cov_ge_070": 89,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.2457627118644068,
+      "baseline_085_accepted_accuracy": 0.9655172413793104,
+      "baseline_085_effective_accuracy": 0.23728813559322035,
+      "baseline_085_min_class_recall": 0.1956521739130435,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.75/0.85/0.5",
+      "best_zce_coverage": 0.3898305084745763,
+      "best_zce_accepted_accuracy": 0.9130434782608695,
+      "best_zce_min_class_recall": 0.25,
+      "best_cov70_acc_type": "class_specific",
+      "best_cov70_acc_thresholds": "0.5/0.6/0.55",
+      "best_cov70_acc_coverage": 0.7711864406779662,
+      "best_cov70_acc_accepted_accuracy": 0.7472527472527473,
+      "best_cov70_acc_min_class_recall": 0.4166666666666667,
+      "best_cov70_acc_spoiled_as_fresh": 3,
+      "best_cov70_acc_spoiled_as_moderate": 11,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V4 Phase 2",
+      "validation_images": 118,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 61,
+      "configs_cov_ge_070": 106,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.2796610169491525,
+      "baseline_085_accepted_accuracy": 0.7878787878787878,
+      "baseline_085_effective_accuracy": 0.22033898305084745,
+      "baseline_085_min_class_recall": 0.1388888888888889,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 6,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.7/0.95/0.5",
+      "best_zce_coverage": 0.4067796610169492,
+      "best_zce_accepted_accuracy": 0.9375,
+      "best_zce_min_class_recall": 0.08333333333333333,
+      "best_cov70_acc_type": "class_specific",
+      "best_cov70_acc_thresholds": "0.5/0.8/0.6",
+      "best_cov70_acc_coverage": 0.711864406779661,
+      "best_cov70_acc_accepted_accuracy": 0.8095238095238095,
+      "best_cov70_acc_min_class_recall": 0.25,
+      "best_cov70_acc_spoiled_as_fresh": 2,
+      "best_cov70_acc_spoiled_as_moderate": 8,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V5 Phase 1",
+      "validation_images": 118,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 62,
+      "configs_cov_ge_070": 348,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.4067796610169492,
+      "baseline_085_accepted_accuracy": 0.9583333333333334,
+      "baseline_085_effective_accuracy": 0.3898305084745763,
+      "baseline_085_min_class_recall": 0.2777777777777778,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 1,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.85/0.9/0.5",
+      "best_zce_coverage": 0.3983050847457627,
+      "best_zce_accepted_accuracy": 0.9787234042553191,
+      "best_zce_min_class_recall": 0.25,
+      "best_cov70_acc_type": "class_specific",
+      "best_cov70_acc_thresholds": "0.5/0.8/0.5",
+      "best_cov70_acc_coverage": 0.7033898305084746,
+      "best_cov70_acc_accepted_accuracy": 0.9036144578313253,
+      "best_cov70_acc_min_class_recall": 0.3888888888888889,
+      "best_cov70_acc_spoiled_as_fresh": 2,
+      "best_cov70_acc_spoiled_as_moderate": 3,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Eyes",
+      "model_name": "Eyes V5 Phase 2",
+      "validation_images": 118,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 93,
+      "configs_cov_ge_070": 303,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.423728813559322,
+      "baseline_085_accepted_accuracy": 0.98,
+      "baseline_085_effective_accuracy": 0.4152542372881356,
+      "baseline_085_min_class_recall": 0.25,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.85/0.85/0.5",
+      "best_zce_coverage": 0.4745762711864407,
+      "best_zce_accepted_accuracy": 0.8928571428571429,
+      "best_zce_min_class_recall": 0.25,
+      "best_cov70_acc_type": "class_specific",
+      "best_cov70_acc_thresholds": "0.6/0.75/0.55",
+      "best_cov70_acc_coverage": 0.711864406779661,
+      "best_cov70_acc_accepted_accuracy": 0.8690476190476191,
+      "best_cov70_acc_min_class_recall": 0.3333333333333333,
+      "best_cov70_acc_spoiled_as_fresh": 1,
+      "best_cov70_acc_spoiled_as_moderate": 4,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V3 Phase 1",
+      "validation_images": 106,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 707,
+      "configs_cov_ge_070": 0,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.0,
+      "baseline_085_accepted_accuracy": 0.0,
+      "baseline_085_effective_accuracy": 0.0,
+      "baseline_085_min_class_recall": 0.0,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.5/0.65/0.5",
+      "best_zce_coverage": 0.2358490566037736,
+      "best_zce_accepted_accuracy": 0.32,
+      "best_zce_min_class_recall": 0.0,
+      "best_cov70_acc_type": null,
+      "best_cov70_acc_thresholds": null,
+      "best_cov70_acc_coverage": null,
+      "best_cov70_acc_accepted_accuracy": null,
+      "best_cov70_acc_min_class_recall": null,
+      "best_cov70_acc_spoiled_as_fresh": null,
+      "best_cov70_acc_spoiled_as_moderate": null,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V3 Phase 2",
+      "validation_images": 106,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 426,
+      "configs_cov_ge_070": 0,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.0,
+      "baseline_085_accepted_accuracy": 0.0,
+      "baseline_085_effective_accuracy": 0.0,
+      "baseline_085_min_class_recall": 0.0,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.65/0.7/0.5",
+      "best_zce_coverage": 0.36792452830188677,
+      "best_zce_accepted_accuracy": 0.6153846153846154,
+      "best_zce_min_class_recall": 0.0,
+      "best_cov70_acc_type": null,
+      "best_cov70_acc_thresholds": null,
+      "best_cov70_acc_coverage": null,
+      "best_cov70_acc_accepted_accuracy": null,
+      "best_cov70_acc_min_class_recall": null,
+      "best_cov70_acc_spoiled_as_fresh": null,
+      "best_cov70_acc_spoiled_as_moderate": null,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V4 Phase 1",
+      "validation_images": 106,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 404,
+      "configs_cov_ge_070": 0,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.04716981132075472,
+      "baseline_085_accepted_accuracy": 1.0,
+      "baseline_085_effective_accuracy": 0.04716981132075472,
+      "baseline_085_min_class_recall": 0.0,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.5/0.8/0.5",
+      "best_zce_coverage": 0.25471698113207547,
+      "best_zce_accepted_accuracy": 0.8888888888888888,
+      "best_zce_min_class_recall": 0.06896551724137931,
+      "best_cov70_acc_type": null,
+      "best_cov70_acc_thresholds": null,
+      "best_cov70_acc_coverage": null,
+      "best_cov70_acc_accepted_accuracy": null,
+      "best_cov70_acc_min_class_recall": null,
+      "best_cov70_acc_spoiled_as_fresh": null,
+      "best_cov70_acc_spoiled_as_moderate": null,
+      "screening_status": "NOT_QUALIFIED"
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_name": "Scales V4 Phase 2",
+      "validation_images": 106,
+      "total_configs_tested": 1010,
+      "qualified_configs": 0,
+      "zero_critical_error_configs": 303,
+      "configs_cov_ge_070": 16,
+      "configs_cov_ge_070_acc_ge_095": 0,
+      "configs_cov_ge_070_zero_critical": 0,
+      "baseline_085_coverage": 0.07547169811320754,
+      "baseline_085_accepted_accuracy": 0.875,
+      "baseline_085_effective_accuracy": 0.0660377358490566,
+      "baseline_085_min_class_recall": 0.05263157894736842,
+      "baseline_085_spoiled_as_fresh": 0,
+      "baseline_085_spoiled_as_moderate": 0,
+      "best_zce_type": "class_specific",
+      "best_zce_thresholds": "0.5/0.85/0.5",
+      "best_zce_coverage": 0.3018867924528302,
+      "best_zce_accepted_accuracy": 0.78125,
+      "best_zce_min_class_recall": 0.06896551724137931,
+      "best_cov70_acc_type": "single",
+      "best_cov70_acc_thresholds": "0.5/0.5/0.5",
+      "best_cov70_acc_coverage": 0.7452830188679245,
+      "best_cov70_acc_accepted_accuracy": 0.620253164556962,
+      "best_cov70_acc_min_class_recall": 0.1724137931034483,
+      "best_cov70_acc_spoiled_as_fresh": 0,
+      "best_cov70_acc_spoiled_as_moderate": 21,
+      "screening_status": "NOT_QUALIFIED"
+    }
+  ]
+}

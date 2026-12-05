@@ -1,0 +1,84 @@
+{
+  "project": "AquaSense",
+  "created_at_utc": "2026-11-30T04:11:42.811683+00:00",
+  "training_experiments_completed": true,
+  "all_models_independently_validated": false,
+  "model_readiness": [
+    {
+      "fish_part": "Gills",
+      "model_version": "V3",
+      "training": "COMPLETED",
+      "metric_type": "Internal test accuracy",
+      "accuracy_percent": 91.43,
+      "screening_status": "EXPERIMENTAL_PRESERVED",
+      "official_classification": false,
+      "next_action": "Independent validation"
+    },
+    {
+      "fish_part": "Eyes",
+      "model_version": "V4",
+      "training": "COMPLETED",
+      "metric_type": "Validation accuracy",
+      "accuracy_percent": 74.58,
+      "screening_status": "NOT_PASSED",
+      "official_classification": false,
+      "next_action": "Dataset and model improvement"
+    },
+    {
+      "fish_part": "Skin/Scales",
+      "model_version": "V3",
+      "training": "COMPLETED",
+      "metric_type": "Validation accuracy",
+      "accuracy_percent": 60.38,
+      "screening_status": "NOT_PASSED",
+      "official_classification": false,
+      "next_action": "Dataset and model improvement"
+    }
+  ],
+  "model_inventory": {
+    "gills_v3": {
+      "path": "/content/gdrive/MyDrive/AquaSense_Gills_V3_Training/aquasense_gills_v3_model.tflite",
+      "sha256": "dd3356637c4511df8fc2c9c169307a06527862c1838a70dc54878690ccbeee2e",
+      "size_bytes": 9563456
+    },
+    "eyes_v4_phase1": {
+      "path": "/content/gdrive/MyDrive/AquaSense_Experimental_Training_V7/Eyes_V4/eyes_v4_phase1_best.keras",
+      "sha256": "2bde887d4e29d1f013b3eb4ecaf484d8f485cc6239dbf3d1895b8635f021e896",
+      "size_bytes": 11618568
+    },
+    "eyes_v4_phase2": {
+      "path": "/content/gdrive/MyDrive/AquaSense_Experimental_Training_V7/Eyes_V4/eyes_v4_phase2_best.keras",
+      "sha256": "f6c8aeb9c774e984a639147115a362bb374c7bb5a537ce9b0fc8f03ec1e20cf8",
+      "size_bytes": 21176671
+    },
+    "scales_v3_phase1": {
+      "path": "/content/gdrive/MyDrive/AquaSense_Experimental_Training_V7/Scales_V3/scales_v3_phase1_best.keras",
+      "sha256": "9c5aae48a97e69f52ed04cf0152f2c3b1112f9166b926ab6f7f4d742660f2d82",
+      "size_bytes": 11616271
+    },
+    "scales_v3_phase2": {
+      "path": "/content/gdrive/MyDrive/AquaSense_Experimental_Training_V7/Scales_V3/scales_v3_phase2_best.keras",
+      "sha256": "930ec19999f5acafa7b29e60b31ce7b41dac178bdf7e56557cb6741c902e3ae7",
+      "size_bytes": 23701054
+    }
+  },
+  "reserved_eyes_test_evaluated": false,
+  "reserved_scales_test_evaluated": false,
+  "reserved_test_status": "PRESERVED_AFTER_FAILED_SCREENING",
+  "eyes_tflite_deployment_approved": false,
+  "scales_tflite_deployment_approved": false,
+  "official_classification_enabled": false,
+  "limitations": [
+    "Historical freshness labels are not independently verified.",
+    "Physical fish specimen identities are not independently verified.",
+    "Manual ROI review remains incomplete.",
+    "Repeated validation-based model and threshold selection may cause overfitting.",
+    "Softmax scores are not calibrated freshness probabilities.",
+    "Image classification does not establish food safety."
+  ],
+  "application_behavior": {
+    "gills": "Experimental only; official result Inconclusive",
+    "eyes": "Inconclusive",
+    "skin_scales": "Inconclusive"
+  }
+}

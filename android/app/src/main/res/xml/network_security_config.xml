@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- The app's CameraService restricts configurable camera URLs to private
+         LAN IPs or .local names; Android must permit HTTP to those devices. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

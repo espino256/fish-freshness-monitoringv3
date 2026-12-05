@@ -1,0 +1,17 @@
+{
+  "name": "aquasense-admin-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 rules.test.mjs firestore-rules.test.mjs backfill-mapping.test.mjs reconcile-firestore.test.mjs reconcile-firestore-emulator.test.mjs ai-integration-rules.test.mjs station-rules.test.mjs support-rules.test.mjs admin-roles.test.mjs universal-access.test.mjs client-config.test.mjs",
+    "test:rules": "firebase --config ../firebase.rules-test.json emulators:exec --only database,firestore,storage --project demo-aquasense \"npm test\"",
+    "role": "node set-role.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.6.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.0.0"
+  }
+}

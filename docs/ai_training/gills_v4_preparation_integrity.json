@@ -1,0 +1,14 @@
+{
+  "bundle": "build/critical-ai/gills-v4-preparation.zip",
+  "bundle_sha256": "999c09818937bf3a6e7e278e06e8a2b2e649c024f062ecdabcadf718972c320a",
+  "bundle_bytes": 13940,
+  "files": {
+    "gills_v4_workflow.py": "ab9d7e45ea0dc628da2447f1d106561b928081b559c539fa02a369384c8698cd",
+    "requirements.txt": "338ce3a6275ae1695448d4b372b387fae4a042c8ac25eefd203aff8a872b06a7",
+    "README.txt": "6dac39f35de330bbcca8520650b3b989bee9d6c75d07ceb75dcaddb27ea90755"
+  },
+  "notebook_sha256": "ad13c838ccd79e69e5bb91cf4cdd19783638ea52c69f0e6b006e45d3a41e6277",
+  "code_cells_compiled": 13,
+  "training_executed": false,
+  "integrity_provenance": "Locally generated preparation baseline, not independently supplied original hashes"
+}
